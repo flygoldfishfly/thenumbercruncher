@@ -58,7 +58,7 @@ import Layout from '../../../layouts/Layout.astro';
     }
   </style>
 
-  <!-- Top Disclosure Bar -->
+  <!-- Single Disclosure Bar -->
   <div class="bg-amber-50/90 border-b border-amber-200/90 text-amber-950">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
       <p>
@@ -75,16 +75,13 @@ import Layout from '../../../layouts/Layout.astro';
     <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 flex-wrap">
       <a href="/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
       <span>/</span>
+      <a href="/home/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
+      <span>/</span>
       <span class="text-slate-700 font-medium">Heating Oil vs Electric Immersion Calculator</span>
     </nav>
 
     <!-- Page Title Header -->
     <div class="mb-8">
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-semibold mb-3">
-        <span>UK Utility Calculator</span>
-        <span aria-hidden="true">•</span>
-        <span>Facts &amp; Arithmetic Only</span>
-      </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
         Is Heating Oil or an Electric Immersion Heater Cheaper for Hot Water?
       </h1>
@@ -120,7 +117,7 @@ import Layout from '../../../layouts/Layout.astro';
             <span class="text-slate-500">Typical UK kerosene spot range</span>
             <a href="#awin-oil-price" data-awin-slot="oil-price-check" rel="nofollow sponsored noopener"
               class="font-semibold text-sky-700 hover:text-sky-900 underline underline-offset-2">
-              Check today&apos;s heating oil price <span class="text-[11px] font-normal text-slate-500">(affiliate / Ad)</span>
+              Check today&apos;s heating oil price
             </a>
           </div>
           <input id="oilPriceSlider" type="range" min="40" max="150" step="0.5" value="85" class="w-full" />
@@ -134,3 +131,96 @@ import Layout from '../../../layouts/Layout.astro';
 
         <!-- 2. Electricity Rate -->
         <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="elecRateInput" class="text-sm font-semibold text-slate-800">
+              Electricity rate
+            </label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-sky-500 focus-within:border-sky-500">
+              <input id="elecRateInput" type="number" min="5" max="50" step="0.01" value="26.32"
+                class="w-20 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">p/kWh</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="text-slate-500">Unit rate before standing charge</span>
+            <a href="#awin-elec-compare" data-awin-slot="electricity-compare" rel="nofollow sponsored noopener"
+              class="font-semibold text-sky-700 hover:text-sky-900 underline underline-offset-2">
+              Compare electricity rates
+            </a>
+          </div>
+          <input id="elecRateSlider" type="range" min="5" max="50" step="0.5" value="26.32" class="w-full" />
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" data-elec-preset="26.32"
+              class="elec-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-slate-900 text-white border-slate-900">
+              Standard (~26.3p)
+            </button>
+            <button type="button" data-elec-preset="11"
+              class="elec-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              Economy 7 Off-Peak (~11p)
+            </button>
+            <button type="button" data-elec-preset="7"
+              class="elec-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              EV Overnight (~7p)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Household Hot Water Usage -->
+        <div class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-800">Household hot water use</span>
+            <span id="liveDemandBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 tabular-nums">
+              ~8.0 kWh/day
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="space-y-1">
+              <label for="peopleInput" class="block text-xs font-medium text-slate-600">People</label>
+              <input id="peopleInput" type="number" min="1" max="10" step="1" value="2"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div class="space-y-1">
+              <label for="showersInput" class="block text-xs font-medium text-slate-600">Showers / day</label>
+              <input id="showersInput" type="number" min="0" max="12" step="1" value="2"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <div class="space-y-1">
+              <label for="bathsInput" class="block text-xs font-medium text-slate-600">Baths / day</label>
+              <input id="bathsInput" type="number" min="0" max="6" step="1" value="0"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+          </div>
+
+          <p id="demandBreakdownText" class="text-[11px] text-slate-500 leading-relaxed">
+            Estimated from 2 showers (1.8 kWh each), 0 baths (4.0 kWh each), plus ~2.9 kWh/day for 2 people&apos;s taps &amp; cylinder standing loss.
+          </p>
+
+          <details class="rounded-xl border border-slate-200 bg-slate-50/80 overflow-hidden">
+            <summary class="px-3 py-2 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-100 select-none">
+              Manual kWh/day override (optional)
+            </summary>
+            <div class="px-3 pb-3 pt-2 border-t border-slate-200/70 bg-white space-y-2">
+              <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+                <input id="manualDemandToggle" type="checkbox" class="rounded border-slate-300 text-slate-900 focus:ring-sky-500" />
+                <span>Override calculated demand with a custom kWh/day figure</span>
+              </label>
+              <div class="flex items-center justify-between gap-2">
+                <input id="demandSlider" type="range" min="2" max="25" step="0.5" value="8" disabled class="w-full opacity-50" />
+                <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+                  <input id="demandInput" type="number" min="1" max="50" step="0.5" value="8" disabled
+                    class="w-16 px-2 py-1 text-right text-xs font-bold text-slate-900 bg-transparent focus:outline-none disabled:opacity-60" />
+                  <span class="px-1.5 py-1 text-[11px] text-slate-500 border-l border-slate-200 bg-white">kWh</span>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4. Boiler Type Dropdown + Collapsible Helper -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <label for="boilerEfficiencySelect" class="block text-sm font-semibold text-slate-800">
+            Boiler type
+          </label>
+          <select id="boilerEfficiencySelect"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3
