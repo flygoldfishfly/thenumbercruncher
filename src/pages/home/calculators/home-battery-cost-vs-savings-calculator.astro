@@ -1,0 +1,656 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Is Buying a Home Battery to Charge at Night Worth the Cost? — TheNumberCruncher.co.uk"
+  description="Find out how long a home battery takes to pay for itself when you charge it on cheap night-rate electricity and use it during the day. Plain English, just the numbers."
+>
+  <style is:inline>
+    /* Custom range slider styling for clean desktop and touch ergonomics */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -0.35rem;
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background: #059669;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    }
+    .bar-transition {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+  </style>
+
+  <!-- Amber Disclosure Bar -->
+  <div class="bg-amber-50/90 border-b border-amber-200/90 text-amber-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+      <p>
+        <strong>Disclosure:</strong> General information and arithmetic only — <strong>not financial, energy, or regulated advice</strong>. Some links on this page may be <strong>affiliate links</strong>; we may earn a commission at no extra cost to you.
+      </p>
+      <a href="/disclaimer" class="underline underline-offset-2 font-semibold text-amber-900 hover:text-amber-700 shrink-0">
+        Disclaimer &amp; methodology
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Breadcrumb -->
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 flex-wrap">
+      <a href="/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
+      <span>/</span>
+      <a href="/home/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home &amp; Energy</a>
+      <span>/</span>
+      <span class="text-slate-700 font-medium">Home Battery Cost vs Savings Calculator</span>
+    </nav>
+
+    <!-- Page Title Header -->
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold mb-3">
+        <span>UK Home Energy</span>
+        <span aria-hidden="true">•</span>
+        <span>Plain English • No Jargon</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        Is Buying a Home Battery to Charge at Night Worth the Cost?
+      </h1>
+      <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+        Fill up your battery on cheap overnight electricity, then run your house off it during the expensive daytime. Compare what you pay upfront against what you save.
+      </p>
+    </div>
+
+    <!-- Calculator Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- LEFT COLUMN: INPUTS -->
+      <section aria-labelledby="inputs-heading" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 id="inputs-heading" class="text-base font-bold text-slate-900">Your Numbers</h2>
+          <button id="resetBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-2">
+            Reset defaults
+          </button>
+        </div>
+
+        <!-- 1. Battery Cost with Installation -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="batteryCostInput" class="text-sm font-semibold text-slate-800">
+              How much is the battery with installation?
+            </label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">£</span>
+              <input id="batteryCostInput" type="number" min="500" max="50000" step="100" value="8500"
+                class="w-20 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+            </div>
+          </div>
+          <input id="batteryCostSlider" type="range" min="1500" max="25000" step="100" value="8500" class="w-full" />
+          <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+            <span>£1,500</span>
+            <span>£8,500</span>
+            <span>£16,500</span>
+            <span>£25,000</span>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Typical price: around £4,500 for 10 kWh, £8,500 for 20 kWh, or £12,500 for 30 kWh fitted.
+          </p>
+        </div>
+
+        <!-- 2. Battery Capacity -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="batterySizeInput" class="text-sm font-semibold text-slate-800">
+              How much power does it hold?
+            </label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500">
+              <input id="batterySizeInput" type="number" min="1" max="100" step="0.5" value="20"
+                class="w-16 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">kWh</span>
+            </div>
+          </div>
+          <input id="batterySizeSlider" type="range" min="5" max="50" step="0.5" value="20" class="w-full" />
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button type="button" data-size-preset="10" data-cost-preset="4500"
+              class="size-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              10 kWh (£4.5k)
+            </button>
+            <button type="button" data-size-preset="20" data-cost-preset="8500"
+              class="size-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-slate-900 text-white border-slate-900">
+              20 kWh (£8.5k)
+            </button>
+            <button type="button" data-size-preset="30" data-cost-preset="12500"
+              class="size-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors bg-white text-slate-700 border-slate-300 hover:bg-slate-50">
+              30 kWh (£12.5k)
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Typical price: most UK homes sit between 10 kWh and 30 kWh depending on heating and evening use.
+          </p>
+        </div>
+
+        <!-- 3. Electricity Rates (Day & Night) -->
+        <div class="space-y-4 pt-3 border-t border-slate-100">
+          <!-- Day Rate -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="dayRateInput" class="text-sm font-semibold text-slate-800">
+                How much do you pay during the day?
+              </label>
+              <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500">
+                <input id="dayRateInput" type="number" min="5" max="80" step="0.1" value="30.0"
+                  class="w-16 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+                <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">p/kWh</span>
+              </div>
+            </div>
+            <input id="dayRateSlider" type="range" min="15" max="60" step="0.5" value="30.0" class="w-full" />
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Typical price: around <strong>30p/kWh</strong>. You can get this exact amount from your electricity bill or supplier app.
+            </p>
+          </div>
+
+          <!-- Night Rate -->
+          <div class="space-y-1.5 pt-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="nightRateInput" class="text-sm font-semibold text-slate-800">
+                How much do you pay at night?
+              </label>
+              <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-emerald-500">
+                <input id="nightRateInput" type="number" min="0" max="40" step="0.1" value="7.0"
+                  class="w-16 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+                <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">p/kWh</span>
+              </div>
+            </div>
+            <input id="nightRateSlider" type="range" min="1" max="25" step="0.5" value="7.0" class="w-full" />
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-night-preset="6.5" class="night-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold border bg-white text-slate-600 border-slate-300 hover:bg-slate-50">6.5p</button>
+              <button type="button" data-night-preset="7.0" class="night-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold border bg-slate-900 text-white border-slate-900">7p</button>
+              <button type="button" data-night-preset="11.0" class="night-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold border bg-white text-slate-600 border-slate-300 hover:bg-slate-50">11p</button>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Typical price: around <strong>7p/kWh</strong> on overnight tariffs (or ~11p on older off-peak plans). Check your bill for your exact rate.
+            </p>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs text-slate-600 flex items-center justify-between gap-2">
+            <span>Want to double-check your tariff?</span>
+            <a href="#tariffs" rel="nofollow sponsored noopener"
+              class="font-semibold text-emerald-700 hover:text-emerald-900 underline underline-offset-2 shrink-0">
+              Check latest tariffs here
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. Daily Usage Habit -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="usageSlider" class="text-sm font-semibold text-slate-800">
+              How much of the battery do you use each day?
+            </label>
+            <span id="usageLabel" class="text-xs font-bold text-slate-700 tabular-nums">18.0 kWh/day (90%)</span>
+          </div>
+          <input id="usageSlider" type="range" min="30" max="100" step="5" value="90" class="w-full" />
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Typical habit: around <strong>90%</strong> of the battery on average, allowing for quiet days or trips away.
+          </p>
+
+          <!-- Heat Pump Toggle & Note -->
+          <div class="pt-1">
+            <label class="flex items-start gap-3 rounded-xl border border-slate-200 bg-sky-50/60 p-3 cursor-pointer hover:bg-sky-50 transition-colors">
+              <input id="heatPumpToggle" type="checkbox"
+                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-sky-700 focus:ring-sky-500" />
+              <div class="text-xs leading-relaxed">
+                <span class="font-bold text-slate-900 block">I have a heat pump (+15 kWh/day estimate)</span>
+                <span class="text-slate-600">
+                  If you have a heat pump, your usage is likely to be around <strong>12–18 kWh extra per day</strong> (we use +15 kWh/day here). Higher in winter and lower in summer.
+                </span>
+              </div>
+            </label>
+            <div id="heatPumpImpactNote" class="hidden mt-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-[11px] text-amber-950 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- 5. 5% Savings Account Comparison Tick Box -->
+        <div class="pt-3 border-t border-slate-100">
+          <label class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/90 p-3.5 cursor-pointer hover:bg-slate-100/70 transition-colors">
+            <input id="savingsCompareToggle" type="checkbox" checked
+              class="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500" />
+            <div class="text-xs leading-relaxed">
+              <span class="font-bold text-slate-900 block">Compare against a 5% savings account</span>
+              <span class="text-slate-600">
+                Shows what your upfront battery money would grow to if left in a 5% account instead (compounded once a year).
+              </span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Collapsible Charging Loss Fine-Tune -->
+        <details class="rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-semibold text-slate-700 cursor-pointer hover:bg-slate-100/80 select-none">
+            <span>Fine-tune: energy lost during charging (default 10%)</span>
+            <svg class="accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-white space-y-2 text-xs text-slate-600">
+            <p>
+              Batteries lose a small amount of electricity as gentle heat when charging and discharging — usually about <strong>10%</strong>. To use 18 kWh in the day, you buy about 20 kWh at night.
+            </p>
+            <div class="flex items-center justify-between gap-2">
+              <label for="lossInput" class="font-medium text-slate-700">Estimated loss (%):</label>
+              <input id="lossInput" type="number" min="0" max="25" step="1" value="10"
+                class="w-16 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1 text-right font-bold text-slate-900" />
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- RIGHT COLUMN: RESULTS -->
+      <section aria-live="polite" class="lg:col-span-7 space-y-5">
+        <!-- Payback Verdict Banner -->
+        <div id="verdictBanner" class="rounded-2xl border p-5 sm:p-6 bg-emerald-50 border-emerald-200 transition-colors">
+          <span id="verdictBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-200/80 text-emerald-900">
+            Payback Estimate
+          </span>
+          <h2 id="verdictTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Calculating...
+          </h2>
+          <p id="verdictSubtitle" class="text-sm text-slate-700 mt-1"></p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div id="summaryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Saving per day</div>
+            <div id="dailySaving" class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-1">£0.00</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">vs paying daytime rate</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">Saving per year</div>
+            <div id="yearlySaving" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">£0</div>
+            <div id="tenYearSavingSub" class="text-[11px] text-slate-500 mt-0.5">£0 over 10 years</div>
+          </div>
+
+          <div id="savingsAccountCard" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-xs font-medium text-slate-500">5% savings pot (10 yrs)</div>
+            <div id="savingsAccountValue" class="text-2xl font-extrabold text-sky-700 tabular-nums mt-1">£0</div>
+            <div id="savingsAccountInterest" class="text-[11px] text-slate-500 mt-0.5">+£0 interest</div>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-sm">
+            <div id="netCardLabel" class="text-xs font-medium text-slate-400">Battery vs 5% pot</div>
+            <div id="tenYearNet" class="text-2xl font-extrabold text-emerald-400 tabular-nums mt-1">£0</div>
+            <div id="tenYearNetSub" class="text-[11px] text-slate-400 mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- 10-Year Cost vs Savings Visual Bars -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-sm font-bold text-slate-900">10-Year Cost vs Savings</h3>
+            <span class="text-xs font-medium text-slate-500">Side-by-side comparison</span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-slate-700 font-semibold">Battery bill savings (10 yrs)</span>
+                <span id="barSavingLabel" class="font-bold text-emerald-700 tabular-nums">£0</span>
+              </div>
+              <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barSaving" class="h-full bg-emerald-500 rounded-full bar-transition" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div id="barSavingsRow" class="space-y-1.5">
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-slate-700 font-semibold">5% savings account pot (10 yrs)</span>
+                <span id="barSavingsAccountLabel" class="font-bold text-sky-700 tabular-nums">£0</span>
+              </div>
+              <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barSavingsAccount" class="h-full bg-sky-600 rounded-full bar-transition" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-slate-700 font-semibold">Upfront battery cost</span>
+                <span id="barCostLabel" class="font-bold text-slate-900 tabular-nums">£0</span>
+              </div>
+              <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barCost" class="h-full bg-slate-800 rounded-full bar-transition" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Breakdown Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm overflow-x-auto">
+          <h3 class="text-sm font-bold text-slate-900 mb-3">Year-by-Year Breakdown</h3>
+          <table class="w-full text-sm text-left">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                <th class="py-2 pr-3 font-semibold">Year</th>
+                <th class="py-2 px-3 font-semibold text-right">Total Saved</th>
+                <th class="py-2 px-3 font-semibold text-right">Ahead / Behind</th>
+                <th id="savingsPotHeader" class="py-2 px-3 font-semibold text-right">5% Savings Pot</th>
+                <th id="savingsDiffHeader" class="py-2 pl-3 font-semibold text-right">Savings vs Pot</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+          </table>
+        </div>
+
+        <!-- Plain-English Formula Summary -->
+        <div class="bg-slate-100/80 rounded-2xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
+          <div class="font-bold text-slate-800 uppercase tracking-wider">How the maths works</div>
+          <p id="formulaSummary"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3 Short Practical Notes -->
+    <section aria-labelledby="notes-heading" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <h2 id="notes-heading" class="text-base font-bold text-slate-900 mb-3">3 things to keep in mind</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-600 leading-relaxed">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">1. Check the night window</h3>
+          <p>
+            Make sure your charger and tariff window are long enough to top up the battery before daytime rates return.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">2. No solar needed</h3>
+          <p>
+            You can charge a battery overnight purely from the grid without solar panels.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">3. Savings interest is before tax</h3>
+          <p>
+            The 5% savings comparison assumes steady compounding before any tax on interest, and flat electricity prices.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+        <strong>Facts &amp; arithmetic only — not financial or energy advice.</strong> Guru Media Ltd (Company No. 11812779).
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CALCULATOR SCRIPT ==================== -->
+  <script is:inline>
+    (() => {
+      const SAVINGS_RATE = 0.05;
+      const HEAT_PUMP_EXTRA_KWH = 15;
+
+      const DEFAULTS = {
+        batteryCost: 8500,
+        batterySize: 20,
+        nightRate: 7.0,
+        dayRate: 30.0,
+        usagePct: 90,
+        lossPct: 10,
+        compareSavings: true,
+        hasHeatPump: false,
+      };
+
+      const state = { ...DEFAULTS };
+      const el = (id) => document.getElementById(id);
+
+      const fmtGBP = (v) => `£${Math.round(v).toLocaleString('en-GB')}`;
+      const fmtGBPExact = (v) => `£${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+      function updateActiveButtons() {
+        document.querySelectorAll('.size-preset-btn').forEach((btn) => {
+          const active = Math.abs(state.batterySize - parseFloat(btn.dataset.sizePreset)) < 0.05;
+          btn.className = `size-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+            active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+          }`;
+        });
+        document.querySelectorAll('.night-preset-btn').forEach((btn) => {
+          const active = Math.abs(state.nightRate - parseFloat(btn.dataset.nightPreset)) < 0.05;
+          btn.className = `night-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold border ${
+            active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50'
+          }`;
+        });
+      }
+
+      function calculate() {
+        const batteryUsableKwhPerDay = state.batterySize * (state.usagePct / 100);
+        const heatPumpExtraKwh = state.hasHeatPump ? HEAT_PUMP_EXTRA_KWH : 0;
+        const totalHouseholdNeedKwh = batteryUsableKwhPerDay + heatPumpExtraKwh;
+        const kwhCoveredByBattery = Math.min(batteryUsableKwhPerDay, totalHouseholdNeedKwh);
+        const remainingDaytimeNeedKwh = Math.max(0, totalHouseholdNeedKwh - kwhCoveredByBattery);
+
+        const efficiency = Math.max(0.5, 1 - state.lossPct / 100);
+        const kwhBoughtAtNight = kwhCoveredByBattery / efficiency;
+
+        const nightCostPerDay = (kwhBoughtAtNight * state.nightRate) / 100;
+        const dayCostWithoutBattery = (kwhCoveredByBattery * state.dayRate) / 100;
+        const dailySaving = dayCostWithoutBattery - nightCostPerDay;
+        const yearlySaving = dailySaving * 365;
+        const tenYearSaving = yearlySaving * 10;
+
+        const savingsPot10Yr = state.batteryCost * Math.pow(1 + SAVINGS_RATE, 10);
+        const savingsInterest10Yr = savingsPot10Yr - state.batteryCost;
+        const tenYearNetVsCost = tenYearSaving - state.batteryCost;
+        const tenYearDiffVsPot = tenYearSaving - savingsPot10Yr;
+
+        el('usageLabel').textContent = state.hasHeatPump
+          ? `${batteryUsableKwhPerDay.toFixed(1)} + ${heatPumpExtraKwh} = ${totalHouseholdNeedKwh.toFixed(1)} kWh/day`
+          : `${batteryUsableKwhPerDay.toFixed(1)} kWh/day (${state.usagePct}%)`;
+
+        const impactNote = el('heatPumpImpactNote');
+        if (state.hasHeatPump) {
+          impactNote.classList.remove('hidden');
+          const recommendedBatteryKwh = Math.ceil(totalHouseholdNeedKwh / (state.usagePct / 100));
+          impactNote.innerHTML =
+            `<strong>Heat pump effect:</strong> Estimated daily need is <strong>${totalHouseholdNeedKwh.toFixed(1)} kWh/day</strong> (typically 12–18 kWh extra in winter, less in summer). ` +
+            (state.batterySize < totalHouseholdNeedKwh
+              ? `Your <strong>${state.batterySize} kWh</strong> battery can cover up to <strong>${kwhCoveredByBattery.toFixed(1)} kWh/day</strong>; the remaining <strong>${remainingDaytimeNeedKwh.toFixed(1)} kWh/day</strong> would still pay daytime prices. A ~<strong>${recommendedBatteryKwh} kWh</strong> battery would cover the full estimate.`
+              : `Your <strong>${state.batterySize} kWh</strong> battery is large enough to cover the full ${totalHouseholdNeedKwh.toFixed(1)} kWh/day estimate.`);
+        } else {
+          impactNote.classList.add('hidden');
+          impactNote.textContent = '';
+        }
+
+        el('dailySaving').textContent = fmtGBPExact(Math.max(0, dailySaving));
+        el('yearlySaving').textContent = fmtGBP(Math.max(0, yearlySaving));
+        el('tenYearSavingSub').textContent = `${fmtGBP(Math.max(0, tenYearSaving))} over 10 years`;
+
+        // Toggle 5% savings comparison UI
+        el('savingsAccountCard').classList.toggle('hidden', !state.compareSavings);
+        el('barSavingsRow').classList.toggle('hidden', !state.compareSavings);
+        el('savingsPotHeader').classList.toggle('hidden', !state.compareSavings);
+        el('savingsDiffHeader').classList.toggle('hidden', !state.compareSavings);
+        el('summaryCardsGrid').className = state.compareSavings
+          ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
+          : 'grid grid-cols-1 sm:grid-cols-3 gap-4';
+
+        el('savingsAccountValue').textContent = fmtGBP(savingsPot10Yr);
+        el('savingsAccountInterest').textContent = `+${fmtGBP(savingsInterest10Yr)} interest`;
+
+        if (state.compareSavings) {
+          el('netCardLabel').textContent = 'Battery vs 5% pot';
+          el('tenYearNet').textContent = `${tenYearDiffVsPot >= 0 ? '+' : '-'}${fmtGBP(Math.abs(tenYearDiffVsPot))}`;
+          el('tenYearNet').className = `text-2xl font-extrabold tabular-nums mt-1 ${tenYearDiffVsPot >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+          el('tenYearNetSub').textContent = `net vs cost: ${tenYearNetVsCost >= 0 ? '+' : '-'}${fmtGBP(Math.abs(tenYearNetVsCost))}`;
+        } else {
+          el('netCardLabel').textContent = 'Net after 10 years';
+          el('tenYearNet').textContent = `${tenYearNetVsCost >= 0 ? '+' : '-'}${fmtGBP(Math.abs(tenYearNetVsCost))}`;
+          el('tenYearNet').className = `text-2xl font-extrabold tabular-nums mt-1 ${tenYearNetVsCost >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+          el('tenYearNetSub').textContent = `savings minus ${fmtGBP(state.batteryCost)} cost`;
+        }
+
+        const banner = el('verdictBanner');
+        const badge = el('verdictBadge');
+
+        if (yearlySaving <= 0) {
+          banner.className = 'rounded-2xl border p-5 sm:p-6 bg-amber-50 border-amber-200 transition-colors';
+          badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-200 text-amber-900';
+          badge.textContent = 'No Saving Yet';
+          el('verdictTitle').textContent = "Night price isn't cheap enough to save money";
+          el('verdictSubtitle').textContent = "With your current rates and charging loss, you'd need a bigger gap between night and day prices.";
+        } else {
+          const paybackYears = state.batteryCost / yearlySaving;
+          if (state.compareSavings) {
+            if (tenYearDiffVsPot >= 0) {
+              banner.className = 'rounded-2xl border p-5 sm:p-6 bg-emerald-50 border-emerald-200 transition-colors';
+              badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-200/80 text-emerald-900';
+              badge.textContent = 'Beats 5% Savings';
+              el('verdictTitle').textContent = `Pays back in ~${paybackYears.toFixed(1)} years & beats 5% savings by ${fmtGBP(tenYearDiffVsPot)}`;
+              el('verdictSubtitle').textContent = `Bill savings reach ${fmtGBP(tenYearSaving)} over 10 years vs ${fmtGBP(savingsPot10Yr)} in a 5% account.`;
+            } else {
+              banner.className = 'rounded-2xl border p-5 sm:p-6 bg-amber-50 border-amber-200 transition-colors';
+              badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-200 text-amber-900';
+              badge.textContent = '5% Savings Ahead';
+              el('verdictTitle').textContent = `Pays back in ~${paybackYears.toFixed(1)} years, but 5% savings is ${fmtGBP(Math.abs(tenYearDiffVsPot))} ahead`;
+              el('verdictSubtitle').textContent = `A 5% account reaches ${fmtGBP(savingsPot10Yr)} over 10 years vs ${fmtGBP(tenYearSaving)} in battery bill savings.`;
+            }
+          } else {
+            banner.className = 'rounded-2xl border p-5 sm:p-6 bg-emerald-50 border-emerald-200 transition-colors';
+            badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-200/80 text-emerald-900';
+            badge.textContent = 'Payback Estimate';
+            el('verdictTitle').textContent = `Pays for itself in about ${paybackYears.toFixed(1)} years`;
+            el('verdictSubtitle').textContent = `After that, every year it runs keeps roughly ${fmtGBP(yearlySaving)} in your pocket.`;
+          }
+        }
+
+        const maxBar = Math.max(
+          state.batteryCost,
+          Math.max(0, tenYearSaving),
+          state.compareSavings ? savingsPot10Yr : 0,
+          1
+        );
+        el('barCostLabel').textContent = fmtGBP(state.batteryCost);
+        el('barSavingLabel').textContent = fmtGBP(Math.max(0, tenYearSaving));
+        el('barSavingsAccountLabel').textContent = fmtGBP(savingsPot10Yr);
+        el('barCost').style.width = `${Math.max(4, (state.batteryCost / maxBar) * 100)}%`;
+        el('barSaving').style.width = `${Math.max(0, (tenYearSaving / maxBar) * 100)}%`;
+        el('barSavingsAccount').style.width = `${Math.max(4, (savingsPot10Yr / maxBar) * 100)}%`;
+
+        const tbody = el('breakdownBody');
+        tbody.innerHTML = '';
+        [1, 3, 5, 7, 10, 12].forEach((yr) => {
+          const saved = yearlySaving * yr;
+          const balanceVsCost = saved - state.batteryCost;
+          const pot = state.batteryCost * Math.pow(1 + SAVINGS_RATE, yr);
+          const diffVsPot = saved - pot;
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td class="py-2 pr-3 font-medium text-slate-800">Year ${yr}</td>
+            <td class="py-2 px-3 text-right text-slate-700">${fmtGBP(saved)}</td>
+            <td class="py-2 px-3 text-right font-semibold ${balanceVsCost >= 0 ? 'text-emerald-700' : 'text-slate-500'}">
+              ${balanceVsCost >= 0 ? '+' : '-'}${fmtGBP(Math.abs(balanceVsCost))}
+            </td>
+            ${state.compareSavings ? `<td class="py-2 px-3 text-right text-sky-700 font-medium">${fmtGBP(pot)}</td>` : ''}
+            ${state.compareSavings ? `<td class="py-2 pl-3 text-right font-bold ${diffVsPot >= 0 ? 'text-emerald-700' : 'text-amber-700'}">${diffVsPot >= 0 ? '+' : '-'}${fmtGBP(Math.abs(diffVsPot))}</td>` : ''}
+          `;
+          tbody.appendChild(row);
+        });
+
+        el('formulaSummary').textContent =
+          `Each night you buy ${kwhBoughtAtNight.toFixed(1)} kWh at ${state.nightRate.toFixed(1)}p (${fmtGBPExact(nightCostPerDay)}) to cover ${kwhCoveredByBattery.toFixed(1)} kWh during the day` +
+          (state.hasHeatPump ? ` (out of ${totalHouseholdNeedKwh.toFixed(1)} kWh/day including +15 kWh/day heat pump estimate)` : '') +
+          `. Buying those same ${kwhCoveredByBattery.toFixed(1)} kWh at ${state.dayRate.toFixed(1)}p would cost ${fmtGBPExact(dayCostWithoutBattery)} — saving ${fmtGBPExact(Math.max(0, dailySaving))} a day.`;
+
+        updateActiveButtons();
+      }
+
+      const bindPair = (inputId, sliderId, key, min = 0) => {
+        el(inputId).addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          if (!Number.isNaN(v)) {
+            state[key] = Math.max(min, v);
+            el(sliderId).value = v;
+            calculate();
+          }
+        });
+        el(sliderId).addEventListener('input', (e) => {
+          state[key] = parseFloat(e.target.value);
+          el(inputId).value = state[key];
+          calculate();
+        });
+      };
+
+      bindPair('batteryCostInput', 'batteryCostSlider', 'batteryCost', 500);
+      bindPair('batterySizeInput', 'batterySizeSlider', 'batterySize', 1);
+      bindPair('nightRateInput', 'nightRateSlider', 'nightRate', 0);
+      bindPair('dayRateInput', 'dayRateSlider', 'dayRate', 1);
+
+      el('usageSlider').addEventListener('input', (e) => {
+        state.usagePct = parseFloat(e.target.value);
+        calculate();
+      });
+
+      el('lossInput').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) {
+          state.lossPct = Math.min(25, Math.max(0, v));
+          calculate();
+        }
+      });
+
+      el('savingsCompareToggle').addEventListener('change', (e) => {
+        state.compareSavings = e.target.checked;
+        calculate();
+      });
+
+      el('heatPumpToggle').addEventListener('change', (e) => {
+        state.hasHeatPump = e.target.checked;
+        calculate();
+      });
+
+      document.querySelectorAll('.size-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.batterySize = parseFloat(btn.dataset.sizePreset);
+          state.batteryCost = parseFloat(btn.dataset.costPreset);
+          el('batterySizeInput').value = state.batterySize;
+          el('batterySizeSlider').value = state.batterySize;
+          el('batteryCostInput').value = state.batteryCost;
+          el('batteryCostSlider').value = state.batteryCost;
+          calculate();
+        });
+      });
+
+      document.querySelectorAll('.night-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.nightRate = parseFloat(btn.dataset.nightPreset);
+          el('nightRateInput').value = state.nightRate;
