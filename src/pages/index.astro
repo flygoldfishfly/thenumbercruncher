@@ -50,10 +50,16 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </section>
 
-    <section id="landlord" class="space-y-4">
+<section id="landlord" class="space-y-4">
       <h2 class="text-xl font-bold text-slate-900">Landlord</h2>
-      <div class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
-        More landlord tools coming soon.
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/landlord/calculators/rental-yield-calculator/"
+          class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300">
+          <h3 class="font-bold text-slate-900">Landlord Rental Calculator</h3>
+          <p class="mt-1 text-sm text-slate-600">
+            Check rental income, costs, and what is left over before tax.
+          </p>
+        </a>
       </div>
     </section>
   </main>
