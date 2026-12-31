@@ -3,8 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Etsy Living-Wage Calculator — TheNumberCruncher.co.uk"
-  description="Work out how many items you need to sell on Etsy to pay yourself a living wage in the UK. Plain-English calculator covering materials, postage, wrapping, Etsy fees, returns, tax, and shop bills."
+  title="Can You Make A Living From Etsy? — TheNumberCruncher.co.uk"
+  description="Work out how many items you need to sell on Etsy to pay yourself a living wage in the UK. Free calculator covering materials, postage, wrapping, Etsy fees, returns, tax, and shop bills."
 >
   <style is:inline>
     /* Clean range sliders matching the site utility aesthetic */
@@ -68,17 +68,11 @@ import Layout from '../../../layouts/Layout.astro';
     </nav>
 
     <!-- Page Title -->
-    <div class="mb-8">
-      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-200/75 text-slate-700 text-xs font-semibold mb-3">
-        <span>/work/calculators/etsy-living-wage-calculator</span>
-        <span aria-hidden="true">•</span>
-        <span>Plain-English Reality Check</span>
-      </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-        Etsy Living-Wage Calculator
+        Can You Making A Living From Etsy?
       </h1>
       <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-        Find out how many items you really need to sell on Etsy to pay yourself a living wage in the UK. Built for first-time makers — no business jargon, just the money going in, the fees coming out, and what lands in your pocket.
+        Find out how many items you really need to sell on Etsy to pay yourself a living wage in the UK. No business jargon, just the money going in, the fees coming out, and what lands in your pocket.
       </p>
     </div>
 
@@ -122,7 +116,7 @@ import Layout from '../../../layouts/Layout.astro';
                 <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">%</span>
               </div>
             </div>
-            <p class="text-[11px] text-slate-500">Rough slice of your profit to hold back for the tax office so bills do not surprise you.</p>
+            <p class="text-[11px] text-slate-500">Rough slice of your profit to hold back for the tax office so bills do not surprise you (20% covers income tax for most people).</p>
             <input id="taxSetAsideSlider" type="range" min="0" max="50" step="1" value="20" class="w-full" />
           </div>
         </div>
@@ -171,7 +165,7 @@ import Layout from '../../../layouts/Layout.astro';
               <input id="packagingCostInput" type="number" min="0" max="100" step="0.1" value="0.85"
                 class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
             </div>
-            <p class="text-[11px] text-slate-500">Mailers, tissue paper, stickers, and thank-you cards.</p>
+            <p class="text-[11px] text-slate-500">Envelopes, tissue paper, stickers, and thank-you cards.</p>
             <input id="packagingSlider" type="range" min="0" max="10" step="0.1" value="0.85" class="w-full" />
           </div>
         </div>
@@ -228,7 +222,7 @@ import Layout from '../../../layouts/Layout.astro';
                   <label for="extraAdsInput" class="block font-semibold text-slate-700">Extra adverts cut (%)</label>
                   <input id="extraAdsInput" type="number" min="0" max="30" step="0.25" value="0"
                     class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
-                  <span class="text-[11px] text-slate-500 block mt-0.5">Blended cost of outside ads.</span>
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Etsy offers the option to spend extra on ads</span>
                 </div>
               </div>
 
@@ -274,14 +268,10 @@ import Layout from '../../../layouts/Layout.astro';
               <label for="hoursPerWeekInput" class="block text-xs font-semibold text-slate-800">Hours per week</label>
               <input id="hoursPerWeekInput" type="number" min="1" max="80" step="1" value="35"
                 class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
-              <p class="text-[11px] text-slate-500">Making, packing, replying, and listing.</p>
+              <p class="text-[11px] text-slate-500">How much time will it take up (so we can calculate hourly wage.</p>
             </div>
           </div>
 
-          <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
-            <strong>Returns drag:</strong> refunds and damaged parcels spread across all orders, so you do not count refunded sales as full profit.
-          </p>
-        </div>
       </section>
 
       <!-- RIGHT COLUMN: OUTPUTS (7 cols) -->
