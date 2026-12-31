@@ -573,4 +573,168 @@ import Layout from '../../../layouts/Layout.astro';
         // Etsy fees before optional 20% sales tax on fees
         const saleCutFee = orderTotal * (state.saleCutPct / 100);
         const cardFee = orderTotal * (state.cardPct / 100) + state.cardFixed;
-        const ukRunningFee = orderTotal * (state.ukRunningFeePct /
+        const ukRunningFee = orderTotal * (state.ukRunningFeePct / 100);
+        const adsFee = orderTotal * (state.extraAdsPct / 100);
+        const rawFees = state.listingFee + saleCutFee + cardFee + ukRunningFee + adsFee;
+        const totalFees = state.salesTaxOnFees ? rawFees * 1.2 : rawFees;
+
+        // Postage gap (only negative impact if actual postage exceeds buyer delivery)
+        const postageGap = Math.max(0, state.actualPostage - state.buyerDelivery);
+
+        // Expected return drag per item sold (refunded item margin loss + return postage/write-off)
+        const returnRate = state.returnRatePct / 100;
+        const baseContributionBeforeReturns = orderTotal - totalFees - state.actualPostage - state.materialsCost - state.packagingCost;
+        const returnDrag = returnRate * (Math.max(0, baseContributionBeforeReturns) + state.returnLoss);
+
+        // Net money kept per item before shop bills & tax
+        const keptPerItem = state.salePrice - state.materialsCost - state.packagingCost - postageGap - totalFees - returnDrag;
+
+        // Tax & yearly pot
+        const taxMultiplier = Math.max(0.05, 1 - state.taxSetAsidePct / 100);
+        const profitBeforeTax = state.targetPocket / taxMultiplier;
+        const taxHoldback = profitBeforeTax - state.targetPocket;
+        const totalPot = profitBeforeTax + state.yearlyBills;
+
+        el.profitBeforeTaxOut.textContent = fmtGBP0(profitBeforeTax);
+        el.taxHoldbackOut.textContent = `Includes ${fmtGBP0(taxHoldback)} held for tax`;
+        el.billsOut.textContent = fmtGBP0(state.yearlyBills);
+        el.totalPotOut.textContent = fmtGBP0(totalPot);
+
+        // Implied hourly pay on target pocket
+        const yearlyHours = state.hoursPerWeek * 52;
+        const impliedHourly = state.targetPocket / yearlyHours;
+        el.impliedHourlyBadge.textContent = `Implied pay: ${fmtGBP(impliedHourly)} / hour`;
+
+        // Breakdown labels & stacked bar
+        el.lblMaterials.textContent = fmtGBP(state.materialsCost);
+        el.lblWrapping.textContent = fmtGBP(state.packagingCost);
+        el.lblPostageGap.textContent = fmtGBP(postageGap);
+        el.lblFees.textContent = fmtGBP(totalFees);
+        el.lblReturns.textContent = fmtGBP(returnDrag);
+        el.lblLeftover.textContent = fmtGBP(keptPerItem);
+        el.unitSummaryLine.textContent = `Kept before tax & bills: ${fmtGBP(keptPerItem)} per item`;
+
+        const barSum = Math.max(
+          state.materialsCost + state.packagingCost + postageGap + totalFees + returnDrag + Math.max(0, keptPerItem),
+          0.01
+        );
+        const pct = (v) => `${(Math.max(0, v) / barSum) * 100}%`;
+        el.segMaterials.style.width = pct(state.materialsCost);
+        el.segWrapping.style.width = pct(state.packagingCost);
+        el.segPostageGap.style.width = pct(postageGap);
+        el.segFees.style.width = pct(totalFees);
+        el.segReturns.style.width = pct(returnDrag);
+        el.segLeftover.style.width = pct(Math.max(0, keptPerItem));
+
+        if (keptPerItem <= 0) {
+          el.lossWarning.classList.remove('hidden');
+          el.thresholdWarning.classList.add('hidden');
+          el.verdictBanner.className = 'rounded-2xl border p-5 sm:p-6 bg-rose-50 border-rose-200 shadow-sm transition-colors';
+          el.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-200 text-rose-950';
+          el.verdictBadge.textContent = 'Losing Money Per Sale';
+          el.verdictHeadline.textContent = 'Impossible at these prices';
+          el.verdictSubtext.innerHTML = `You keep <strong>${fmtGBP(keptPerItem)}</strong> per item, so selling more will never reach your <strong>${fmtGBP0(state.targetPocket)}</strong> pocket target.`;
+          el.itemsYear.textContent = '—';
+          el.itemsMonth.textContent = '—';
+          el.itemsWeek.textContent = '—';
+          el.totalSalesNeeded.textContent = '—';
+          return;
+        }
+
+        el.lossWarning.classList.add('hidden');
+        el.verdictBanner.className = 'rounded-2xl border p-5 sm:p-6 bg-white border-slate-200 shadow-sm transition-colors';
+        el.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
+        el.verdictBadge.textContent = 'Target Sales Needed';
+
+        const unitsYear = Math.ceil(totalPot / keptPerItem);
+        const unitsMonth = Math.ceil(unitsYear / 12);
+        const unitsWeek = Math.ceil(unitsYear / 52);
+        const grossSales = unitsYear * orderTotal;
+
+        el.itemsYear.textContent = unitsYear.toLocaleString('en-GB');
+        el.itemsMonth.textContent = unitsMonth.toLocaleString('en-GB');
+        el.itemsWeek.textContent = unitsWeek.toLocaleString('en-GB');
+        el.totalSalesNeeded.textContent = fmtGBP0(grossSales);
+
+        el.verdictHeadline.textContent = `Sell ${unitsYear.toLocaleString('en-GB')} items a year`;
+        el.verdictSubtext.innerHTML = `That is about <strong>${unitsMonth.toLocaleString('en-GB')} a month</strong> or <strong>${unitsWeek.toLocaleString('en-GB')} a week</strong> to cover ${fmtGBP0(state.yearlyBills)} in shop bills, hold back ${state.taxSetAsidePct}% for tax, and keep <strong>${fmtGBP0(state.targetPocket)}</strong> in your pocket.`;
+
+        if (grossSales >= 85000) {
+          el.thresholdWarning.classList.remove('hidden');
+        } else {
+          el.thresholdWarning.classList.add('hidden');
+        }
+      }
+
+      // Synced sliders
+      function bindPair(input, slider, minSlider, maxSlider) {
+        slider.addEventListener('input', () => {
+          input.value = slider.value;
+          calculate();
+        });
+        input.addEventListener('input', () => {
+          const v = parseFloat(input.value);
+          if (Number.isFinite(v)) {
+            slider.value = clamp(v, minSlider, maxSlider);
+            calculate();
+          }
+        });
+      }
+
+      bindPair(el.targetPocketInput, el.targetPocketSlider, 5000, 80000);
+      bindPair(el.taxSetAsideInput, el.taxSetAsideSlider, 0, 50);
+      bindPair(el.packagingCostInput, el.packagingSlider, 0, 10);
+
+      // All other inputs
+      [
+        el.salePriceInput,
+        el.buyerDeliveryInput,
+        el.actualPostageInput,
+        el.materialsCostInput,
+        el.listingFeeInput,
+        el.saleCutInput,
+        el.cardPctInput,
+        el.cardFixedInput,
+        el.ukRunningFeeInput,
+        el.extraAdsInput,
+        el.salesTaxOnFeesToggle,
+        el.returnRateInput,
+        el.returnLossInput,
+        el.yearlyBillsInput,
+        el.hoursPerWeekInput,
+      ].forEach((node) => {
+        node.addEventListener('input', calculate);
+        node.addEventListener('change', calculate);
+      });
+
+      // Reset
+      el.resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULTS);
+        el.targetPocketInput.value = DEFAULTS.targetPocket;
+        el.targetPocketSlider.value = DEFAULTS.targetPocket;
+        el.taxSetAsideInput.value = DEFAULTS.taxSetAsidePct;
+        el.taxSetAsideSlider.value = DEFAULTS.taxSetAsidePct;
+        el.salePriceInput.value = DEFAULTS.salePrice;
+        el.buyerDeliveryInput.value = DEFAULTS.buyerDelivery;
+        el.actualPostageInput.value = DEFAULTS.actualPostage;
+        el.materialsCostInput.value = DEFAULTS.materialsCost;
+        el.packagingCostInput.value = DEFAULTS.packagingCost;
+        el.packagingSlider.value = DEFAULTS.packagingCost;
+        el.listingFeeInput.value = DEFAULTS.listingFee;
+        el.saleCutInput.value = DEFAULTS.saleCutPct;
+        el.cardPctInput.value = DEFAULTS.cardPct;
+        el.cardFixedInput.value = DEFAULTS.cardFixed;
+        el.ukRunningFeeInput.value = DEFAULTS.ukRunningFeePct;
+        el.extraAdsInput.value = DEFAULTS.extraAdsPct;
+        el.salesTaxOnFeesToggle.checked = DEFAULTS.salesTaxOnFees;
+        el.returnRateInput.value = DEFAULTS.returnRatePct;
+        el.returnLossInput.value = DEFAULTS.returnLoss;
+        el.yearlyBillsInput.value = DEFAULTS.yearlyBills;
+        el.hoursPerWeekInput.value = DEFAULTS.hoursPerWeek;
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+</Layout>
