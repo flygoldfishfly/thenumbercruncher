@@ -58,9 +58,9 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
           <div>
             <label class="block text-sm font-semibold text-slate-800 mb-1.5">Region</label>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-location="england" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-indigo-50 border-indigo-500 text-indigo-700">England &amp; NI</button>
-              <button type="button" data-location="scotland" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-white border-slate-200 text-slate-700">Scotland</button>
-              <button type="button" data-location="wales" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-white border-slate-200 text-slate-700">Wales</button>
+              <button type="button" data-location="england" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-indigo-50 border-indigo-500 text-indigo-700 cursor-pointer">England &amp; NI</button>
+              <button type="button" data-location="scotland" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-white border-slate-200 text-slate-700 cursor-pointer">Scotland</button>
+              <button type="button" data-location="wales" class="loc-btn py-2 px-2 rounded-xl border text-xs sm:text-sm font-semibold bg-white border-slate-200 text-slate-700 cursor-pointer">Wales</button>
             </div>
 
             <div class="mt-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
@@ -93,8 +93,8 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
 
           <div class="pt-3 border-t border-slate-100 space-y-4">
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" data-finance="mortgage" class="fin-btn py-2.5 px-3 rounded-xl border text-sm font-semibold bg-indigo-50 border-indigo-500 text-indigo-700">Buy-to-Let Mortgage</button>
-              <button type="button" data-finance="cash" class="fin-btn py-2.5 px-3 rounded-xl border text-sm font-semibold bg-white border-slate-200 text-slate-700">Cash Purchase</button>
+              <button type="button" data-finance="mortgage" class="fin-btn py-2.5 px-3 rounded-xl border text-sm font-semibold bg-indigo-50 border-indigo-500 text-indigo-700 cursor-pointer">Buy-to-Let Mortgage</button>
+              <button type="button" data-finance="cash" class="fin-btn py-2.5 px-3 rounded-xl border text-sm font-semibold bg-white border-slate-200 text-slate-700 cursor-pointer">Cash Purchase</button>
             </div>
 
             <div id="mortgageFields" class="space-y-4">
@@ -117,8 +117,8 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
                 <div>
                   <label class="block text-sm font-semibold text-slate-800 mb-1">Type</label>
                   <div class="grid grid-cols-2 gap-1.5">
-                    <button type="button" data-mtype="interest-only" class="mtype-btn py-2.5 px-1.5 rounded-xl border text-xs font-semibold bg-indigo-50 border-indigo-500 text-indigo-700">IO</button>
-                    <button type="button" data-mtype="repayment" class="mtype-btn py-2.5 px-1.5 rounded-xl border text-xs font-semibold bg-white border-slate-200 text-slate-700">Repay</button>
+                    <button type="button" data-mtype="interest-only" class="mtype-btn py-2.5 px-1.5 rounded-xl border text-xs font-semibold bg-indigo-50 border-indigo-500 text-indigo-700 cursor-pointer">IO</button>
+                    <button type="button" data-mtype="repayment" class="mtype-btn py-2.5 px-1.5 rounded-xl border text-xs font-semibold bg-white border-slate-200 text-slate-700 cursor-pointer">Repay</button>
                   </div>
                 </div>
                 <div id="termWrap">
@@ -190,8 +190,8 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
               <div class="flex items-center justify-between mb-1">
                 <label for="estateServiceCharge" class="text-sm font-semibold text-slate-800">Estate service charge</label>
                 <div class="inline-flex rounded-md border border-slate-300 bg-white p-0.5 text-xs">
-                  <button type="button" data-scfreq="year" class="sc-freq-btn px-2 py-0.5 rounded font-semibold bg-indigo-600 text-white">/yr</button>
-                  <button type="button" data-scfreq="month" class="sc-freq-btn px-2 py-0.5 rounded font-semibold text-slate-600">/mo</button>
+                  <button type="button" data-scfreq="year" class="sc-freq-btn px-2 py-0.5 rounded font-semibold bg-indigo-600 text-white cursor-pointer">/yr</button>
+                  <button type="button" data-scfreq="month" class="sc-freq-btn px-2 py-0.5 rounded font-semibold text-slate-600 cursor-pointer">/mo</button>
                 </div>
               </div>
               <input id="estateServiceCharge" type="number" min="0" step="10" value="250" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium" />
@@ -207,8 +207,8 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
               <div class="flex items-center justify-between mb-1">
                 <label for="maintenanceValue" class="text-sm font-semibold text-slate-800">Maintenance</label>
                 <div class="inline-flex rounded-md border border-slate-300 bg-white p-0.5 text-xs">
-                  <button type="button" data-maintmode="gbp" class="maint-mode-btn px-2 py-0.5 rounded font-semibold bg-indigo-600 text-white">£/yr</button>
-                  <button type="button" data-maintmode="pct" class="maint-mode-btn px-2 py-0.5 rounded font-semibold text-slate-600">% rent</button>
+                  <button type="button" data-maintmode="gbp" class="maint-mode-btn px-2 py-0.5 rounded font-semibold bg-indigo-600 text-white cursor-pointer">£/yr</button>
+                  <button type="button" data-maintmode="pct" class="maint-mode-btn px-2 py-0.5 rounded font-semibold text-slate-600 cursor-pointer">% rent</button>
                 </div>
               </div>
               <input id="maintenanceValue" type="number" min="0" step="50" value="1200" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium" />
@@ -292,164 +292,140 @@ import AwinCtaBox from '../../components/AwinCtaBox.astro';
 
   <script is:inline src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script is:inline>
-    const state = {
-      location: 'england',
-      finance: 'mortgage',
-      mtype: 'interest-only',
-      scfreq: 'year',
-      maintmode: 'gbp',
-    };
+    window.addEventListener('DOMContentLoaded', () => {
+      const state = {
+        location: 'england',
+        finance: 'mortgage',
+        mtype: 'interest-only',
+        scfreq: 'year',
+        maintmode: 'gbp',
+      };
 
-    const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
-    let chart;
+      const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+      let chart = null;
 
-    function calcTax(price, region) {
-      if (region === 'england') {
-        const bands = [
-          [125000, 0.05],
-          [125000, 0.07],
-          [675000, 0.10],
-          [575000, 0.15],
-          [Infinity, 0.17],
-        ];
-        let rem = price, tax = 0;
-        for (const [cap, rate] of bands) {
-          const chunk = Math.max(0, Math.min(rem, cap));
-          tax += chunk * rate;
-          rem -= chunk;
-          if (rem <= 0) break;
+      function calcTax(price, region) {
+        if (region === 'england') {
+          const bands = [
+            [125000, 0.05],
+            [125000, 0.07],
+            [675000, 0.10],
+            [575000, 0.15],
+            [Infinity, 0.17],
+          ];
+          let rem = price, tax = 0;
+          for (const [cap, rate] of bands) {
+            const chunk = Math.max(0, Math.min(rem, cap));
+            tax += chunk * rate;
+            rem -= chunk;
+            if (rem <= 0) break;
+          }
+          return Math.round(tax);
         }
-        return Math.round(tax);
-      }
-      if (region === 'scotland') {
-        // LBTT + 8% ADS estimate
-        const ads = price * 0.08;
-        let lbtt = 0;
-        if (price > 145000) lbtt += Math.min(price - 145000, 105000) * 0.02;
-        if (price > 250000) lbtt += Math.min(price - 250000, 75000) * 0.05;
-        if (price > 325000) lbtt += Math.min(price - 325000, 425000) * 0.10;
-        if (price > 750000) lbtt += (price - 750000) * 0.12;
-        return Math.round(lbtt + ads);
-      }
-      // Wales LTT + higher rates estimate
-      let ltt = Math.min(price, 180000) * 0.05;
-      if (price > 180000) ltt += Math.min(price - 180000, 70000) * 0.085;
-      if (price > 250000) ltt += Math.min(price - 250000, 150000) * 0.10;
-      if (price > 400000) ltt += Math.min(price - 400000, 350000) * 0.125;
-      if (price > 750000) ltt += Math.min(price - 750000, 750000) * 0.15;
-      if (price > 1500000) ltt += (price - 1500000) * 0.17;
-      return Math.round(ltt);
-    }
-
-    function val(id) {
-      return Math.max(0, Number(document.getElementById(id).value) || 0);
-    }
-
-    function update() {
-      const price = val('purchasePrice');
-      const convey = val('conveyancing');
-      const upfront = val('otherUpfront');
-      const autoTax = calcTax(price, state.location);
-      const override = document.getElementById('overrideSdltToggle').checked;
-      document.getElementById('sdltManualWrap').classList.toggle('hidden', !override);
-      const tax = override ? val('sdltManualInput') : autoTax;
-      document.getElementById('sdltAutoDisplay').textContent = gbp.format(autoTax);
-
-      const depPct = Math.min(100, val('depositPct'));
-      const deposit = state.finance === 'cash' ? price : price * (depPct / 100);
-      const loan = state.finance === 'cash' ? 0 : Math.max(0, price - deposit);
-      document.getElementById('depositAmountBadge').textContent = `${gbp.format(deposit)} deposit`;
-
-      const rate = val('interestRate') / 100;
-      const term = Math.max(1, val('mortgageTerm'));
-      let monthlyMort = 0;
-      if (loan > 0) {
-        if (state.mtype === 'interest-only') {
-          monthlyMort = (loan * rate) / 12;
-        } else {
-          const r = rate / 12;
-          const n = term * 12;
-          monthlyMort = r === 0 ? loan / n : (loan * r) / (1 - Math.pow(1 + r, -n));
+        if (region === 'scotland') {
+          const ads = price * 0.08;
+          let lbtt = 0;
+          if (price > 145000) lbtt += Math.min(price - 145000, 105000) * 0.02;
+          if (price > 250000) lbtt += Math.min(price - 250000, 75000) * 0.05;
+          if (price > 325000) lbtt += Math.min(price - 325000, 425000) * 0.10;
+          if (price > 750000) lbtt += (price - 750000) * 0.12;
+          return Math.round(lbtt + ads);
         }
+        let ltt = Math.min(price, 180000) * 0.05;
+        if (price > 180000) ltt += Math.min(price - 180000, 70000) * 0.085;
+        if (price > 250000) ltt += Math.min(price - 250000, 150000) * 0.10;
+        if (price > 400000) ltt += Math.min(price - 400000, 350000) * 0.125;
+        if (price > 750000) ltt += Math.min(price - 750000, 750000) * 0.15;
+        if (price > 1500000) ltt += (price - 1500000) * 0.17;
+        return Math.round(ltt);
       }
 
-      const rent = val('monthlyRent');
-      const grossAnnualRent = rent * 12;
-      const voidWeeks = Math.min(52, val('voidWeeks'));
-      const netAnnualRent = grossAnnualRent * (1 - voidWeeks / 52);
-
-      const agentPct = val('agentFeePct') / 100;
-      const agentAnnual = grossAnnualRent * agentPct;
-      document.getElementById('agentFeeMonthlyBadge').textContent = `${gbp.format(agentAnnual / 12)} / mo`;
-
-      const prsFee = val('prsDatabaseFee');
-      const estateCharge = state.scfreq === 'month' ? val('estateServiceCharge') * 12 : val('estateServiceCharge');
-      const insurance = val('insuranceAnnual');
-      const maintInput = val('maintenanceValue');
-      const maintenance = state.maintmode === 'pct' ? grossAnnualRent * (maintInput / 100) : maintInput;
-      const certs = val('safetyCertsAnnual');
-      const groundRent = val('groundRentAnnual');
-
-      const opCosts = agentAnnual + prsFee + estateCharge + insurance + maintenance + certs + groundRent;
-      const annualCashFlow = netAnnualRent - opCosts - monthlyMort * 12;
-      const monthlyCashFlow = annualCashFlow / 12;
-      const totalCashRequired = deposit + tax + convey + upfront;
-
-      const grossYield = price > 0 ? (grossAnnualRent / price) * 100 : 0;
-      const netYield = price > 0 ? ((netAnnualRent - opCosts) / price) * 100 : 0;
-      const cocYield = totalCashRequired > 0 ? (annualCashFlow / totalCashRequired) * 100 : 0;
-
-      document.getElementById('grossYield').textContent = `${grossYield.toFixed(1)}%`;
-      document.getElementById('netYield').textContent = `${netYield.toFixed(1)}%`;
-      document.getElementById('cocYield').textContent = `${cocYield.toFixed(1)}%`;
-      document.getElementById('totalCashRequired').textContent = gbp.format(totalCashRequired);
-      document.getElementById('netAnnualRent').textContent = gbp.format(netAnnualRent);
-      document.getElementById('annualOperatingCosts').textContent = gbp.format(opCosts);
-      document.getElementById('monthlyMortgage').textContent = gbp.format(monthlyMort);
-
-      const cfEl = document.getElementById('monthlyCashFlow');
-      cfEl.textContent = gbp.format(monthlyCashFlow);
-      cfEl.className = `font-bold ${monthlyCashFlow >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
-
-      const badge = document.getElementById('verdictBadge');
-      if (monthlyCashFlow >= 150 && netYield >= 4.5) {
-        badge.textContent = 'Strong cash flow';
-        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
-      } else if (monthlyCashFlow >= 0) {
-        badge.textContent = 'Tight / marginal';
-        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300';
-      } else {
-        badge.textContent = 'Negative cash flow';
-        badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+      function val(id) {
+        const el = document.getElementById(id);
+        return el ? Math.max(0, Number(el.value) || 0) : 0;
       }
 
-      const ctx = document.getElementById('breakdownChart');
-      const data = [Math.max(0, annualCashFlow), monthlyMort * 12, opCosts, grossAnnualRent - netAnnualRent];
-      if (!chart && window.Chart) {
-        chart = new Chart(ctx, {
-          type: 'doughnut',
-          data: {
-            labels: ['Cash flow', 'Mortgage', 'Operating costs', 'Voids'],
-            datasets: [{ data, backgroundColor: ['#10b981', '#4f46e5', '#f59e0b', '#94a3b8'] }],
-          },
-          options: { plugins: { legend: { position: 'bottom' } } },
-        });
-      } else if (chart) {
-        chart.data.datasets[0].data = data;
-        chart.update();
-      }
-    }
+      function update() {
+        const price = val('purchasePrice');
+        const convey = val('conveyancing');
+        const upfront = val('otherUpfront');
+        const autoTax = calcTax(price, state.location);
 
-    // Accordions
-    document.querySelectorAll('[data-accordion-target]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.accordionTarget).classList.toggle('hidden');
-      });
-    });
+        const labelEl = document.getElementById('sdltLabel');
+        if (labelEl) {
+          if (state.location === 'scotland') labelEl.textContent = 'Estimated LBTT + 8% ADS';
+          else if (state.location === 'wales') labelEl.textContent = 'Estimated LTT (higher rates)';
+          else labelEl.textContent = 'Estimated SDLT (incl. 5% surcharge)';
+        }
 
-    // Toggle groups
-    function bindGroup(selector, key, attr, extra) {
-      document.querySelectorAll(selector).forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state[key] = btn.dataset[attr];
-          document.querySelectorAll(selector).forEach
+        const overrideToggle = document.getElementById('overrideSdltToggle');
+        const override = Boolean(overrideToggle && overrideToggle.checked);
+        const manualWrap = document.getElementById('sdltManualWrap');
+        if (manualWrap) manualWrap.classList.toggle('hidden', !override);
+
+        const tax = override ? val('sdltManualInput') : autoTax;
+        const autoEl = document.getElementById('sdltAutoDisplay');
+        if (autoEl) autoEl.textContent = gbp.format(autoTax);
+
+        const depPct = Math.min(100, val('depositPct'));
+        const deposit = state.finance === 'cash' ? price : price * (depPct / 100);
+        const loan = state.finance === 'cash' ? 0 : Math.max(0, price - deposit);
+        const depBadge = document.getElementById('depositAmountBadge');
+        if (depBadge) depBadge.textContent = `${gbp.format(deposit)} deposit`;
+
+        const rate = val('interestRate') / 100;
+        const term = Math.max(1, val('mortgageTerm'));
+        let monthlyMort = 0;
+        if (loan > 0) {
+          if (state.mtype === 'interest-only') {
+            monthlyMort = (loan * rate) / 12;
+          } else {
+            const r = rate / 12;
+            const n = term * 12;
+            monthlyMort = r === 0 ? loan / n : (loan * r) / (1 - Math.pow(1 + r, -n));
+          }
+        }
+
+        const rent = val('monthlyRent');
+        const grossAnnualRent = rent * 12;
+        const voidWeeks = Math.min(52, val('voidWeeks'));
+        const netAnnualRent = grossAnnualRent * (1 - voidWeeks / 52);
+
+        const agentPct = val('agentFeePct') / 100;
+        const agentAnnual = grossAnnualRent * agentPct;
+        const agentBadge = document.getElementById('agentFeeMonthlyBadge');
+        if (agentBadge) agentBadge.textContent = `${gbp.format(agentAnnual / 12)} / mo`;
+
+        const prsFee = val('prsDatabaseFee');
+        const estateCharge = state.scfreq === 'month' ? val('estateServiceCharge') * 12 : val('estateServiceCharge');
+        const insurance = val('insuranceAnnual');
+        const maintInput = val('maintenanceValue');
+        const maintenance = state.maintmode === 'pct' ? grossAnnualRent * (maintInput / 100) : maintInput;
+        const certs = val('safetyCertsAnnual');
+        const groundRent = val('groundRentAnnual');
+
+        const opCosts = agentAnnual + prsFee + estateCharge + insurance + maintenance + certs + groundRent;
+        const annualCashFlow = netAnnualRent - opCosts - monthlyMort * 12;
+        const monthlyCashFlow = annualCashFlow / 12;
+        const totalCashRequired = deposit + tax + convey + upfront;
+
+        const grossYield = price > 0 ? (grossAnnualRent / price) * 100 : 0;
+        const netYield = price > 0 ? ((netAnnualRent - opCosts) / price) * 100 : 0;
+        const cocYield = totalCashRequired > 0 ? (annualCashFlow / totalCashRequired) * 100 : 0;
+
+        document.getElementById('grossYield').textContent = `${grossYield.toFixed(1)}%`;
+        document.getElementById('netYield').textContent = `${netYield.toFixed(1)}%`;
+        document.getElementById('cocYield').textContent = `${cocYield.toFixed(1)}%`;
+        document.getElementById('totalCashRequired').textContent = gbp.format(totalCashRequired);
+        document.getElementById('netAnnualRent').textContent = gbp.format(netAnnualRent);
+        document.getElementById('annualOperatingCosts').textContent = gbp.format(opCosts);
+        document.getElementById('monthlyMortgage').textContent = gbp.format(monthlyMort);
+
+        const cfEl = document.getElementById('monthlyCashFlow');
+        cfEl.textContent = gbp.format(monthlyCashFlow);
+        cfEl.className = `font-bold ${monthlyCashFlow >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+
+        const badge = document.getElementById('verdictBadge');
+        if (monthlyCashFlow >= 150 && netYield >= 4.5) {
+          badge.textContent = 'Strong cash flow';
+          badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-30
