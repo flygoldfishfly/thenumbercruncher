@@ -381,4 +381,409 @@ import Layout from '../../../layouts/Layout.astro';
               </div>
             </div>
             <div class="space-y-1.5">
-              <div class="flex justify
+              <div class="flex justify-between text-xs font-medium">
+                <span class="text-slate-700 font-semibold">Electric Immersion</span>
+                <span id="barElecLabel" class="font-bold text-slate-900 tabular-nums">£256.88 (26.32p/kWh)</span>
+              </div>
+              <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+                <div id="barElec" class="h-full bg-sky-600 rounded-full bar-transition" style="width: 100%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formula Breakdown -->
+        <div class="bg-slate-100/80 rounded-2xl border border-slate-200 p-4 text-xs text-slate-600 space-y-1">
+          <div class="font-bold text-slate-800 uppercase tracking-wider">Formulas used</div>
+          <p><strong>Heating Oil:</strong> <code>Oil Price (p/L) ÷ (10.35 × Efficiency)</code> = useful pence per kWh.</p>
+          <p><strong>Electric Immersion:</strong> <code>Electricity Rate (p/kWh)</code> directly (~100% tank efficiency).</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Partner CTA Slot -->
+    <aside aria-label="Advertisement / Partner link" class="mt-8 bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm relative">
+      <span class="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
+        Ad / Partner
+      </span>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pr-0 md:pr-20">
+        <div class="space-y-1 max-w-2xl">
+          <h2 id="ctaHeadline" class="text-base sm:text-lg font-bold text-slate-900">
+            Compare heating oil prices or protect your boiler with annual cover
+          </h2>
+          <p id="ctaBody" class="text-sm text-slate-600 leading-relaxed">
+            Because heating oil works out cheaper on your inputs, keeping your boiler serviced and covered for unexpected breakdowns (e.g. via UK partners like Hometree) can help manage year-round running costs.
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a id="ctaLink" href="#partner-offer" rel="nofollow sponsored noopener"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-sky-700 transition-colors w-full md:w-auto">
+            <span id="ctaButtonText">View boiler cover options</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Practical Notes -->
+    <section aria-labelledby="notes-heading" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      <h2 id="notes-heading" class="text-base font-bold text-slate-900 mb-3">Practical notes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-600 leading-relaxed">
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">Minimum boiler run-time &amp; wear-and-tear</h3>
+          <p>
+            Firing an oil boiler once a day in summer for a hot water cylinder means heating the boiler&apos;s cast-iron or steel body and flow/return pipework before warm water reaches the tank. Short cycling can reduce real-world efficiency slightly and adds ignition/shutdown wear over time.
+          </p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900 mb-1">Cylinder safety &amp; standing losses</h3>
+          <p>
+            Stored hot water cylinders lose a small amount of heat through insulation each day regardless of how they are heated. UK domestic plumbing standards recommend keeping stored hot water at <strong>60°C</strong> to guard against legionella bacteria.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+        <strong>Facts &amp; arithmetic only — not financial or energy advice.</strong> Outputs are estimates based solely on your entered prices, standard UK kerosene energy density (10.35 kWh/L), and approximate boiler efficiencies.
+      </div>
+    </section>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const KWH_PER_LITRE_KEROSENE = 10.35;
+      const KWH_PER_SHOWER = 1.8;
+      const KWH_PER_BATH = 4.0;
+      const KWH_TAP_AND_LOSS_PER_PERSON = 1.45;
+
+      const PERIOD_CONFIG = {
+        day: { days: 1, shortLabel: 'Per day', longLabel: '1 day' },
+        week: { days: 7, shortLabel: 'Per week', longLabel: '7 days' },
+        month: { days: 30.4375, shortLabel: 'Per month', longLabel: 'avg. month (30.4 days)' },
+        year: { days: 365, shortLabel: 'Per year', longLabel: '1 year (365 days)' },
+        summer: { days: 122, shortLabel: 'Summer (4 mo)', longLabel: 'Summer (4 months / 122 days)' },
+      };
+
+      const DEFAULTS = {
+        oilPrice: 85,
+        elecRate: 26.32,
+        people: 2,
+        showers: 2,
+        baths: 0,
+        manualDemand: false,
+        manualDemandKwh: 8,
+        efficiency: 0.85,
+        period: 'summer',
+      };
+
+      const state = { ...DEFAULTS };
+
+      const el = {
+        oilPriceInput: document.getElementById('oilPriceInput'),
+        oilPriceSlider: document.getElementById('oilPriceSlider'),
+        elecRateInput: document.getElementById('elecRateInput'),
+        elecRateSlider: document.getElementById('elecRateSlider'),
+        peopleInput: document.getElementById('peopleInput'),
+        showersInput: document.getElementById('showersInput'),
+        bathsInput: document.getElementById('bathsInput'),
+        liveDemandBadge: document.getElementById('liveDemandBadge'),
+        demandBreakdownText: document.getElementById('demandBreakdownText'),
+        manualDemandToggle: document.getElementById('manualDemandToggle'),
+        demandInput: document.getElementById('demandInput'),
+        demandSlider: document.getElementById('demandSlider'),
+        boilerEfficiencySelect: document.getElementById('boilerEfficiencySelect'),
+        customEfficiencyWrap: document.getElementById('customEfficiencyWrap'),
+        customEfficiencyInput: document.getElementById('customEfficiencyInput'),
+        resetBtn: document.getElementById('resetBtn'),
+        winnerBanner: document.getElementById('winnerBanner'),
+        winnerBadge: document.getElementById('winnerBadge'),
+        winnerTitle: document.getElementById('winnerTitle'),
+        winnerSubtitle: document.getElementById('winnerSubtitle'),
+        breakEvenSentence: document.getElementById('breakEvenSentence'),
+        breakEvenPrice: document.getElementById('breakEvenPrice'),
+        breakEvenPence: document.getElementById('breakEvenPence'),
+        oilCard: document.getElementById('oilCard'),
+        oilCardTag: document.getElementById('oilCardTag'),
+        oilCostPerKwh: document.getElementById('oilCostPerKwh'),
+        oilEfficiencySub: document.getElementById('oilEfficiencySub'),
+        oilPeriodLabel: document.getElementById('oilPeriodLabel'),
+        oilPeriodCost: document.getElementById('oilPeriodCost'),
+        elecCard: document.getElementById('elecCard'),
+        elecCardTag: document.getElementById('elecCardTag'),
+        elecCostPerKwh: document.getElementById('elecCostPerKwh'),
+        elecPeriodLabel: document.getElementById('elecPeriodLabel'),
+        elecPeriodCost: document.getElementById('elecPeriodCost'),
+        barPeriodHeading: document.getElementById('barPeriodHeading'),
+        barOilLabel: document.getElementById('barOilLabel'),
+        barOil: document.getElementById('barOil'),
+        barElecLabel: document.getElementById('barElecLabel'),
+        barElec: document.getElementById('barElec'),
+        ctaHeadline: document.getElementById('ctaHeadline'),
+        ctaBody: document.getElementById('ctaBody'),
+        ctaButtonText: document.getElementById('ctaButtonText'),
+      };
+
+      const fmtGBP = (v) => `£${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const fmtPence = (v) => `${v.toFixed(2)}p`;
+      const clamp = (num, min, max) => Math.min(Math.max(num, min), max);
+
+      function getEstimatedDemandKwh() {
+        const estimated =
+          state.showers * KWH_PER_SHOWER +
+          state.baths * KWH_PER_BATH +
+          state.people * KWH_TAP_AND_LOSS_PER_PERSON;
+        return Math.max(1.5, Number(estimated.toFixed(2)));
+      }
+
+      function getEffectiveDemandKwh() {
+        return state.manualDemand ? state.manualDemandKwh : getEstimatedDemandKwh();
+      }
+
+      function updateActiveButtons() {
+        document.querySelectorAll('.elec-preset-btn').forEach((btn) => {
+          const val = parseFloat(btn.dataset.elecPreset);
+          const active = Math.abs(state.elecRate - val) < 0.05;
+          btn.className = `elec-preset-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+            active
+              ? 'bg-slate-900 text-white border-slate-900'
+              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+          }`;
+        });
+
+        document.querySelectorAll('.period-btn').forEach((btn) => {
+          const active = btn.dataset.period === state.period;
+          const spanClass = btn.dataset.period === 'summer' ? ' col-span-2 sm:col-span-1' : '';
+          btn.className = `period-btn py-2 px-2 rounded-xl text-xs font-semibold transition-all${spanClass} ${
+            active
+              ? 'bg-slate-900 text-white shadow-sm'
+              : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+          }`;
+        });
+      }
+
+      function syncManualDemandControls() {
+        const enabled = state.manualDemand;
+        el.demandInput.disabled = !enabled;
+        el.demandSlider.disabled = !enabled;
+        el.demandSlider.classList.toggle('opacity-50', !enabled);
+        if (!enabled) {
+          const est = getEstimatedDemandKwh();
+          el.demandInput.value = est.toFixed(1);
+          el.demandSlider.value = clamp(est, 2, 25);
+        }
+      }
+
+      function calculate() {
+        const periodInfo = PERIOD_CONFIG[state.period];
+        const days = periodInfo.days;
+        const estimatedKwh = getEstimatedDemandKwh();
+        const demandKwh = getEffectiveDemandKwh();
+
+        el.liveDemandBadge.textContent = state.manualDemand
+          ? `Manual: ${demandKwh.toFixed(1)} kWh/day`
+          : `~${estimatedKwh.toFixed(1)} kWh/day`;
+
+        el.demandBreakdownText.textContent = state.manualDemand
+          ? `Using manual override (${demandKwh.toFixed(1)} kWh/day). Household estimate would be ~${estimatedKwh.toFixed(1)} kWh/day.`
+          : `Estimated from ${state.showers} shower${state.showers === 1 ? '' : 's'} (1.8 kWh each), ${state.baths} bath${state.baths === 1 ? '' : 's'} (4.0 kWh each), plus ~${(state.people * KWH_TAP_AND_LOSS_PER_PERSON).toFixed(1)} kWh/day for ${state.people} ${state.people === 1 ? 'person' : 'people'}'s taps & cylinder standing loss.`;
+
+        const oilKwhPence = state.oilPrice / (KWH_PER_LITRE_KEROSENE * state.efficiency);
+        const elecKwhPence = state.elecRate;
+        const oilTotalGBP = (oilKwhPence * demandKwh * days) / 100;
+        const elecTotalGBP = (elecKwhPence * demandKwh * days) / 100;
+        const breakEvenPence = state.elecRate * KWH_PER_LITRE_KEROSENE * state.efficiency;
+        const breakEvenGBP = breakEvenPence / 100;
+        const effPct = Math.round(state.efficiency * 100);
+
+        el.breakEvenPrice.innerHTML = `£${breakEvenGBP.toFixed(2)}<span class="text-sm font-medium text-slate-400">/L</span>`;
+        el.breakEvenPence.textContent = `${breakEvenPence.toFixed(1)}p/L`;
+        el.breakEvenSentence.innerHTML = `At <strong class="text-white">${state.elecRate.toFixed(2)}p/kWh</strong> electricity and <strong class="text-white">${effPct}%</strong> efficiency, heating oil is cheaper whenever it costs less than <strong class="text-amber-400">£${breakEvenGBP.toFixed(2)} per litre (${breakEvenPence.toFixed(1)}p/L)</strong>.`;
+
+        const diffGBP = Math.abs(oilTotalGBP - elecTotalGBP);
+        const isTie = Math.abs(oilKwhPence - elecKwhPence) < 0.05;
+        const isOilCheaper = oilKwhPence < elecKwhPence;
+
+        const pctCheaper = isTie
+          ? 0
+          : isOilCheaper
+            ? ((elecKwhPence - oilKwhPence) / elecKwhPence) * 100
+            : ((oilKwhPence - elecKwhPence) / oilKwhPence) * 100;
+
+        if (isTie) {
+          el.winnerBanner.className = 'rounded-2xl border p-5 sm:p-6 transition-colors bg-slate-100 border-slate-300';
+          el.winnerBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-200 text-slate-800';
+          el.winnerBadge.textContent = 'Virtually Identical';
+          el.winnerTitle.textContent = 'Both options cost roughly the same';
+          el.winnerSubtitle.textContent = `Difference is less than 0.05p/kWh over ${periodInfo.longLabel}.`;
+          el.oilCard.className = 'bg-white rounded-2xl border border-slate-300 p-5 shadow-sm relative transition-colors';
+          el.elecCard.className = 'bg-white rounded-2xl border border-slate-300 p-5 shadow-sm relative transition-colors';
+          el.oilCardTag.classList.add('hidden');
+          el.elecCardTag.classList.add('hidden');
+        } else if (isOilCheaper) {
+          el.winnerBanner.className = 'rounded-2xl border p-5 sm:p-6 transition-colors bg-amber-50 border-amber-200';
+          el.winnerBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-200/80 text-amber-900';
+          el.winnerBadge.textContent = 'Lower Direct Cost';
+          el.winnerTitle.textContent = `Heating oil is cheaper by ${fmtGBP(diffGBP)}`;
+          el.winnerSubtitle.textContent = `${pctCheaper.toFixed(1)}% cheaper per useful kWh over ${periodInfo.longLabel}.`;
+          el.oilCard.className = 'bg-white rounded-2xl border-2 border-amber-500 p-5 shadow-sm relative transition-colors';
+          el.elecCard.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative transition-colors';
+          el.oilCardTag.classList.remove('hidden');
+          el.elecCardTag.classList.add('hidden');
+          el.ctaHeadline.textContent = 'Compare heating oil prices or protect your boiler with annual cover';
+          el.ctaBody.textContent = 'Because heating oil works out cheaper on your inputs, checking live kerosene quotes and keeping your boiler covered for breakdowns (e.g. via UK partners like Hometree) can help manage year-round costs.';
+          el.ctaButtonText.textContent = 'View boiler cover options';
+        } else {
+          el.winnerBanner.className = 'rounded-2xl border p-5 sm:p-6 transition-colors bg-sky-50 border-sky-200';
+          el.winnerBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-200/80 text-sky-900';
+          el.winnerBadge.textContent = 'Lower Direct Cost';
+          el.winnerTitle.textContent = `Electric immersion is cheaper by ${fmtGBP(diffGBP)}`;
+          el.winnerSubtitle.textContent = `${pctCheaper.toFixed(1)}% cheaper per useful kWh over ${periodInfo.longLabel}.`;
+          el.elecCard.className = 'bg-white rounded-2xl border-2 border-sky-600 p-5 shadow-sm relative transition-colors';
+          el.oilCard.className = 'bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative transition-colors';
+          el.elecCardTag.classList.remove('hidden');
+          el.oilCardTag.classList.add('hidden');
+          el.ctaHeadline.textContent = 'Get more from off-peak electricity with smart hot-water diverters';
+          el.ctaBody.textContent = 'With electric immersion working out cheaper on your tariff, smart hot-water diverters and off-grid energy gear (e.g. via partners like Renogy UK) can help you automate tank heating.';
+          el.ctaButtonText.textContent = 'Explore smart energy gear';
+        }
+
+        el.oilCostPerKwh.textContent = fmtPence(oilKwhPence);
+        el.oilEfficiencySub.textContent = `at ${effPct}% boiler efficiency`;
+        el.oilPeriodLabel.textContent = periodInfo.shortLabel;
+        el.oilPeriodCost.textContent = fmtGBP(oilTotalGBP);
+
+        el.elecCostPerKwh.textContent = fmtPence(elecKwhPence);
+        el.elecPeriodLabel.textContent = periodInfo.shortLabel;
+        el.elecPeriodCost.textContent = fmtGBP(elecTotalGBP);
+
+        const maxVal = Math.max(oilTotalGBP, elecTotalGBP, 0.01);
+        el.barPeriodHeading.textContent = periodInfo.longLabel;
+        el.barOilLabel.textContent = `${fmtGBP(oilTotalGBP)} (${fmtPence(oilKwhPence)}/kWh)`;
+        el.barElecLabel.textContent = `${fmtGBP(elecTotalGBP)} (${fmtPence(elecKwhPence)}/kWh)`;
+        el.barOil.style.width = `${Math.max((oilTotalGBP / maxVal) * 100, 4)}%`;
+        el.barElec.style.width = `${Math.max((elecTotalGBP / maxVal) * 100, 4)}%`;
+
+        updateActiveButtons();
+      }
+
+      el.oilPriceSlider.addEventListener('input', (e) => {
+        state.oilPrice = parseFloat(e.target.value) || DEFAULTS.oilPrice;
+        el.oilPriceInput.value = state.oilPrice;
+        calculate();
+      });
+      el.oilPriceInput.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) {
+          state.oilPrice = clamp(v, 1, 500);
+          el.oilPriceSlider.value = clamp(state.oilPrice, 40, 150);
+          calculate();
+        }
+      });
+
+      el.elecRateSlider.addEventListener('input', (e) => {
+        state.elecRate = parseFloat(e.target.value) || DEFAULTS.elecRate;
+        el.elecRateInput.value = state.elecRate;
+        calculate();
+      });
+      el.elecRateInput.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) {
+          state.elecRate = clamp(v, 1, 150);
+          el.elecRateSlider.value = clamp(state.elecRate, 5, 50);
+          calculate();
+        }
+      });
+      document.querySelectorAll('.elec-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.elecRate = parseFloat(btn.dataset.elecPreset);
+          el.elecRateInput.value = state.elecRate;
+          el.elecRateSlider.value = state.elecRate;
+          calculate();
+        });
+      });
+
+      el.peopleInput.addEventListener('input', (e) => {
+        state.people = clamp(parseInt(e.target.value, 10) || 1, 1, 10);
+        if (!state.manualDemand) syncManualDemandControls();
+        calculate();
+      });
+      el.showersInput.addEventListener('input', (e) => {
+        state.showers = clamp(parseInt(e.target.value, 10) || 0, 0, 12);
+        if (!state.manualDemand) syncManualDemandControls();
+        calculate();
+      });
+      el.bathsInput.addEventListener('input', (e) => {
+        state.baths = clamp(parseInt(e.target.value, 10) || 0, 0, 6);
+        if (!state.manualDemand) syncManualDemandControls();
+        calculate();
+      });
+
+      el.manualDemandToggle.addEventListener('change', (e) => {
+        state.manualDemand = e.target.checked;
+        if (state.manualDemand) {
+          state.manualDemandKwh = parseFloat(el.demandInput.value) || getEstimatedDemandKwh();
+        }
+        syncManualDemandControls();
+        calculate();
+      });
+      el.demandSlider.addEventListener('input', (e) => {
+        state.manualDemandKwh = parseFloat(e.target.value) || 8;
+        el.demandInput.value = state.manualDemandKwh;
+        calculate();
+      });
+      el.demandInput.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) {
+          state.manualDemandKwh = clamp(v, 1, 50);
+          el.demandSlider.value = clamp(state.manualDemandKwh, 2, 25);
+          calculate();
+        }
+      });
+
+      el.boilerEfficiencySelect.addEventListener('change', (e) => {
+        if (e.target.value === 'custom') {
+          el.customEfficiencyWrap.classList.remove('hidden');
+          state.efficiency = clamp(parseFloat(el.customEfficiencyInput.value) || 80, 40, 98) / 100;
+        } else {
+          el.customEfficiencyWrap.classList.add('hidden');
+          state.efficiency = parseFloat(e.target.value);
+        }
+        calculate();
+      });
+      el.customEfficiencyInput.addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        if (!Number.isNaN(v)) {
+          state.efficiency = clamp(v, 40, 98) / 100;
+          calculate();
+        }
+      });
+
+      document.querySelectorAll('.period-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.period = btn.dataset.period;
+          calculate();
+        });
+      });
+
+      el.resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULTS);
+        el.oilPriceInput.value = DEFAULTS.oilPrice;
+        el.oilPriceSlider.value = DEFAULTS.oilPrice;
+        el.elecRateInput.value = DEFAULTS.elecRate;
+        el.elecRateSlider.value = DEFAULTS.elecRate;
+        el.peopleInput.value = DEFAULTS.people;
+        el.showersInput.value = DEFAULTS.showers;
+        el.bathsInput.value = DEFAULTS.baths;
+        el.manualDemandToggle.checked = false;
+        el.boilerEfficiencySelect.value = '0.85';
+        el.customEfficiencyWrap.classList.add('hidden');
+        syncManualDemandControls();
+        calculate();
+      });
+
+      syncManualDemandControls();
+      calculate();
+    })();
+  </script>
+</Layout>
