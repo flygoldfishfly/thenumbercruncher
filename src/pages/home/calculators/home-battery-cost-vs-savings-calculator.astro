@@ -59,18 +59,6 @@ import Layout from '../../../layouts/Layout.astro';
     }
   </style>
 
-  <!-- Amber Disclosure Bar -->
-  <div class="bg-amber-50/90 border-b border-amber-200/90 text-amber-950">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 text-xs leading-relaxed flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-      <p>
-        <strong>Disclosure:</strong> General information only — <strong>not financial, energy, or regulated advice</strong>. Some links on this page may be <strong>affiliate links</strong>; we may earn a commission at no extra cost to you.
-      </p>
-      <a href="/disclaimer" class="underline underline-offset-2 font-semibold text-amber-900 hover:text-amber-700 shrink-0">
-        Disclaimer &amp; methodology
-      </a>
-    </div>
-  </div>
-
   <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
     <!-- Breadcrumb -->
@@ -154,7 +142,7 @@ import Layout from '../../../layouts/Layout.astro';
             </button>
           </div>
           <p class="text-[11px] text-slate-500">
-            Typical price: most UK homes sit between 10 kWh and 30 kWh depending on heating and evening use.
+            Typical price: most UK homes with solar have a 5 kWh or 10 kWh battery but standalone batteries are often much bigger.
           </p>
         </div>
 
@@ -197,7 +185,7 @@ import Layout from '../../../layouts/Layout.astro';
               <button type="button" data-night-preset="11.0" class="night-preset-btn px-2 py-1 rounded-md text-[11px] font-semibold border bg-white text-slate-600 border-slate-300 hover:bg-slate-50">11p</button>
             </div>
             <p class="text-[11px] text-slate-500 leading-relaxed">
-              Typical price: around <strong>7p/kWh</strong> on overnight tariffs (or ~11p on older off-peak plans). Check your bill for your exact rate.
+              Typical price: around <strong>7p/kWh</strong> on overnight tariffs (or ~11p on some off-peak plans). Check your bill for your exact rate.
             </p>
           </div>
 
@@ -214,13 +202,13 @@ import Layout from '../../../layouts/Layout.astro';
         <div class="space-y-2.5 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <label for="usageSlider" class="text-sm font-semibold text-slate-800">
-              How much of the battery do you use each day?
+              How much of the battery do you plan to use each day?
             </label>
             <span id="usageLabel" class="text-xs font-bold text-slate-700 tabular-nums">18.0 kWh/day (90%)</span>
           </div>
           <input id="usageSlider" type="range" min="30" max="100" step="5" value="90" class="w-full" />
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            Typical habit: around <strong>90%</strong> of the battery on average, allowing for quiet days or trips away.
+            Typical habit: around 90% of the battery on average, allowing for quiet days or trips away. 
           </p>
 
           <!-- Heat Pump Toggle & Note -->
