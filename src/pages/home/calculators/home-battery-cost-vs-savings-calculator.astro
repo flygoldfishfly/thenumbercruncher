@@ -654,3 +654,29 @@ import Layout from '../../../layouts/Layout.astro';
         btn.addEventListener('click', () => {
           state.nightRate = parseFloat(btn.dataset.nightPreset);
           el('nightRateInput').value = state.nightRate;
+          el('nightRateSlider').value = state.nightRate;
+          calculate();
+        });
+      });
+
+      el('resetBtn').addEventListener('click', () => {
+        Object.assign(state, DEFAULTS);
+        el('batteryCostInput').value = DEFAULTS.batteryCost;
+        el('batteryCostSlider').value = DEFAULTS.batteryCost;
+        el('batterySizeInput').value = DEFAULTS.batterySize;
+        el('batterySizeSlider').value = DEFAULTS.batterySize;
+        el('nightRateInput').value = DEFAULTS.nightRate;
+        el('nightRateSlider').value = DEFAULTS.nightRate;
+        el('dayRateInput').value = DEFAULTS.dayRate;
+        el('dayRateSlider').value = DEFAULTS.dayRate;
+        el('usageSlider').value = DEFAULTS.usagePct;
+        el('lossInput').value = DEFAULTS.lossPct;
+        el('savingsCompareToggle').checked = DEFAULTS.compareSavings;
+        el('heatPumpToggle').checked = DEFAULTS.hasHeatPump;
+        calculate();
+      });
+
+      calculate();
+    })();
+  </script>
+</Layout>
