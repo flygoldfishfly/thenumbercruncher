@@ -1,0 +1,138 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AwinCtaBox from '../../components/AwinCtaBox.astro';
+---
+
+<Layout
+  title="Landlord Net Yield & Cashflow Calculator"
+  description="Estimate UK buy-to-let cashflow after mortgage payments, letting agent fees, void periods, insurance, and maintenance."
+>
+  <section class="mb-8">
+    <a href="/#landlord" class="text-xs font-medium text-emerald-700 hover:underline">← Back to Landlord tools</a>
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900 mt-2">
+      Landlord Net Yield & Cashflow Calculator
+    </h1>
+    <p class="mt-2 text-slate-600 max-w-2xl">
+      Enter your monthly rent and typical UK running costs to see what actually lands in your bank before tax.
+    </p>
+  </section>
+
+  <div class="grid lg:grid-cols-2 gap-6 items-start">
+    <form id="landlord-form" class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <div>
+        <label for="rent" class="block text-sm font-medium text-slate-700">Monthly rent (£)</label>
+        <input id="rent" type="number" min="0" step="10" value="1100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label for="property-value" class="block text-sm font-medium text-slate-700">Estimated property value (£)</label>
+        <input id="property-value" type="number" min="0" step="1000" value="220000" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label for="mortgage" class="block text-sm font-medium text-slate-700">Monthly mortgage payment (£)</label>
+        <input id="mortgage" type="number" min="0" step="10" value="550" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="agent-pct" class="block text-sm font-medium text-slate-700">Letting fee (%)</label>
+          <input id="agent-pct" type="number" min="0" max="30" step="0.5" value="10" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="void-weeks" class="block text-sm font-medium text-slate-700">Void buffer (weeks/yr)</label>
+          <input id="void-weeks" type="number" min="0" max="52" step="1" value="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="insurance" class="block text-sm font-medium text-slate-700">Insurance & compliance (£/mo)</label>
+          <input id="insurance" type="number" min="0" step="5" value="55" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label for="maintenance" class="block text-sm font-medium text-slate-700">Repairs & upkeep (£/mo)</label>
+          <input id="maintenance" type="number" min="0" step="5" value="90" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+      </div>
+    </form>
+
+    <div class="bg-white border border-slate-200 rounded-xl p-6 space-y-4">
+      <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">Summary (Before Tax)</h2>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+          <div class="text-xs text-slate-500">Monthly cashflow</div>
+          <div id="out-cashflow" class="text-2xl font-bold text-slate-900 mt-1">£0</div>
+        </div>
+        <div class="bg-slate-50 rounded-lg p-4 border border-slate-200">
+          <div class="text-xs text-slate-500">Gross yield</div>
+          <div id="out-gross-yield" class="text-2xl font-bold text-slate-900 mt-1">0.0%</div>
+        </div>
+      </div>
+
+      <dl class="divide-y divide-slate-100 text-sm">
+        <div class="py-2 flex justify-between">
+          <dt class="text-slate-600">Annual rent (after void buffer)</dt>
+          <dd id="out-net-rent" class="font-medium text-slate-900">£0</dd>
+        </div>
+        <div class="py-2 flex justify-between">
+          <dt class="text-slate-600">Annual costs (mortgage, fees, repairs, cover)</dt>
+          <dd id="out-costs" class="font-medium text-slate-900">£0</dd>
+        </div>
+        <div class="py-2 flex justify-between">
+          <dt class="text-slate-600">Net yield on value</dt>
+          <dd id="out-net-yield" class="font-medium text-slate-900">0.0%</dd>
+        </div>
+      </dl>
+
+      <p class="text-xs text-slate-500">
+        Excludes income tax, Section 24 mortgage-interest tax relief adjustments, licensing fees, and capital gains.
+      </p>
+    </div>
+  </div>
+
+  <AwinCtaBox
+    heading="Compare landlord insurance & compliance checklists"
+    body="Check policy wording for unoccupied periods, malicious damage, and rent guarantee cover before renewing."
+    buttonText="Browse partner options"
+  />
+
+  <script is:inline>
+    const form = document.getElementById('landlord-form');
+    const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP', maximumFractionDigits: 0 });
+
+    function update() {
+      const rent = Math.max(0, Number(document.getElementById('rent').value) || 0);
+      const value = Math.max(0, Number(document.getElementById('property-value').value) || 0);
+      const mortgage = Math.max(0, Number(document.getElementById('mortgage').value) || 0);
+      const agentPct = Math.max(0, Number(document.getElementById('agent-pct').value) || 0) / 100;
+      const voidWeeks = Math.min(52, Math.max(0, Number(document.getElementById('void-weeks').value) || 0));
+      const insurance = Math.max(0, Number(document.getElementById('insurance').value) || 0);
+      const maintenance = Math.max(0, Number(document.getElementById('maintenance').value) || 0);
+
+      const annualGrossRent = rent * 12;
+      const voidLoss = annualGrossRent * (voidWeeks / 52);
+      const annualNetRent = annualGrossRent - voidLoss;
+      const annualAgent = annualGrossRent * agentPct;
+      const annualCosts = mortgage * 12 + annualAgent + (insurance + maintenance) * 12;
+      const annualCashflow = annualNetRent - annualCosts;
+      const monthlyCashflow = annualCashflow / 12;
+
+      const grossYield = value > 0 ? (annualGrossRent / value) * 100 : 0;
+      const netYield = value > 0 ? (annualCashflow / value) * 100 : 0;
+
+      const cashflowEl = document.getElementById('out-cashflow');
+      cashflowEl.textContent = gbp.format(monthlyCashflow);
+      cashflowEl.className = `text-2xl font-bold mt-1 ${monthlyCashflow >= 0 ? 'text-emerald-700' : 'text-rose-600'}`;
+
+      document.getElementById('out-gross-yield').textContent = `${grossYield.toFixed(1)}%`;
+      document.getElementById('out-net-rent').textContent = gbp.format(annualNetRent);
+      document.getElementById('out-costs').textContent = gbp.format(annualCosts);
+      document.getElementById('out-net-yield').textContent = `${netYield.toFixed(1)}%`;
+    }
+
+    form.addEventListener('input', update);
+    update();
+  </script>
+</Layout>
