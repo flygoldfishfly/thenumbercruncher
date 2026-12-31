@@ -3,10 +3,11 @@ import Layout from '../../../layouts/Layout.astro';
 ---
 
 <Layout
-  title="Etsy Take-Home Pay Calculator — TheNumberCruncher.co.uk"
-  description="Work out your real Etsy profit and hourly take-home after materials, postage, and fees. Plain English, no jargon."
+  title="Etsy Living-Wage Calculator — TheNumberCruncher.co.uk"
+  description="Work out how many items you need to sell on Etsy to pay yourself a living wage in the UK. Plain-English calculator covering materials, postage, wrapping, Etsy fees, returns, tax, and shop bills."
 >
   <style is:inline>
+    /* Clean range sliders matching the site utility aesthetic */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -28,29 +29,63 @@ import Layout from '../../../layouts/Layout.astro';
       background: #0f172a;
       border: 2px solid #ffffff;
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      background: #0284c7;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-moz-range-thumb {
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    }
+    details[open] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    summary::-webkit-details-marker {
+      display: none;
     }
   </style>
 
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+    <!-- Breadcrumb -->
     <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 flex-wrap">
-      <a href="/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
+      <a href="/" class="hover:text-slate-800 hover:underline underline-offset-2">Home</a>
       <span>/</span>
-      <a href="/#work" class="hover:text-slate-800 underline-offset-2 hover:underline">Work</a>
+      <a href="/work/" class="hover:text-slate-800 hover:underline underline-offset-2">Work &amp; Side Income</a>
       <span>/</span>
-      <span class="text-slate-700 font-medium">Etsy Take-Home Pay Calculator</span>
+      <span class="text-slate-700 font-medium">Etsy Living-Wage Calculator</span>
     </nav>
 
+    <!-- Page Title -->
     <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-200/75 text-slate-700 text-xs font-semibold mb-3">
+        <span>/work/calculators/etsy-living-wage-calculator</span>
+        <span aria-hidden="true">•</span>
+        <span>Plain-English Reality Check</span>
+      </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-        Etsy Take-Home Pay Calculator
+        Etsy Living-Wage Calculator
       </h1>
       <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-        See what you actually keep per item and per hour once materials, postage, and Etsy fees are taken off.
+        Find out how many items you really need to sell on Etsy to pay yourself a living wage in the UK. Built for first-time makers — no business jargon, just the money going in, the fees coming out, and what lands in your pocket.
       </p>
     </div>
 
+    <!-- Main 12-Column Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- INPUTS -->
+
+      <!-- LEFT COLUMN: INPUTS (5 cols) -->
       <section aria-labelledby="inputs-heading" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 id="inputs-heading" class="text-base font-bold text-slate-900">Your Numbers</h2>
@@ -59,159 +94,646 @@ import Layout from '../../../layouts/Layout.astro';
           </button>
         </div>
 
-        <div class="space-y-1.5">
-          <label for="salePriceInput" class="block text-sm font-semibold text-slate-800">What you charge the buyer (£)</label>
-          <input id="salePriceInput" type="number" min="0" max="5000" step="0.5" value="35"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900" />
-          <p class="text-xs text-slate-500">
-            Include any postage you charge the buyer if you roll it into the listing price.
-          </p>
-        </div>
+        <!-- 1. Pay & Tax Goal -->
+        <div class="space-y-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">1. What you want in your pocket</h3>
 
-        <div class="space-y-1.5 pt-3 border-t border-slate-100">
-          <label for="materialsInput" class="block text-sm font-semibold text-slate-800">Materials &amp; packaging (£)</label>
-          <input id="materialsInput" type="number" min="0" max="5000" step="0.5" value="8"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900" />
-          <p class="text-xs text-slate-500">
-            What you spend on raw supplies, boxes, tape, tissue paper, and labels for one order.
-          </p>
-        </div>
-
-        <div class="space-y-1.5 pt-3 border-t border-slate-100">
-          <label for="postageCostInput" class="block text-sm font-semibold text-slate-800">Postage you pay (£)</label>
-          <input id="postageCostInput" type="number" min="0" max="1000" step="0.5" value="4"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900" />
-          <p class="text-xs text-slate-500">
-            Your actual Royal Mail or courier cost to send the parcel.
-          </p>
-        </div>
-
-        <div class="space-y-1.5 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between gap-2">
-            <label for="feesPctInput" class="text-sm font-semibold text-slate-800">Estimated Etsy fees (%)</label>
-            <span class="text-xs font-semibold text-slate-500">of sale price</span>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="targetPocketInput" class="text-sm font-semibold text-slate-800">Money in your pocket per year</label>
+              <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-sky-500">
+                <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">£</span>
+                <input id="targetPocketInput" type="number" min="1000" max="200000" step="500" value="25000"
+                  class="w-24 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              <strong>Money in your pocket:</strong> your take-home living target for rent, bills, and food after Etsy&apos;s cuts, materials, wrapping, shop bills, and tax.
+            </p>
+            <input id="targetPocketSlider" type="range" min="5000" max="80000" step="500" value="25000" class="w-full" />
           </div>
-          <input id="feesPctInput" type="number" min="0" max="50" step="0.5" value="12"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900" />
-          <input id="feesPctSlider" type="range" min="0" max="35" step="0.5" value="12" class="w-full" />
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Exact Etsy fees vary — payment processing, listing renewals, VAT, offsite ads, and postage upgrades can shift your real take-home.
-          </p>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="taxSetAsideInput" class="text-sm font-semibold text-slate-800">Tax &amp; National Insurance set-aside</label>
+              <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden focus-within:ring-2 focus-within:ring-sky-500">
+                <input id="taxSetAsideInput" type="number" min="0" max="60" step="1" value="20"
+                  class="w-16 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+                <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-l border-slate-200 bg-white">%</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">Rough slice of your profit to hold back for the tax office so bills do not surprise you.</p>
+            <input id="taxSetAsideSlider" type="range" min="0" max="50" step="1" value="20" class="w-full" />
+          </div>
         </div>
 
-        <div class="space-y-1.5 pt-3 border-t border-slate-100">
-          <label for="hoursInput" class="block text-sm font-semibold text-slate-800">Hours spent per order</label>
-          <input id="hoursInput" type="number" min="0.1" max="200" step="0.25" value="1.5"
-            class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-bold text-slate-900" />
-          <p class="text-xs text-slate-500">
-            Count making, photographing, listing, packing, and answering buyer messages — not just crafting time.
+        <!-- 2. Per-Item Price & Making Costs -->
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Each item &amp; parcel</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="salePriceInput" class="block text-xs font-semibold text-slate-800">Selling price (£)</label>
+              <input id="salePriceInput" type="number" min="1" max="5000" step="0.5" value="28"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">What the buyer pays for the item.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="buyerDeliveryInput" class="block text-xs font-semibold text-slate-800">Delivery you charge (£)</label>
+              <input id="buyerDeliveryInput" type="number" min="0" max="500" step="0.5" value="3.50"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Postage added at checkout.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="actualPostageInput" class="block text-xs font-semibold text-slate-800">Postage you pay (£)</label>
+              <input id="actualPostageInput" type="number" min="0" max="500" step="0.25" value="3.35"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Actual Royal Mail or courier label.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="materialsCostInput" class="block text-xs font-semibold text-slate-800">Materials &amp; making (£)</label>
+              <input id="materialsCostInput" type="number" min="0" max="5000" step="0.25" value="6.50"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Supplies or bought-in stock per item.</p>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+            <strong>Postage gap:</strong> if your courier charges more than the delivery fee you charged at checkout, the shortfall comes out of your sale.
+          </p>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <label for="packagingCostInput" class="text-xs font-semibold text-slate-800">Boxes, tape &amp; wrapping per parcel (£)</label>
+              <input id="packagingCostInput" type="number" min="0" max="100" step="0.1" value="0.85"
+                class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-right text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+            </div>
+            <p class="text-[11px] text-slate-500">Mailers, tissue paper, stickers, and thank-you cards.</p>
+            <input id="packagingSlider" type="range" min="0" max="10" step="0.1" value="0.85" class="w-full" />
+          </div>
+        </div>
+
+        <!-- 3. Etsy's UK Fees (Editable + Plain-English Helpers) -->
+        <div class="space-y-3 pt-4 border-t border-slate-100">
+          <details class="rounded-xl border border-slate-200 bg-slate-50/70 overflow-hidden" open>
+            <summary class="flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-700 cursor-pointer hover:bg-slate-100 select-none">
+              <span>3. Etsy&apos;s UK fees (editable)</span>
+              <svg class="accordion-chevron w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-200 bg-white space-y-3 text-xs">
+              <p class="text-[11px] text-slate-600 bg-amber-50/80 border border-amber-200/80 rounded-lg px-2.5 py-2 leading-relaxed">
+                <strong>Exact Etsy fees vary:</strong> payment processing rates, listing renewals, VAT/sales tax, offsite ads, and postage upgrades can all shift what is deducted from your shop.
+              </p>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label for="listingFeeInput" class="block font-semibold text-slate-700">Listing fee (£)</label>
+                  <input id="listingFeeInput" type="number" min="0" max="5" step="0.01" value="0.16"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">~16p per item listed/renewed.</span>
+                </div>
+                <div>
+                  <label for="saleCutInput" class="block font-semibold text-slate-700">Sale cut (%)</label>
+                  <input id="saleCutInput" type="number" min="0" max="30" step="0.1" value="6.5"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">6.5% on item + delivery.</span>
+                </div>
+                <div>
+                  <label for="cardPctInput" class="block font-semibold text-slate-700">Card fee (%)</label>
+                  <input id="cardPctInput" type="number" min="0" max="15" step="0.1" value="4.0"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Payment processing slice.</span>
+                </div>
+                <div>
+                  <label for="cardFixedInput" class="block font-semibold text-slate-700">Card fixed fee (£)</label>
+                  <input id="cardFixedInput" type="number" min="0" max="5" step="0.01" value="0.20"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">20p per card checkout.</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 items-end">
+                <div>
+                  <label for="ukRunningFeeInput" class="block font-semibold text-slate-700">UK running fee (%)</label>
+                  <input id="ukRunningFeeInput" type="number" min="0" max="10" step="0.01" value="0.48"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Etsy UK regulatory fee.</span>
+                </div>
+                <div>
+                  <label for="extraAdsInput" class="block font-semibold text-slate-700">Extra adverts cut (%)</label>
+                  <input id="extraAdsInput" type="number" min="0" max="30" step="0.25" value="0"
+                    class="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 font-bold text-slate-900" />
+                  <span class="text-[11px] text-slate-500 block mt-0.5">Blended cost of outside ads.</span>
+                </div>
+              </div>
+
+              <label class="flex items-start gap-2.5 pt-2 border-t border-slate-100 cursor-pointer">
+                <input id="salesTaxOnFeesToggle" type="checkbox" checked
+                  class="mt-0.5 rounded border-slate-300 text-slate-900 focus:ring-sky-500" />
+                <span>
+                  <strong class="text-slate-900">Add 20% sales tax on Etsy&apos;s fees</strong>
+                  <span class="block text-[11px] text-slate-500">Most smaller UK shops cannot claim this back until they register for higher-turnover sales tax.</span>
+                </span>
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <!-- 4. Returns, Mistakes & Shop Bills -->
+        <div class="space-y-4 pt-4 border-t border-slate-100">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">4. Returns, mistakes &amp; shop bills</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label for="returnRateInput" class="block text-xs font-semibold text-slate-800">Refunds / returns (%)</label>
+              <input id="returnRateInput" type="number" min="0" max="50" step="0.5" value="3"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Orders sent back or refunded.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="returnLossInput" class="block text-xs font-semibold text-slate-800">Extra return loss (£)</label>
+              <input id="returnLossInput" type="number" min="0" max="500" step="0.5" value="4"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Return postage or damaged write-off.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="yearlyBillsInput" class="block text-xs font-semibold text-slate-800">Yearly shop bills (£)</label>
+              <input id="yearlyBillsInput" type="number" min="0" max="100000" step="50" value="1200"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Insurance, software, stall fees, bookkeeper.</p>
+            </div>
+
+            <div class="space-y-1">
+              <label for="hoursPerWeekInput" class="block text-xs font-semibold text-slate-800">Hours per week</label>
+              <input id="hoursPerWeekInput" type="number" min="1" max="80" step="1" value="35"
+                class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <p class="text-[11px] text-slate-500">Making, packing, replying, and listing.</p>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+            <strong>Returns drag:</strong> refunds and damaged parcels spread across all orders, so you do not count refunded sales as full profit.
           </p>
         </div>
       </section>
 
-      <!-- RESULTS -->
+      <!-- RIGHT COLUMN: OUTPUTS (7 cols) -->
       <section aria-live="polite" class="lg:col-span-7 space-y-5">
-        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-sm">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Estimated take-home per hour</div>
-          <div id="hourlyTakeHome" class="text-4xl font-extrabold tabular-nums mt-1">£0.00/hr</div>
-          <p class="text-sm text-slate-300 mt-2">
-            Your profit after materials, postage, and fees, divided by the hours you spend on the order.
+
+        <!-- Headline Verdict Card -->
+        <div id="verdictBanner" class="rounded-2xl border p-5 sm:p-6 bg-white border-slate-200 shadow-sm transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="verdictBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900">
+              Target Sales Needed
+            </span>
+            <span id="impliedHourlyBadge" class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full tabular-nums">
+              Estimated take-home per hour: £13.74 / hour
+            </span>
+          </div>
+
+          <h2 id="verdictHeadline" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Sell 2,265 items a year
+          </h2>
+          <p id="verdictSubtext" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+            That is about <strong>189 a month</strong> or <strong>44 a week</strong> to cover shop bills, set tax aside, and keep £25,000 in your pocket.
+          </p>
+          <p class="mt-2 text-[11px] text-slate-500">
+            <strong>Estimated take-home per hour:</strong> your yearly pocket goal divided by your total working hours per year.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">Profit per order</div>
-            <div id="profitPerOrder" class="text-3xl font-extrabold text-slate-900 tabular-nums mt-1">£0.00</div>
-            <p class="text-xs text-slate-500 mt-1.5">
-              What&apos;s left in your bank after paying for supplies, postage, and Etsy fees.
-            </p>
+        <!-- Warning Banners (Negative margin / £90k sales-tax threshold) -->
+        <div id="lossWarning" class="hidden rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-950">
+          <strong class="font-bold block mb-0.5">Stop &amp; check your pricing: each item loses money</strong>
+          After materials, wrapping, postage gap, Etsy fees, and returns, you do not keep enough to cover even a single penny of shop bills or living pay. Raise your selling price or cut making/postage costs.
+        </div>
+
+        <div id="thresholdWarning" class="hidden rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+          <strong class="font-bold block mb-0.5">Heads-up: near or over £90,000 in yearly sales</strong>
+          At this sales level, UK sales-tax registration rules usually kick in, which can change how you price items and handle fees.
+        </div>
+
+        <!-- Key Numbers Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500">Per year</div>
+            <div id="itemsYear" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">2,265</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">items</div>
           </div>
 
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <div class="text-xs font-semibold text-slate-500">Estimated Etsy fees</div>
-            <div id="feesAmount" class="text-3xl font-extrabold text-slate-900 tabular-nums mt-1">£0.00</div>
-            <p class="text-xs text-slate-500 mt-1.5">
-              A rough guide only — check your Etsy Payment Account CSV for exact totals.
-            </p>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500">Per month</div>
+            <div id="itemsMonth" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">189</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">average</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500">Per week</div>
+            <div id="itemsWeek" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">44</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">items</div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500">Total sales needed</div>
+            <div id="totalSalesNeeded" class="text-2xl font-extrabold text-slate-900 mt-1 tabular-nums">£71,348</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">item + delivery</div>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2 text-sm text-slate-600">
-          <h2 class="font-bold text-slate-900">Quick check against UK minimum wage</h2>
-          <p id="minWageCheck" class="leading-relaxed">Calculating...</p>
-          <p class="text-xs text-slate-500">
-            Before income tax and National Insurance. If you&apos;re self-employed, set aside a slice of profit for tax bills.
+        <!-- Profit-Per-Item Breakdown Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Where each item&apos;s money goes</h3>
+            <span id="unitSummaryLine" class="text-xs font-semibold text-slate-600 tabular-nums">
+              Kept before tax &amp; bills: £14.12
+            </span>
+          </div>
+
+          <!-- Stacked Bar -->
+          <div class="w-full h-6 rounded-full bg-slate-100 overflow-hidden flex" role="img" aria-label="Breakdown of item money">
+            <div id="segMaterials" class="bg-slate-700 h-full transition-all duration-300" style="width: 25%;"></div>
+            <div id="segWrapping" class="bg-slate-400 h-full transition-all duration-300" style="width: 5%;"></div>
+            <div id="segPostageGap" class="bg-amber-500 h-full transition-all duration-300" style="width: 5%;"></div>
+            <div id="segFees" class="bg-sky-600 h-full transition-all duration-300" style="width: 15%;"></div>
+            <div id="segReturns" class="bg-rose-500 h-full transition-all duration-300" style="width: 5%;"></div>
+            <div id="segLeftover" class="bg-emerald-600 h-full transition-all duration-300" style="width: 45%;"></div>
+          </div>
+
+          <!-- Legend -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span>Materials</span>
+              <span id="lblMaterials" class="font-bold text-slate-900 tabular-nums">£6.50</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Wrapping</span>
+              <span id="lblWrapping" class="font-bold text-slate-900 tabular-nums">£0.85</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Postage gap</span>
+              <span id="lblPostageGap" class="font-bold text-slate-900 tabular-nums">£0.00</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-sky-600"></span>Etsy fees</span>
+              <span id="lblFees" class="font-bold text-slate-900 tabular-nums">£0.00</span>
+            </div>
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+              <span class="flex items-center gap-2 text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>Returns drag</span>
+              <span id="lblReturns" class="font-bold text-slate-900 tabular-nums">£0.00</span>
+            </div>
+            <div class="flex items-center justify-between bg-emerald-50/70 px-3 py-2 rounded-xl border border-emerald-200/70">
+              <span class="flex items-center gap-2 text-emerald-950 font-semibold"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Left over</span>
+              <span id="lblLeftover" class="font-bold text-emerald-950 tabular-nums">£0.00</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500">
+            Etsy fees are an estimate — check your Etsy Payment Account CSV for exact totals.
           </p>
+        </div>
+
+        <!-- Yearly Goal Math Summary -->
+        <div class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">How your yearly target is built</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+            <div>
+              <div class="text-slate-400 text-xs">Profit needed before tax</div>
+              <div id="profitBeforeTaxOut" class="text-xl font-extrabold text-white mt-0.5 tabular-nums">£31,250</div>
+              <div id="taxHoldbackOut" class="text-[11px] text-slate-400 tabular-nums">Includes £6,250 held for tax</div>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs">Plus yearly shop bills</div>
+              <div id="billsOut" class="text-xl font-extrabold text-white mt-0.5 tabular-nums">£1,200</div>
+              <div class="text-[11px] text-slate-400">Insurance, tools &amp; software</div>
+            </div>
+            <div>
+              <div class="text-slate-400 text-xs">Total pot to cover</div>
+              <div id="totalPotOut" class="text-xl font-extrabold text-amber-400 mt-0.5 tabular-nums">£32,450</div>
+              <div class="text-[11px] text-slate-400">Divided by money kept per item</div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
+
+    <!-- ==================== AD / PARTNER CALLOUT (AwinCtaBox Style) ==================== -->
+    <aside aria-label="Advertisement / Partner link" class="mt-8 bg-white border border-slate-300 rounded-2xl p-5 sm:p-6 shadow-sm relative">
+      <span class="absolute top-4 right-4 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">
+        Ad / Partner
+      </span>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pr-0 md:pr-20">
+        <div class="space-y-1 max-w-2xl">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">
+            Track shop receipts &amp; postage labels in one place
+          </h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Small makers often lose hours at the end of the tax year hunting for parcel receipts and fee totals. Simple UK bookkeeping tools and postage platforms (via partner links) can keep your records tidy without jargon.
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row gap-2.5">
+          <a href="#partner-bookkeeping" rel="nofollow sponsored noopener"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-sky-700 transition-colors">
+            Compare bookkeeping tools
+          </a>
+          <a href="#partner-postage" rel="nofollow sponsored noopener"
+            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-white text-slate-800 border border-slate-300 font-semibold text-sm hover:bg-slate-50 transition-colors">
+            Check parcel rates
+          </a>
+        </div>
+      </div>
+    </aside>
+
   </main>
 
+  <!-- ==================== CALCULATOR LOGIC ==================== -->
   <script is:inline>
     (() => {
       const DEFAULTS = {
-        salePrice: 35,
-        materials: 8,
-        postageCost: 4,
-        feesPct: 12,
-        hours: 1.5,
+        targetPocket: 25000,
+        taxSetAsidePct: 20,
+        salePrice: 28,
+        buyerDelivery: 3.5,
+        actualPostage: 3.35,
+        materialsCost: 6.5,
+        packagingCost: 0.85,
+        listingFee: 0.16,
+        saleCutPct: 6.5,
+        cardPct: 4.0,
+        cardFixed: 0.2,
+        ukRunningFeePct: 0.48,
+        extraAdsPct: 0,
+        salesTaxOnFees: true,
+        returnRatePct: 3,
+        returnLoss: 4,
+        yearlyBills: 1200,
+        hoursPerWeek: 35,
       };
-      const UK_REFERENCE_HOURLY = 12.21;
 
-      const el = (id) => document.getElementById(id);
+      const state = { ...DEFAULTS };
+
+      const el = {
+        targetPocketInput: document.getElementById('targetPocketInput'),
+        targetPocketSlider: document.getElementById('targetPocketSlider'),
+        taxSetAsideInput: document.getElementById('taxSetAsideInput'),
+        taxSetAsideSlider: document.getElementById('taxSetAsideSlider'),
+        salePriceInput: document.getElementById('salePriceInput'),
+        buyerDeliveryInput: document.getElementById('buyerDeliveryInput'),
+        actualPostageInput: document.getElementById('actualPostageInput'),
+        materialsCostInput: document.getElementById('materialsCostInput'),
+        packagingCostInput: document.getElementById('packagingCostInput'),
+        packagingSlider: document.getElementById('packagingSlider'),
+        listingFeeInput: document.getElementById('listingFeeInput'),
+        saleCutInput: document.getElementById('saleCutInput'),
+        cardPctInput: document.getElementById('cardPctInput'),
+        cardFixedInput: document.getElementById('cardFixedInput'),
+        ukRunningFeeInput: document.getElementById('ukRunningFeeInput'),
+        extraAdsInput: document.getElementById('extraAdsInput'),
+        salesTaxOnFeesToggle: document.getElementById('salesTaxOnFeesToggle'),
+        returnRateInput: document.getElementById('returnRateInput'),
+        returnLossInput: document.getElementById('returnLossInput'),
+        yearlyBillsInput: document.getElementById('yearlyBillsInput'),
+        hoursPerWeekInput: document.getElementById('hoursPerWeekInput'),
+        resetBtn: document.getElementById('resetBtn'),
+
+        verdictBanner: document.getElementById('verdictBanner'),
+        verdictBadge: document.getElementById('verdictBadge'),
+        impliedHourlyBadge: document.getElementById('impliedHourlyBadge'),
+        verdictHeadline: document.getElementById('verdictHeadline'),
+        verdictSubtext: document.getElementById('verdictSubtext'),
+        lossWarning: document.getElementById('lossWarning'),
+        thresholdWarning: document.getElementById('thresholdWarning'),
+
+        itemsYear: document.getElementById('itemsYear'),
+        itemsMonth: document.getElementById('itemsMonth'),
+        itemsWeek: document.getElementById('itemsWeek'),
+        totalSalesNeeded: document.getElementById('totalSalesNeeded'),
+
+        unitSummaryLine: document.getElementById('unitSummaryLine'),
+        segMaterials: document.getElementById('segMaterials'),
+        segWrapping: document.getElementById('segWrapping'),
+        segPostageGap: document.getElementById('segPostageGap'),
+        segFees: document.getElementById('segFees'),
+        segReturns: document.getElementById('segReturns'),
+        segLeftover: document.getElementById('segLeftover'),
+
+        lblMaterials: document.getElementById('lblMaterials'),
+        lblWrapping: document.getElementById('lblWrapping'),
+        lblPostageGap: document.getElementById('lblPostageGap'),
+        lblFees: document.getElementById('lblFees'),
+        lblReturns: document.getElementById('lblReturns'),
+        lblLeftover: document.getElementById('lblLeftover'),
+
+        profitBeforeTaxOut: document.getElementById('profitBeforeTaxOut'),
+        taxHoldbackOut: document.getElementById('taxHoldbackOut'),
+        billsOut: document.getElementById('billsOut'),
+        totalPotOut: document.getElementById('totalPotOut'),
+      };
+
+      const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+      const num = (input, fallback = 0) => {
+        const parsed = parseFloat(input.value);
+        return Number.isFinite(parsed) ? Math.max(0, parsed) : fallback;
+      };
       const fmtGBP = (v) => `£${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      const fmtGBP0 = (v) => `£${Math.round(v).toLocaleString('en-GB')}`;
 
-      function update() {
-        const salePrice = Math.max(0, parseFloat(el('salePriceInput').value) || 0);
-        const materials = Math.max(0, parseFloat(el('materialsInput').value) || 0);
-        const postageCost = Math.max(0, parseFloat(el('postageCostInput').value) || 0);
-        const feesPct = Math.max(0, parseFloat(el('feesPctInput').value) || 0);
-        const hours = Math.max(0.05, parseFloat(el('hoursInput').value) || 0.05);
+      function readState() {
+        state.targetPocket = num(el.targetPocketInput, DEFAULTS.targetPocket);
+        state.taxSetAsidePct = clamp(num(el.taxSetAsideInput, DEFAULTS.taxSetAsidePct), 0, 80);
+        state.salePrice = num(el.salePriceInput, DEFAULTS.salePrice);
+        state.buyerDelivery = num(el.buyerDeliveryInput, DEFAULTS.buyerDelivery);
+        state.actualPostage = num(el.actualPostageInput, DEFAULTS.actualPostage);
+        state.materialsCost = num(el.materialsCostInput, DEFAULTS.materialsCost);
+        state.packagingCost = num(el.packagingCostInput, DEFAULTS.packagingCost);
+        state.listingFee = num(el.listingFeeInput, DEFAULTS.listingFee);
+        state.saleCutPct = num(el.saleCutInput, DEFAULTS.saleCutPct);
+        state.cardPct = num(el.cardPctInput, DEFAULTS.cardPct);
+        state.cardFixed = num(el.cardFixedInput, DEFAULTS.cardFixed);
+        state.ukRunningFeePct = num(el.ukRunningFeeInput, DEFAULTS.ukRunningFeePct);
+        state.extraAdsPct = num(el.extraAdsInput, DEFAULTS.extraAdsPct);
+        state.salesTaxOnFees = el.salesTaxOnFeesToggle.checked;
+        state.returnRatePct = clamp(num(el.returnRateInput, DEFAULTS.returnRatePct), 0, 90);
+        state.returnLoss = num(el.returnLossInput, DEFAULTS.returnLoss);
+        state.yearlyBills = num(el.yearlyBillsInput, DEFAULTS.yearlyBills);
+        state.hoursPerWeek = Math.max(1, num(el.hoursPerWeekInput, DEFAULTS.hoursPerWeek));
+      }
 
-        const feesAmount = salePrice * (feesPct / 100);
-        const profitPerOrder = salePrice - materials - postageCost - feesAmount;
-        const hourlyTakeHome = profitPerOrder / hours;
+      function calculate() {
+        readState();
 
-        el('feesAmount').textContent = fmtGBP(feesAmount);
-        el('profitPerOrder').textContent = fmtGBP(profitPerOrder);
-        el('hourlyTakeHome').textContent = `${fmtGBP(hourlyTakeHome)}/hr`;
+        const orderTotal = state.salePrice + state.buyerDelivery;
 
-        if (profitPerOrder <= 0) {
-          el('minWageCheck').textContent =
-            'You are losing money on each order at these numbers — try raising the price or cutting costs.';
-        } else if (hourlyTakeHome >= UK_REFERENCE_HOURLY) {
-          el('minWageCheck').textContent =
-            `At ${fmtGBP(hourlyTakeHome)}/hr, this beats a £12.21/hr baseline before tax.`;
+        // Etsy fees before optional 20% sales tax on fees
+        const saleCutFee = orderTotal * (state.saleCutPct / 100);
+        const cardFee = orderTotal * (state.cardPct / 100) + state.cardFixed;
+        const ukRunningFee = orderTotal * (state.ukRunningFeePct / 100);
+        const adsFee = orderTotal * (state.extraAdsPct / 100);
+        const rawFees = state.listingFee + saleCutFee + cardFee + ukRunningFee + adsFee;
+        const totalFees = state.salesTaxOnFees ? rawFees * 1.2 : rawFees;
+
+        // Postage gap (only negative impact if actual postage exceeds buyer delivery)
+        const postageGap = Math.max(0, state.actualPostage - state.buyerDelivery);
+
+        // Expected return drag per item sold (refunded item margin loss + return postage/write-off)
+        const returnRate = state.returnRatePct / 100;
+        const baseContributionBeforeReturns = orderTotal - totalFees - state.actualPostage - state.materialsCost - state.packagingCost;
+        const returnDrag = returnRate * (Math.max(0, baseContributionBeforeReturns) + state.returnLoss);
+
+        // Net money kept per item before shop bills & tax
+        const keptPerItem = state.salePrice - state.materialsCost - state.packagingCost - postageGap - totalFees - returnDrag;
+
+        // Tax & yearly pot
+        const taxMultiplier = Math.max(0.05, 1 - state.taxSetAsidePct / 100);
+        const profitBeforeTax = state.targetPocket / taxMultiplier;
+        const taxHoldback = profitBeforeTax - state.targetPocket;
+        const totalPot = profitBeforeTax + state.yearlyBills;
+
+        el.profitBeforeTaxOut.textContent = fmtGBP0(profitBeforeTax);
+        el.taxHoldbackOut.textContent = `Includes ${fmtGBP0(taxHoldback)} held for tax`;
+        el.billsOut.textContent = fmtGBP0(state.yearlyBills);
+        el.totalPotOut.textContent = fmtGBP0(totalPot);
+
+        // Estimated take-home per hour on target pocket
+        const yearlyHours = state.hoursPerWeek * 52;
+        const hourlyTakeHome = state.targetPocket / yearlyHours;
+        el.impliedHourlyBadge.textContent = `Estimated take-home per hour: ${fmtGBP(hourlyTakeHome)} / hour`;
+
+        // Breakdown labels & stacked bar
+        el.lblMaterials.textContent = fmtGBP(state.materialsCost);
+        el.lblWrapping.textContent = fmtGBP(state.packagingCost);
+        el.lblPostageGap.textContent = fmtGBP(postageGap);
+        el.lblFees.textContent = fmtGBP(totalFees);
+        el.lblReturns.textContent = fmtGBP(returnDrag);
+        el.lblLeftover.textContent = fmtGBP(keptPerItem);
+        el.unitSummaryLine.textContent = `Kept before tax & bills: ${fmtGBP(keptPerItem)} per item`;
+
+        const barSum = Math.max(
+          state.materialsCost + state.packagingCost + postageGap + totalFees + returnDrag + Math.max(0, keptPerItem),
+          0.01
+        );
+        const pct = (v) => `${(Math.max(0, v) / barSum) * 100}%`;
+        el.segMaterials.style.width = pct(state.materialsCost);
+        el.segWrapping.style.width = pct(state.packagingCost);
+        el.segPostageGap.style.width = pct(postageGap);
+        el.segFees.style.width = pct(totalFees);
+        el.segReturns.style.width = pct(returnDrag);
+        el.segLeftover.style.width = pct(Math.max(0, keptPerItem));
+
+        if (keptPerItem <= 0) {
+          el.lossWarning.classList.remove('hidden');
+          el.thresholdWarning.classList.add('hidden');
+          el.verdictBanner.className = 'rounded-2xl border p-5 sm:p-6 bg-rose-50 border-rose-200 shadow-sm transition-colors';
+          el.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-200 text-rose-950';
+          el.verdictBadge.textContent = 'Losing Money Per Sale';
+          el.verdictHeadline.textContent = 'Impossible at these prices';
+          el.verdictSubtext.innerHTML = `You keep <strong>${fmtGBP(keptPerItem)}</strong> per item, so selling more will never reach your <strong>${fmtGBP0(state.targetPocket)}</strong> pocket target.`;
+          el.itemsYear.textContent = '—';
+          el.itemsMonth.textContent = '—';
+          el.itemsWeek.textContent = '—';
+          el.totalSalesNeeded.textContent = '—';
+          return;
+        }
+
+        el.lossWarning.classList.add('hidden');
+        el.verdictBanner.className = 'rounded-2xl border p-5 sm:p-6 bg-white border-slate-200 shadow-sm transition-colors';
+        el.verdictBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
+        el.verdictBadge.textContent = 'Target Sales Needed';
+
+        const unitsYear = Math.ceil(totalPot / keptPerItem);
+        const unitsMonth = Math.ceil(unitsYear / 12);
+        const unitsWeek = Math.ceil(unitsYear / 52);
+        const grossSales = unitsYear * orderTotal;
+
+        el.itemsYear.textContent = unitsYear.toLocaleString('en-GB');
+        el.itemsMonth.textContent = unitsMonth.toLocaleString('en-GB');
+        el.itemsWeek.textContent = unitsWeek.toLocaleString('en-GB');
+        el.totalSalesNeeded.textContent = fmtGBP0(grossSales);
+
+        el.verdictHeadline.textContent = `Sell ${unitsYear.toLocaleString('en-GB')} items a year`;
+        el.verdictSubtext.innerHTML = `That is about <strong>${unitsMonth.toLocaleString('en-GB')} a month</strong> or <strong>${unitsWeek.toLocaleString('en-GB')} a week</strong> to cover ${fmtGBP0(state.yearlyBills)} in shop bills, hold back ${state.taxSetAsidePct}% for tax, and keep <strong>${fmtGBP0(state.targetPocket)}</strong> in your pocket.`;
+
+        if (grossSales >= 85000) {
+          el.thresholdWarning.classList.remove('hidden');
         } else {
-          el('minWageCheck').textContent =
-            `At ${fmtGBP(hourlyTakeHome)}/hr, this is below a £12.21/hr baseline before tax.`;
+          el.thresholdWarning.classList.add('hidden');
         }
       }
 
-      el('feesPctSlider').addEventListener('input', (e) => {
-        el('feesPctInput').value = e.target.value;
-        update();
-      });
-      el('feesPctInput').addEventListener('input', (e) => {
-        el('feesPctSlider').value = e.target.value;
-        update();
-      });
-      ['salePriceInput', 'materialsInput', 'postageCostInput', 'hoursInput'].forEach((id) => {
-        el(id).addEventListener('input', update);
+      // Synced sliders
+      function bindPair(input, slider, minSlider, maxSlider) {
+        slider.addEventListener('input', () => {
+          input.value = slider.value;
+          calculate();
+        });
+        input.addEventListener('input', () => {
+          const v = parseFloat(input.value);
+          if (Number.isFinite(v)) {
+            slider.value = clamp(v, minSlider, maxSlider);
+            calculate();
+          }
+        });
+      }
+
+      bindPair(el.targetPocketInput, el.targetPocketSlider, 5000, 80000);
+      bindPair(el.taxSetAsideInput, el.taxSetAsideSlider, 0, 50);
+      bindPair(el.packagingCostInput, el.packagingSlider, 0, 10);
+
+      // All other inputs
+      [
+        el.salePriceInput,
+        el.buyerDeliveryInput,
+        el.actualPostageInput,
+        el.materialsCostInput,
+        el.listingFeeInput,
+        el.saleCutInput,
+        el.cardPctInput,
+        el.cardFixedInput,
+        el.ukRunningFeeInput,
+        el.extraAdsInput,
+        el.salesTaxOnFeesToggle,
+        el.returnRateInput,
+        el.returnLossInput,
+        el.yearlyBillsInput,
+        el.hoursPerWeekInput,
+      ].forEach((node) => {
+        node.addEventListener('input', calculate);
+        node.addEventListener('change', calculate);
       });
 
-      el('resetBtn').addEventListener('click', () => {
-        el('salePriceInput').value = String(DEFAULTS.salePrice);
-        el('materialsInput').value = String(DEFAULTS.materials);
-        el('postageCostInput').value = String(DEFAULTS.postageCost);
-        el('feesPctInput').value = String(DEFAULTS.feesPct);
-        el('feesPctSlider').value = String(DEFAULTS.feesPct);
-        el('hoursInput').value = String(DEFAULTS.hours);
-        update();
+      // Reset
+      el.resetBtn.addEventListener('click', () => {
+        Object.assign(state, DEFAULTS);
+        el.targetPocketInput.value = DEFAULTS.targetPocket;
+        el.targetPocketSlider.value = DEFAULTS.targetPocket;
+        el.taxSetAsideInput.value = DEFAULTS.taxSetAsidePct;
+        el.taxSetAsideSlider.value = DEFAULTS.taxSetAsidePct;
+        el.salePriceInput.value = DEFAULTS.salePrice;
+        el.buyerDeliveryInput.value = DEFAULTS.buyerDelivery;
+        el.actualPostageInput.value = DEFAULTS.actualPostage;
+        el.materialsCostInput.value = DEFAULTS.materialsCost;
+        el.packagingCostInput.value = DEFAULTS.packagingCost;
+        el.packagingSlider.value = DEFAULTS.packagingCost;
+        el.listingFeeInput.value = DEFAULTS.listingFee;
+        el.saleCutInput.value = DEFAULTS.saleCutPct;
+        el.cardPctInput.value = DEFAULTS.cardPct;
+        el.cardFixedInput.value = DEFAULTS.cardFixed;
+        el.ukRunningFeeInput.value = DEFAULTS.ukRunningFeePct;
+        el.extraAdsInput.value = DEFAULTS.extraAdsPct;
+        el.salesTaxOnFeesToggle.checked = DEFAULTS.salesTaxOnFees;
+        el.returnRateInput.value = DEFAULTS.returnRatePct;
+        el.returnLossInput.value = DEFAULTS.returnLoss;
+        el.yearlyBillsInput.value = DEFAULTS.yearlyBills;
+        el.hoursPerWeekInput.value = DEFAULTS.hoursPerWeek;
+        calculate();
       });
 
-      update();
+      calculate();
     })();
   </script>
 </Layout>
