@@ -19,14 +19,15 @@ const {
     <meta name="description" content={description} />
     <script is:inline src="https://cdn.tailwindcss.com"></script>
   </head>
-<div class="bg-slate-50 border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-2 text-xs text-slate-600">
-    Links in bold may generate income for us, but all content is editorial and the price you pay doesn&apos;t change.
-  </div>
-</div>
+  <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+    <div class="bg-slate-50 border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 py-2 text-xs text-slate-600">
+        Links in bold may generate income for us, but all content is editorial and the price you pay doesn&apos;t change.
+      </div>
+    </div>
 
     <header class="bg-white border-b border-slate-200">
-      <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
         <a href="/" class="font-bold text-lg tracking-tight text-slate-900">
           thenumbercruncher<span class="text-emerald-600">.co.uk</span>
         </a>
@@ -39,21 +40,22 @@ const {
       </div>
     </header>
 
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-10">
+    <main class="flex-1 w-full">
       <slot />
     </main>
 
- <footer class="border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-600">
-  <div class="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <p>
-      Owned and managed by <strong>Guru Media Ltd</strong> (Company No. 11812779) ·
-      <a href="mailto:hello@guru-media.co.uk" class="underline">hello@guru-media.co.uk</a>
-    </p>
-    <nav class="flex flex-wrap gap-4">
-      <a href="/about/" class="underline">About</a>
-      <a href="/disclaimer/" class="underline">Disclaimer</a>
-      <a href="/cookies/" class="underline">Cookies</a>
-      <a href="/contact/" class="underline">Contact</a>
-    </nav>
-  </div>
-</footer>
+    <footer class="border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-600">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          Owned and managed by <strong>Guru Media Ltd</strong> (Company No. 11812779)
+        </p>
+        <nav class="flex flex-wrap gap-4">
+          <a href="/about/" class="underline">About</a>
+          <a href="/disclaimer/" class="underline">Disclaimer</a>
+          <a href="/cookies/" class="underline">Cookies</a>
+          <a href="/contact/" class="underline">Contact</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
