@@ -43,8 +43,17 @@ const {
       <slot />
     </main>
 
-    <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500">
-      <p>© {new Date().getFullYear()} thenumbercruncher.co.uk — Plain-English UK calculators. Raw numbers, no advice.</p>
-    </footer>
-  </body>
-</html>
+ <footer class="border-t border-slate-200 bg-white px-4 py-6 text-xs text-slate-600">
+  <div class="mx-auto flex max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <p>
+      Owned and managed by <strong>Guru Media Ltd</strong> (Company No. 11812779) ·
+      <a href="mailto:hello@guru-media.co.uk" class="underline">hello@guru-media.co.uk</a>
+    </p>
+    <nav class="flex flex-wrap gap-4">
+      <a href="/about/" class="underline">About</a>
+      <a href="/disclaimer/" class="underline">Disclaimer</a>
+      <a href="/cookies/" class="underline">Cookies</a>
+      <a href="/contact/" class="underline">Contact</a>
+    </nav>
+  </div>
+</footer>
