@@ -2,43 +2,59 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Plain-English UK Calculators">
-  <section class="mb-10">
-    <h1 class="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-      Plain-English UK calculators for home, work, and property.
-    </h1>
-    <p class="mt-3 text-slate-600 max-w-2xl">
-      Uncover the hidden costs, fees, and break-even points of running a home, let, or side hustle.
-    </p>
-  </section>
+<Layout
+  title="Plain-English UK Calculators"
+  description="Plain-English UK calculators for home, work, and property — raw numbers, no advice."
+>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 space-y-12">
+    <section class="space-y-3">
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Plain-English UK Calculators
+      </h1>
+      <p class="text-slate-600 text-base max-w-2xl">
+        Straightforward sums for home energy and side hustles — no jargon, no advice.
+      </p>
+    </section>
 
-  <section id="home" class="mb-8">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3">Home</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <a href="/home/calculators/heating-oil-vs-immersion-heater-calculator/" class="block bg-white border border-slate-200 rounded-xl p-5 hover:border-emerald-500 transition">
-        <h3 class="font-semibold text-slate-900">Heating Oil vs. Electric Immersion</h3>
-        <p class="text-sm text-slate-600 mt-1">Compare summer hot-water costs using boiler age and household usage.</p>
-      </a>
-    </div>
-  </section>
+    <section id="home" class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Home</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/home/calculators/heating-oil-vs-immersion-heater-calculator/"
+          class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300">
+          <h3 class="font-bold text-slate-900">Heating Oil vs Electric Immersion</h3>
+          <p class="mt-1 text-sm text-slate-600">
+            Yearly hot water running costs based on your showers, baths, and oil price.
+          </p>
+        </a>
 
-  <section id="work" class="mb-8">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3">Work & Side Hustles</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <a href="/work/calculators/etsy-living-wage-calculator/" class="block bg-white border border-slate-200 rounded-xl p-5 hover:border-emerald-500 transition">
-        <h3 class="font-semibold text-slate-900">Etsy Living-Wage Calculator</h3>
-        <p class="text-sm text-slate-600 mt-1">Work out how many orders you actually need after fees, postage, and returns.</p>
-      </a>
-    </div>
-  </section>
+        <a href="/home/calculators/home-battery-cost-vs-savings-calculator/"
+          class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300">
+          <h3 class="font-bold text-slate-900">Home Battery Cost vs Savings</h3>
+          <p class="mt-1 text-sm text-slate-600">
+            See if charging a battery overnight pays off against daytime rates.
+          </p>
+        </a>
+      </div>
+    </section>
 
-  <section id="landlord">
-    <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500 mb-3">Landlord</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      <a href="/landlord/calculators/landlord-rental-profit-calculator/" class="block bg-white border border-slate-200 rounded-xl p-5 hover:border-emerald-500 transition">
-        <h3 class="font-semibold text-slate-900">Landlord Net Yield & Cashflow Calculator</h3>
-        <p class="text-sm text-slate-600 mt-1">See real pre-tax cash left after mortgage interest, letting fees, voids, and repairs.</p>
-      </a>
-    </div>
-  </section>
+    <section id="work" class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Work</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/work/calculators/etsy-living-wage-calculator/"
+          class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300">
+          <h3 class="font-bold text-slate-900">Etsy Take-Home Pay Calculator</h3>
+          <p class="mt-1 text-sm text-slate-600">
+            Work out your real hourly take-home after materials, postage, and fees.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section id="landlord" class="space-y-4">
+      <h2 class="text-xl font-bold text-slate-900">Landlord</h2>
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-600">
+        More landlord tools coming soon.
+      </div>
+    </section>
+  </main>
 </Layout>
