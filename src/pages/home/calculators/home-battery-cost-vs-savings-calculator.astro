@@ -4,7 +4,7 @@ import Layout from '../../../layouts/Layout.astro';
 
 <Layout
   title="Is Buying a Home Battery to Charge at Night Worth the Cost? — TheNumberCruncher.co.uk"
-  description="Find out how long a home battery takes to pay for itself when you charge it on cheap night-rate electricity and use it during the day."
+  description="Find out how long a home battery takes to pay for itself when you charge it on cheap night-rate electricity and use it during the day. This calculator is intended to be a general guide - real world conditions will affect results"
 >
   <style is:inline>
     /* Custom range slider styling for clean desktop and touch ergonomics */
@@ -75,7 +75,7 @@ import Layout from '../../../layouts/Layout.astro';
         Is Buying a Home Battery to Charge at Night Worth the Cost?
       </h1>
       <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-        Fill up your battery on cheap overnight electricity, then run your house off it during the expensive daytime. Compare what you pay upfront against what you save.
+        Find out how long a home battery takes to pay for itself when you charge it on cheap night-rate electricity and use it during the day.
       </p>
     </div>
 
@@ -342,6 +342,17 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
         </div>
 
+        <div class="mt-4">
+  <a
+    href="https://uk.ecoflow.com/"
+    target="_blank"
+    rel="nofollow sponsored noopener"
+    class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors"
+  >
+    Next step: check latest prices on batteries from Ecoflow
+  </a>
+</div>
+
         <!-- Year-by-Year Breakdown Table -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm overflow-x-auto">
           <h3 class="text-sm font-bold text-slate-900 mb-3">Year-by-Year Breakdown</h3>
@@ -367,35 +378,68 @@ import Layout from '../../../layouts/Layout.astro';
       </section>
     </div>
 
-    <!-- 3 Short Practical Notes -->
-    <section aria-labelledby="notes-heading" class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
-      <h2 id="notes-heading" class="text-base font-bold text-slate-900 mb-3">3 things to keep in mind</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-600 leading-relaxed">
-        <div>
-          <h3 class="font-semibold text-slate-900 mb-1">1. Check the night window</h3>
-          <p>
-            Make sure your charger and tariff window are long enough to top up the battery before daytime rates return.
-          </p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-slate-900 mb-1">2. No solar needed</h3>
-          <p>
-            You can charge a battery overnight purely from the grid without solar panels.
-          </p>
-        </div>
-        <div>
-          <h3 class="font-semibold text-slate-900 mb-1">3. Savings interest is before tax</h3>
-          <p>
-            The 5% savings comparison assumes steady compounding before any tax on interest, and flat electricity prices.
-          </p>
-        </div>
-      </div>
-      <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
-        <strong>Facts &amp; arithmetic only — not financial or energy advice.</strong> Guru Media Ltd (Company No. 11812779).
-      </div>
-    </section>
-  </main>
+<section class="mt-12 border-t border-slate-200 pt-8">
+  <h2 class="text-xl font-bold text-slate-900 mb-4">Common questions about home batteries</h2>
+  <div class="space-y-3">
 
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        Is a home battery worth it in the UK without solar panels?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Yes, it can be — if you are on a time-of-use tariff (like Economy 7, Octopus Go, or Intelligent Octopus) with a big gap between cheap overnight rates and expensive daytime rates. You charge the battery overnight at low cost and run your home off it during the day. Without a cheap off-peak tariff, a battery on its own rarely saves money.
+      </p>
+    </details>
+
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        Why does the calculator include battery efficiency losses?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        No battery gives back 100% of the electricity you put into it. Converting power from AC to DC to store it (and back again to run your appliances) loses roughly 10% to 15% as heat. For every 10 kWh you pull from the grid to charge it, you typically only get around 8.5 to 9 kWh back out to use in your home.
+      </p>
+    </details>
+
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        How long do home batteries actually last?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        Most modern lithium iron phosphate (LiFePO4) home batteries come with a 10-year warranty, though many continue working well past that with gradually reduced capacity. When checking your payback period, look at whether the battery pays for itself comfortably inside that 10-year warranty window.
+      </p>
+    </details>
+
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        What size battery do I need for a typical UK home?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        A typical UK household uses around 7 to 10 kWh of electricity per day, so a 5 kWh to 10 kWh battery covers most daily needs. If you have an electric car, a heat pump, or run electric heating, you will use significantly more — though it is usually cheaper to run an EV charger directly off the grid overnight rather than draining your home battery into the car.
+      </p>
+    </details>
+
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        Do I have to pay VAT on a home battery in the UK?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        No — in the UK, domestic installations of standalone home batteries (as well as batteries fitted alongside solar panels) are currently 0% VAT rated. Always double-check that your installer quotes 0% VAT for qualifying residential work, and note that plug-in portable power stations bought off the shelf generally still attract standard 20% VAT.
+      </p>
+    </details>
+
+    <details class="rounded-xl border border-slate-200 bg-white p-4">
+      <summary class="cursor-pointer font-semibold text-slate-900">
+        What costs aren&apos;t included in this estimate?
+      </summary>
+      <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+        The calculator assumes electricity tariff rates stay roughly the same and doesn&apos;t factor in inverter replacement costs (which can crop up after 10–15 years), standing charges (you pay those regardless), or the interest you could have earned by keeping the upfront cost in a savings account instead.
+      </p>
+    </details>
+
+  </div>
+</section>
+
+      
   <!-- ==================== CALCULATOR SCRIPT ==================== -->
   <script is:inline>
     (() => {
