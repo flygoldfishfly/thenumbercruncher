@@ -46,8 +46,7 @@ import Layout from '../../../layouts/Layout.astro';
         Which Is Cheaper? Heating Oil or an Electric Immersion for your Hot Water Tank?
       </h1>
       <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-        
-       A free calculator for figuring out whether you should use your heating oil or switch on the electric immersion. 
+        A free calculator for figuring out whether you should use your heating oil or switch on the electric immersion.
       </p>
     </div>
 
@@ -77,7 +76,7 @@ import Layout from '../../../layouts/Layout.astro';
             <span>200p (£2)</span>
           </div>
           <p class="text-[11px] text-slate-500">
-            <a href="https://www.boilerjuice.com/heating-oil-prices/" rel="nofollow sponsored noopener" class="font-semibold text-sky-700 underline">
+            <a href="https://www.boilerjuice.com/heating-oil-prices/" rel="nofollow sponsored noopener" class="font-bold text-sky-700 underline">
               Check today&apos;s heating oil price at BoilerJuice
             </a>
           </p>
@@ -94,11 +93,11 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
           <input id="elecRateSlider" type="range" min="5" max="60" step="0.5" value="26.32" class="w-full" />
           <p class="text-[11px] text-slate-500">
-            The price you pay per unit of electricity before standing charges. You can find this on your bill or 
-          <p class="text-[11px] text-slate-500"> <a href="https://www.moneysupermarket.com/gas-and-electricity/" rel="nofollow sponsored noopener" class="font-semibold text-sky-700 underline">
+            The price you pay per unit of electricity before standing charges. You can find this on your bill or{' '}
+            <a href="https://www.moneysupermarket.com/gas-and-electricity/" rel="nofollow sponsored noopener" class="font-bold text-sky-700 underline">
               compare tariffs at MoneySupermarket
-            </a>
-              </p>
+            </a>.
+          </p>
         </div>
 
         <div class="space-y-3 pt-3 border-t border-slate-100">
@@ -135,9 +134,10 @@ import Layout from '../../../layouts/Layout.astro';
             <option value="0.60">Very old / rarely serviced — 60%</option>
           </select>
           <p class="text-[11px] text-slate-500">
-            <strong>Boiler efficiency</strong> means how much of the oil&apos;s heat actually reaches your water instead of going up the flue. Need a new boiler? <p class="text-[11px] text-slate-500"> <a href="https://www.boilerjuice.com/shop/new-oil-boilers/" rel="nofollow sponsored noopener" class="font-semibold text-sky-700 underline">
+            <strong>Boiler efficiency</strong> means how much of the oil&apos;s heat actually reaches your water instead of going up the flue. Need a new boiler?{' '}
+            <a href="https://www.boilerjuice.com/shop/new-oil-boilers/" rel="nofollow sponsored noopener" class="font-bold text-sky-700 underline">
               Check out latest deals at BoilerJuice
-            </a> 
+            </a>
           </p>
         </div>
       </section>
@@ -183,6 +183,21 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
           <p id="breakEvenText" class="text-xs text-slate-500 pt-2 border-t border-slate-100"></p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p class="text-sm text-slate-600">
+            Compare current UK heating oil quotes in your postcode before ordering.
+          </p>
+          <a
+            href="https://www.boilerjuice.com/"
+            target="_blank"
+            rel="nofollow sponsored noopener"
+            class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors shrink-0"
+          >
+            Need to top up? Check latest prices at BoilerJuice
+            <span aria-hidden="true">&rarr;</span>
+          </a>
         </div>
       </section>
     </div>
@@ -230,20 +245,7 @@ import Layout from '../../../layouts/Layout.astro';
           el('winnerTitle').textContent = `Electric immersion saves about ${fmtGBP(diff)} a year`;
           el('winnerSubtitle').textContent = 'Compared with heating oil at your current price and boiler setting.';
         }
-<div class="my-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-  <p class="text-sm text-slate-600">
-    Compare current UK heating oil quotes in your postcode before ordering.
-  </p>
-  <a
-    href="https://www.boilerjuice.com/"
-    target="_blank"
-    rel="nofollow sponsored noopener"
-    class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-700 transition-colors shrink-0"
-  >
-    Need to top up? Check latest prices at BoilerJuice
-    <span aria-hidden="true">&rarr;</span>
-  </a>
-</div>
+
         const maxCost = Math.max(oilYear, elecYear, 1);
         el('barOilLabel').textContent = fmtGBP(oilYear);
         el('barElecLabel').textContent = fmtGBP(elecYear);
