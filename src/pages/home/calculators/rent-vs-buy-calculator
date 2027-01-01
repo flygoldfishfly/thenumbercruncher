@@ -1,0 +1,492 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Renting vs Buying a Home in the UK (Plain-English Calculator)"
+  description="A free, beginner-friendly UK calculator to compare renting vs buying - covering deposits, mortgages, repairs, service charges, ISAs, and how house prices change the picture."
+>
+  <style is:inline>
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: #e2e8f0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -0.35rem;
+      height: 1.25rem;
+      width: 1.25rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+    }
+    .bar-transition {
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 mb-4 flex items-center gap-1.5 flex-wrap">
+      <a href="/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
+      <span>/</span>
+      <span class="text-slate-700 font-medium">Rent vs. Buy Calculator</span>
+    </nav>
+
+    <div class="mb-8">
+      <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-1">
+        Free calculator &bull; No jargon
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        Should You Rent or Buy a Home?
+      </h1>
+      <p class="mt-2.5 text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+        A free calculator that compares renting against buying — including deposits, mortgages, repairs, service charges, and what your savings could earn instead.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section aria-labelledby="inputs-heading" class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 id="inputs-heading" class="text-base font-bold text-slate-900">Your Questions</h2>
+          <button id="resetBtn" type="button" class="text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-2">
+            Reset defaults
+          </button>
+        </div>
+
+        <!-- 1. Rent -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label for="rentInput" class="text-sm font-semibold text-slate-800">How much are you paying in rent at the moment?</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
+              <input id="rentInput" type="number" min="200" max="6000" step="25" value="1100"
+                class="w-20 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <span class="px-1.5 py-1.5 text-xs text-slate-500">/mo</span>
+            </div>
+          </div>
+          <input id="rentSlider" type="range" min="200" max="6000" step="25" value="1100" class="w-full" />
+        </div>
+
+        <!-- 2. Home price -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="priceInput" class="text-sm font-semibold text-slate-800">Roughly how much does a home like that cost to buy?</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
+              <input id="priceInput" type="number" min="50000" max="1500000" step="5000" value="250000"
+                class="w-24 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+            </div>
+          </div>
+          <input id="priceSlider" type="range" min="50000" max="1500000" step="5000" value="250000" class="w-full" />
+        </div>
+
+        <!-- 3. Deposit -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="depositInput" class="text-sm font-semibold text-slate-800">How much deposit could you put down?</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
+              <input id="depositInput" type="number" min="0" max="1500000" step="2500" value="25000"
+                class="w-24 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+            </div>
+          </div>
+          <input id="depositSlider" type="range" min="0" max="500000" step="2500" value="25000" class="w-full" />
+          <p class="text-[11px] text-slate-500">
+            This is your cash lump sum upfront. Many first-time buyers put down 5% to 15%.
+          </p>
+        </div>
+
+        <!-- 4. Mortgage vs Cash (placed AFTER deposit) -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-100">
+          <div class="text-sm font-semibold text-slate-800">
+            Would you get a mortgage (i.e. borrow money from the bank) or buy with your own money?
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Most people need a mortgage, unless they&apos;ve won the lottery!
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="modeMortgageBtn" type="button"
+              class="rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white">
+              Get a mortgage
+            </button>
+            <button id="modeCashBtn" type="button"
+              class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
+              Buy with cash
+            </button>
+          </div>
+
+          <div id="mortgageFields" class="space-y-3 pt-2">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label for="rateInput" class="text-xs font-semibold text-slate-800">Mortgage interest rate (%)</label>
+                <input id="rateInput" type="number" min="0.5" max="15" step="0.1" value="4.5"
+                  class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-right text-sm font-bold text-slate-900" />
+              </div>
+              <p class="text-[11px] text-slate-500">
+                This is the interest that a bank will charge you for borrowing the money.
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <label for="termInput" class="text-xs font-semibold text-slate-800">Mortgage length (years)</label>
+                <input id="termInput" type="number" min="5" max="40" step="1" value="25"
+                  class="w-20 rounded-lg border border-slate-300 px-2 py-1 text-right text-sm font-bold text-slate-900" />
+              </div>
+              <p class="text-[11px] text-slate-500">
+                This is how many years it will take you to pay back the mortgage to the bank.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. How long you'll stay (1 to 30 years) -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="yearsSlider" class="text-sm font-semibold text-slate-800">How long do you think you&apos;ll stay in this home?</label>
+            <span id="yearsLabel" class="text-sm font-bold text-slate-900 tabular-nums">10 years</span>
+          </div>
+          <input id="yearsSlider" type="range" min="1" max="30" step="1" value="10" class="w-full" />
+          <div class="rounded-lg bg-slate-50 border border-slate-200/80 p-2.5 text-[11px] text-slate-600 leading-relaxed">
+            <strong>Why we ask:</strong> Buying comes with one-off setup costs (solicitors, surveys, and property tax if it applies). The longer you stay, the more years you have to spread those costs across.
+          </div>
+        </div>
+
+        <!-- 6. Repairs (1% rule + home breakdown cover affiliate link) -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="repairPctInput" class="text-sm font-semibold text-slate-800">Yearly repairs &amp; upkeep</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <input id="repairPctInput" type="number" min="0" max="5" step="0.1" value="1.0"
+                class="w-16 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <span class="px-2 py-1.5 text-xs text-slate-500 border-l border-slate-200 bg-white">% / yr</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            A common rule of thumb is <strong>1% of the home&apos;s value each year</strong> for roofs, plumbing, and fixes. Some owners also look at{' '}
+            <a
+              href="https://www.homeemergencycover.co.uk/"
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="font-bold text-emerald-700 underline hover:text-emerald-800"
+            >
+              home breakdown cover
+            </a>{' '}
+            to smooth out sudden emergencies.
+          </p>
+        </div>
+
+        <!-- 7. Service charges for new builds / flats -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="serviceChargeInput" class="text-sm font-semibold text-slate-800">Service charges or estate fees</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
+              <input id="serviceChargeInput" type="number" min="0" max="1000" step="10" value="25"
+                class="w-20 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+              <span class="px-1.5 py-1.5 text-xs text-slate-500">/mo</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Many new-build estates charge an estate fee (often ~&pound;20–&pound;50/month), while flats can be much higher. Set to &pound;0 for a standard freehold house with no estate fee.
+          </p>
+        </div>
+
+        <!-- 8. House price sliding scale -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="growthSlider" class="text-sm font-semibold text-slate-800">What if house prices go up or down?</label>
+            <span id="growthLabel" class="text-sm font-bold text-slate-900 tabular-nums">+2.0% / yr</span>
+          </div>
+          <input id="growthSlider" type="range" min="-5" max="7" step="0.5" value="2" class="w-full" />
+          <p class="text-[11px] text-slate-500 leading-relaxed">
+            Nobody knows for sure. Slide left for falling prices, or right for rising prices, and watch the cards update.
+          </p>
+        </div>
+      </section>
+
+      <section aria-live="polite" class="lg:col-span-7 space-y-5">
+        <!-- Monthly payment & rent gap -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Estimated monthly mortgage payment</div>
+            <div id="monthlyMortgage" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">&pound;0/mo</div>
+            <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+              This is a guide for your <strong>first few years</strong> on a fixed deal. Your rate can change when that fix ends, you remortgage, or you move onto a bank&apos;s standard variable rate.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500">Month-one gap vs. your rent</div>
+            <div id="monthlyGap" class="text-2xl font-extrabold text-slate-900 tabular-nums mt-1">&pound;0/mo</div>
+            <p id="monthlyGapNote" class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+              Your mortgage doesn&apos;t automatically match your rent — it depends on how much you borrow.
+            </p>
+          </div>
+        </div>
+
+        <!-- Three reactive scenario cards (Red / Neutral / Green) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-800">If prices fall (-2%/yr)</div>
+            <div id="scenarioFall" class="text-xl font-extrabold text-rose-950 tabular-nums mt-1">&pound;0</div>
+            <p class="text-[11px] text-rose-900/80 mt-1">Buying vs. renting net difference</p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Your slider (<span id="sliderRateText">+2.0%</span>/yr)</div>
+            <div id="scenarioSelected" class="text-xl font-extrabold text-slate-900 tabular-nums mt-1">&pound;0</div>
+            <p id="scenarioWinnerText" class="text-[11px] text-slate-600 mt-1">Calculating...</p>
+          </div>
+
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">If prices rise (+5%/yr)</div>
+            <div id="scenarioRise" class="text-xl font-extrabold text-emerald-950 tabular-nums mt-1">&pound;0</div>
+            <p class="text-[11px] text-emerald-900/80 mt-1">Buying vs. renting net difference</p>
+          </div>
+        </div>
+
+        <!-- Total cost & equity bars -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900">Net Position After <span id="yearsHeading">10 Years</span></h2>
+            <span class="text-xs text-slate-500">Higher is better</span>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Renting (rent paid + ISA savings growth)</span>
+              <span id="rentNetLabel" class="tabular-nums">&pound;0</span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+              <div id="rentBar" class="h-full bg-slate-700 rounded-full bar-transition" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Buying (home equity minus costs &amp; interest)</span>
+              <span id="buyNetLabel" class="tabular-nums">&pound;0</span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
+              <div id="buyBar" class="h-full bg-emerald-600 rounded-full bar-transition" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 pt-2 border-t border-slate-100 leading-relaxed">
+            <strong>Don&apos;t forget the obvious:</strong> at the end of buying, you own a home (or a big chunk of it) rather than handing keys back. Think of being on the <strong>housing ladder</strong> as a hedge against market swings — if prices climb, owning helps keep you from getting priced out; if they fall, you still have a place to live, though selling right away could hurt.
+          </p>
+        </div>
+
+        <!-- Separate ISA explanation box (5%) -->
+        <div class="rounded-2xl border border-sky-200 bg-sky-50 p-5 space-y-2">
+          <h2 class="text-sm font-bold text-sky-950">What else could your deposit earn? (The 5% savings pot)</h2>
+          <p class="text-xs sm:text-sm text-sky-900 leading-relaxed">
+            If you don&apos;t spend your deposit on a house, you need to compare it against what that money could earn if you kept it. An <strong>ISA</strong> (Individual Savings Account) is simply a UK savings wrapper where interest is tax-free up to annual limits. At a <strong>5%</strong> example rate, your <span id="isaDepositText" class="font-bold">&pound;25,000</span> deposit would grow to about <span id="isaFutureText" class="font-bold">&pound;0</span> over <span id="isaYearsText" class="font-bold">10 years</span>.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section class="mt-12 border-t border-slate-200 pt-8 space-y-3">
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Plain-English questions</h2>
+
+      <details class="rounded-xl border border-slate-200 bg-white p-4">
+        <summary class="cursor-pointer font-semibold text-slate-900">How do fixed-rate mortgages actually work?</summary>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Most UK buyers pick a fixed deal for 2 to 5 years so their monthly bill stays predictable. Once that deal ends, you usually switch to a new deal (remortgaging or a product transfer). If you do nothing, the bank can move you onto a higher standard variable rate.
+        </p>
+      </details>
+
+      <details class="rounded-xl border border-slate-200 bg-white p-4">
+        <summary class="cursor-pointer font-semibold text-slate-900">Why isn&apos;t there a 25-year house-price prediction?</summary>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Long-range house price guesses are notoriously noisy. Using the slider lets you test whether buying still makes sense if prices dip, stay flat, or rise.
+        </p>
+      </details>
+
+      <details class="rounded-xl border border-slate-200 bg-white p-4">
+        <summary class="cursor-pointer font-semibold text-slate-900">What about bills like council tax, gas, electricity, and broadband?</summary>
+        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+          Those apply whether you rent or buy, so this calculator leaves them out to keep the comparison focused on what actually differs.
+        </p>
+      </details>
+    </section>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const ISA_RATE = 0.05;
+      const el = (id) => document.getElementById(id);
+      const fmtGBP = (v) => `£${Math.round(v).toLocaleString('en-GB')}`;
+      const fmtSigned = (v) => (v >= 0 ? '+' : '-') + fmtGBP(Math.abs(v));
+
+      let mode = 'mortgage';
+
+      function calcMonthlyMortgage(principal, annualRatePct, termYears) {
+        if (principal <= 0) return 0;
+        const r = (annualRatePct / 100) / 12;
+        const n = Math.max(1, termYears * 12);
+        if (r === 0) return principal / n;
+        return (principal * r) / (1 - Math.pow(1 + r, -n));
+      }
+
+      function computeDiff(params, growthPct) {
+        const { rent, price, deposit, isMortgage, ratePct, termYears, years, repairPct, serviceMo } = params;
+        const g = growthPct / 100;
+
+        const principal = isMortgage ? Math.max(0, price - deposit) : 0;
+        const monthlyM = isMortgage ? calcMonthlyMortgage(principal, ratePct, termYears) : 0;
+
+        let remainingLoan = principal;
+        const r = (ratePct / 100) / 12;
+        const months = years * 12;
+        let totalInterest = 0;
+
+        for (let m = 1; m <= months && remainingLoan > 0; m++) {
+          const interest = isMortgage ? remainingLoan * r : 0;
+          const principalPaid = isMortgage ? Math.min(remainingLoan, monthlyM - interest) : 0;
+          totalInterest += interest;
+          remainingLoan = Math.max(0, remainingLoan - principalPaid);
+        }
+
+        const futurePrice = price * Math.pow(1 + g, years);
+        const buyingCosts =
+          (isMortgage ? totalInterest : 0) +
+          price * (repairPct / 100) * years +
+          serviceMo * 12 * years +
+          price * 0.015; // rough legal/survey/setup allowance
+
+        const buyNet = futurePrice - remainingLoan - buyingCosts;
+
+        const isaFuture = deposit * Math.pow(1 + ISA_RATE, years);
+        const rentNet = isaFuture - rent * 12 * years;
+
+        return {
+          diff: buyNet - rentNet,
+          buyNet,
+          rentNet,
+          monthlyM,
+          isaFuture,
+        };
+      }
+
+      function update() {
+        const rent = Math.max(0, parseFloat(el('rentInput').value) || 1100);
+        const price = Math.max(0, parseFloat(el('priceInput').value) || 250000);
+        const deposit = Math.max(0, parseFloat(el('depositInput').value) || 25000);
+        const ratePct = Math.max(0, parseFloat(el('rateInput').value) || 4.5);
+        const termYears = Math.max(1, parseInt(el('termInput').value, 10) || 25);
+        const years = Math.max(1, Math.min(30, parseInt(el('yearsSlider').value, 10) || 10));
+        const repairPct = Math.max(0, parseFloat(el('repairPctInput').value) || 1);
+        const serviceMo = Math.max(0, parseFloat(el('serviceChargeInput').value) || 0);
+        const growthPct = parseFloat(el('growthSlider').value) || 0;
+
+        const params = {
+          rent,
+          price,
+          deposit,
+          isMortgage: mode === 'mortgage',
+          ratePct,
+          termYears,
+          years,
+          repairPct,
+          serviceMo,
+        };
+
+        const fall = computeDiff(params, -2);
+        const selected = computeDiff(params, growthPct);
+        const rise = computeDiff(params, 5);
+
+        el('yearsLabel').textContent = `${years} ${years === 1 ? 'year' : 'years'}`;
+        el('yearsHeading').textContent = `${years} ${years === 1 ? 'Year' : 'Years'}`;
+        el('growthLabel').textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}% / yr`;
+        el('sliderRateText').textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}%`;
+
+        el('monthlyMortgage').textContent = mode === 'mortgage' ? `${fmtGBP(selected.monthlyM)}/mo` : '£0/mo (cash)';
+        const gap = selected.monthlyM - rent;
+        el('monthlyGap').textContent = `${fmtSigned(gap)}/mo`;
+        el('monthlyGapNote').textContent =
+          mode === 'cash'
+            ? 'Buying with cash means no monthly bank repayment.'
+            : gap > 0
+              ? `Mortgage starts about ${fmtGBP(gap)}/mo higher than your current rent.`
+              : `Mortgage starts about ${fmtGBP(Math.abs(gap))}/mo lower than your current rent.`;
+
+        el('scenarioFall').textContent = fmtSigned(fall.diff);
+        el('scenarioSelected').textContent = fmtSigned(selected.diff);
+        el('scenarioRise').textContent = fmtSigned(rise.diff);
+        el('scenarioWinnerText').textContent =
+          selected.diff >= 0 ? 'Buying ahead on this slider' : 'Renting + ISA ahead on this slider';
+
+        el('rentNetLabel').textContent = fmtGBP(selected.rentNet);
+        el('buyNetLabel').textContent = fmtGBP(selected.buyNet);
+        const maxBar = Math.max(Math.abs(selected.rentNet), Math.abs(selected.buyNet), 1);
+        el('rentBar').style.width = `${Math.max(4, (Math.max(0, selected.rentNet) / maxBar) * 100)}%`;
+        el('buyBar').style.width = `${Math.max(4, (Math.max(0, selected.buyNet) / maxBar) * 100)}%`;
+
+        el('isaDepositText').textContent = fmtGBP(deposit);
+        el('isaFutureText').textContent = fmtGBP(selected.isaFuture);
+        el('isaYearsText').textContent = `${years} ${years === 1 ? 'year' : 'years'}`;
+      }
+
+      const sync = (a, b) => {
+        el(a).addEventListener('input', (e) => { el(b).value = e.target.value; update(); });
+        el(b).addEventListener('input', (e) => { el(a).value = e.target.value; update(); });
+      };
+
+      sync('rentInput', 'rentSlider');
+      sync('priceInput', 'priceSlider');
+      sync('depositInput', 'depositSlider');
+
+      ['rateInput', 'termInput', 'yearsSlider', 'repairPctInput', 'serviceChargeInput', 'growthSlider'].forEach((id) => {
+        el(id).addEventListener('input', update);
+        el(id).addEventListener('change', update);
+      });
+
+      el('modeMortgageBtn').addEventListener('click', () => {
+        mode = 'mortgage';
+        el('mortgageFields').classList.remove('hidden');
+        el('modeMortgageBtn').className = 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white';
+        el('modeCashBtn').className = 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        update();
+      });
+
+      el('modeCashBtn').addEventListener('click', () => {
+        mode = 'cash';
+        el('mortgageFields').classList.add('hidden');
+        el('modeCashBtn').className = 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white';
+        el('modeMortgageBtn').className = 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        update();
+      });
+
+      el('resetBtn').addEventListener('click', () => {
+        el('rentInput').value = '1100'; el('rentSlider').value = '1100';
+        el('priceInput').value = '250000'; el('priceSlider').value = '250000';
+        el('depositInput').value = '25000'; el('depositSlider').value = '25000';
+        el('rateInput').value = '4.5';
+        el('termInput').value = '25';
+        el('yearsSlider').value = '10';
+        el('repairPctInput').value = '1.0';
+        el('serviceChargeInput').value = '25';
+        el('growthSlider').value = '2';
+        mode = 'mortgage';
+        el('mortgageFields').classList.remove('hidden');
+        el('modeMortgageBtn').className = 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white';
+        el('modeCashBtn').className = 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        update();
+      });
+
+      update();
+    })();
+  </script>
+</Layout>
