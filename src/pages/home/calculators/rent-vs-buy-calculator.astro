@@ -85,7 +85,10 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
           <input id="priceSlider" type="range" min="50000" max="1500000" step="5000" value="250000" class="w-full" />
-        </div>
+         <p class="text-[11px] text-slate-500">
+            Remember to include the cost of upgrades and renovations you want to do, such as new carpets or redecorating.
+          </p>
+          </div>
 
         <!-- 3. Deposit -->
         <div class="space-y-2 pt-3 border-t border-slate-100">
@@ -170,17 +173,7 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            A common rule of thumb is <strong>1% of the home&apos;s value each year</strong> for roofs, plumbing, and fixes. Some owners also look at{' '}
-            <a
-              href="https://www.homeemergencycover.co.uk/"
-              target="_blank"
-              rel="nofollow sponsored noopener"
-              class="font-bold text-emerald-700 underline hover:text-emerald-800"
-            >
-              home breakdown cover
-            </a>{' '}
-            to smooth out sudden emergencies.
-          </p>
+            A common rule of thumb is that you'll need to spend about <strong>1% of the home&apos;s value each year</strong> for roofs, plumbing, and fixes. Newer houses tend to be cheaper to maintain than older 'character' properties.
         </div>
 
         <!-- 7. Service charges for new builds / flats -->
@@ -207,7 +200,7 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
           <input id="growthSlider" type="range" min="-5" max="7" step="0.5" value="2" class="w-full" />
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            Nobody knows for sure. Slide left for falling prices or right for rising prices — it updates the main comparison below, which already factors in your deposit earning <strong>5% a year</strong> in a savings account (like a tax-free savings wrapper) if you don&apos;t buy.
+            Nobody knows what will happen to house prices - but they play a big part in the decision of whether you should rent or buy. Slide left for falling prices or right for rising prices — it updates the main comparison below, which already factors in your deposit earning <strong>5% a year</strong> in a savings account (like a tax-free savings wrapper) if you don&apos;t buy.
           </p>
         </div>
       </section>
@@ -252,7 +245,7 @@ import Layout from '../../../layouts/Layout.astro';
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span>Renting (rent paid + deposit in 5% bank account)</span>
+              <span>Renting (how much rent you'll pay over the time period, combined with how much your deposit would earn in a 5% tax-free bank account)</span>
               <span id="rentNetLabel" class="tabular-nums">&pound;0</span>
             </div>
             <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
@@ -262,7 +255,7 @@ import Layout from '../../../layouts/Layout.astro';
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span>Buying (home equity minus costs &amp; interest)</span>
+              <span>Buying (how much of your home you now own, also known as equity. Minus the costs you've had to pay, such as interest to the bank)</span>
               <span id="buyNetLabel" class="tabular-nums">&pound;0</span>
             </div>
             <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
