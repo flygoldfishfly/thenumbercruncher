@@ -140,8 +140,8 @@ import Layout from '../../../layouts/Layout.astro';
                 <label for="energyMo">Gas &amp; electric (&pound;/mo)</label>
                 <span id="energyMoVal" class="tabular-nums">&pound;180/mo</span>
               </div>
-              <input id="energyMo" type="range" min="50" max="600" step="10" value="180" class="w-full" />
-              <p class="text-[11px] text-slate-500">~£140–£210/mo for smaller homes; higher for large cottages or hot tubs.</p>
+              <input id="energyMo" type="range" min="0" max="600" step="10" value="180" class="w-full" />
+              <p class="text-[11px] text-slate-500">~£140–£210/mo for smaller homes; set to £0 if not applicable.</p>
             </div>
 
             <div class="space-y-1">
@@ -172,9 +172,9 @@ import Layout from '../../../layouts/Layout.astro';
                 <label for="fhlInsurance">How much is holiday-let insurance a year?</label>
                 <span id="fhlInsuranceVal" class="tabular-nums">&pound;950/yr</span>
               </div>
-              <input id="fhlInsurance" type="range" min="250" max="3000" step="25" value="950" class="w-full" />
+              <input id="fhlInsurance" type="range" min="0" max="3000" step="25" value="950" class="w-full" />
               <p class="text-[11px] text-slate-500">
-                Not sure what to put here?{' '}
+                Set to £0 if covered elsewhere. Not sure what to put here?{' '}
                 <a
                   href="https://www.homeemergencycover.co.uk/"
                   target="_blank"
@@ -228,7 +228,7 @@ import Layout from '../../../layouts/Layout.astro';
                 <span id="fhlBreakagesVal" class="tabular-nums">&pound;900/yr</span>
               </div>
               <input id="fhlBreakages" type="range" min="0" max="4000" step="50" value="900" class="w-full" />
-              <p class="text-[11px] text-slate-500">Glasses, mugs, kettles, stained towels, bedding, and touch-up paint.</p>
+              <p class="text-[11px] text-slate-500">Deducted in this comparison. Like-for-like replacements can often qualify for replacement of domestic items relief; initial furnishing and upgrades usually do not.</p>
             </div>
           </div>
         </div>
@@ -270,7 +270,7 @@ import Layout from '../../../layouts/Layout.astro';
               <span id="resRepairsVal" class="tabular-nums">&pound;1,200/yr</span>
             </div>
             <input id="resRepairs" type="range" min="0" max="5000" step="50" value="1200" class="w-full" />
-            <p class="text-[11px] text-slate-500">Covers boilers, plumbing, appliances, and general wear and tear over the year.</p>
+            <p class="text-[11px] text-slate-500">Deducted in this comparison. Routine like-for-like repairs are typically allowable costs; big upgrades are treated differently.</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -279,7 +279,7 @@ import Layout from '../../../layouts/Layout.astro';
                 <label for="resInsurance">Landlord insurance (BTL)</label>
                 <span id="resInsuranceVal" class="tabular-nums">&pound;300/yr</span>
               </div>
-              <input id="resInsurance" type="range" min="100" max="1500" step="25" value="300" class="w-full" />
+              <input id="resInsurance" type="range" min="0" max="1500" step="25" value="300" class="w-full" />
             </div>
 
             <div class="space-y-1">
@@ -340,6 +340,9 @@ import Layout from '../../../layouts/Layout.astro';
               <span class="text-slate-600">Annual repairs</span>
               <span id="resRepairsSummary" class="font-semibold tabular-nums">&pound;0</span>
             </div>
+            <p class="text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              Both sliders are deducted before tax in the totals above. HMRC rules distinguish routine repairs and like-for-like replacements from first-time setup or upgrades.
+            </p>
           </div>
         </div>
 
