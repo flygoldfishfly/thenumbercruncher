@@ -1,0 +1,531 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+
+<Layout
+  title="Holiday Let vs Residential Rental Calculator (UK)"
+  description="Plain-English UK calculator comparing a holiday let against a long-term residential rental, with per-booking cleaning, monthly utility inputs, and itemised landlord costs."
+>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex items-center gap-1.5 flex-wrap">
+      <a href="/" class="hover:text-slate-800 underline-offset-2 hover:underline">Home</a>
+      <span>/</span>
+      <span class="text-slate-700 font-medium">Holiday Let vs. Long-Term Rental</span>
+    </nav>
+
+    <div class="space-y-2">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Holiday Let vs. Long-Term Rental
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base max-w-3xl">
+        Answer a few simple questions to compare what you might keep before tax under each option.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left column: Inputs -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-8">
+        <!-- OPTION 1: HOLIDAY LET -->
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <h2 class="text-lg font-bold text-slate-900">Option 1 — Holiday let</h2>
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs font-semibold">
+              <button type="button" id="unitWeekly" class="px-2.5 py-1 rounded-md bg-slate-900 text-white">Weekly</button>
+              <button type="button" id="unitNightly" class="px-2.5 py-1 rounded-md text-slate-700">Nightly</button>
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200 p-3 cursor-pointer">
+            <input id="seasonalToggle" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300" />
+            <span class="text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Optional:</strong> Do your prices change across the year (for example, peak summer school holidays vs. quieter winter months)?
+            </span>
+          </label>
+
+          <!-- Default: Non-variable -->
+          <div id="flatBox" class="space-y-4">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="flatRate">How much could you charge per <span class="unit-word">week</span>?</label>
+                <span id="flatRateVal" class="tabular-nums">&pound;1,050</span>
+              </div>
+              <input id="flatRate" type="range" min="250" max="5000" step="25" value="1050" class="w-full" />
+              <p class="text-[11px] text-slate-500">Check similar local listings on Airbnb or Booking.com rather than peak-week adverts.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="bookingsFlat">How many separate bookings do you expect in a year?</label>
+                <span id="bookingsFlatVal" class="tabular-nums">28 bookings</span>
+              </div>
+              <input id="bookingsFlat" type="range" min="4" max="90" step="1" value="28" class="w-full" />
+              <p class="text-[11px] text-slate-500">Every changeover needs cleaning and laundry—shorter weekend stays push this number up.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="avgLength">How many nights does a typical stay last?</label>
+                <span id="avgLengthVal" class="tabular-nums">7 nights</span>
+              </div>
+              <input id="avgLength" type="range" min="2" max="14" step="1" value="7" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Optional: Seasonal pricing -->
+          <div id="seasonalBox" class="hidden space-y-3">
+            <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="peakRate">Peak school holidays (<span class="unit-word">weekly</span>)</label>
+                <span id="peakRateVal" class="tabular-nums">&pound;1,650</span>
+              </div>
+              <input id="peakRate" type="range" min="400" max="6000" step="25" value="1650" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <label for="peakBookings">Bookings in peak season</label>
+                <span id="peakBookingsVal">10</span>
+              </div>
+              <input id="peakBookings" type="range" min="0" max="25" step="1" value="10" class="w-full" />
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="midRate">Spring &amp; autumn mid-peak (<span class="unit-word">weekly</span>)</label>
+                <span id="midRateVal" class="tabular-nums">&pound;1,050</span>
+              </div>
+              <input id="midRate" type="range" min="300" max="4500" step="25" value="1050" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <label for="midBookings">Bookings in spring &amp; autumn</label>
+                <span id="midBookingsVal">12</span>
+              </div>
+              <input id="midBookings" type="range" min="0" max="35" step="1" value="12" class="w-full" />
+            </div>
+
+            <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="winterRate">Winter / quieter months (<span class="unit-word">weekly</span>)</label>
+                <span id="winterRateVal" class="tabular-nums">&pound;650</span>
+              </div>
+              <input id="winterRate" type="range" min="200" max="3000" step="25" value="650" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500">
+                <label for="winterBookings">Bookings in winter</label>
+                <span id="winterBookingsVal">6</span>
+              </div>
+              <input id="winterBookings" type="range" min="0" max="30" step="1" value="6" class="w-full" />
+            </div>
+          </div>
+
+          <!-- Per-booking cleaning -->
+          <div class="space-y-1 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="cleanPerBooking">How much do cleaning and laundry cost per booking?</label>
+              <span id="cleanPerBookingVal" class="tabular-nums">&pound;90</span>
+            </div>
+            <input id="cleanPerBooking" type="range" min="25" max="350" step="5" value="90" class="w-full" />
+            <p id="cleaningAnnualNote" class="text-[11px] text-slate-500">Yearly cleaning total: &pound;0</p>
+          </div>
+
+          <!-- Booking site fees -->
+          <div class="space-y-1 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="bookingFeePct">What cut do booking sites (OTA) take from each stay?</label>
+              <span id="bookingFeePctVal" class="tabular-nums">12%</span>
+            </div>
+            <input id="bookingFeePct" type="range" min="0" max="25" step="1" value="12" class="w-full" />
+            <p class="text-[11px] text-slate-500">Online Travel Agencies (like Airbnb, Vrbo, or Booking.com) usually charge 3%–15%+. Set lower if you get repeat direct bookings.</p>
+          </div>
+
+          <!-- Monthly bills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="energyMo">Gas &amp; electric (&pound;/mo)</label>
+                <span id="energyMoVal" class="tabular-nums">&pound;180/mo</span>
+              </div>
+              <input id="energyMo" type="range" min="50" max="600" step="10" value="180" class="w-full" />
+              <p class="text-[11px] text-slate-500">~£140–£210/mo for smaller homes; higher for large cottages or hot tubs.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="wifiMo">Broadband / Wi-Fi (&pound;/mo)</label>
+                <span id="wifiMoVal" class="tabular-nums">&pound;40/mo</span>
+              </div>
+              <input id="wifiMo" type="range" min="0" max="120" step="5" value="40" class="w-full" />
+              <p class="text-[11px] text-slate-500">Most homes pay around £25–£50/mo.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="streamMo">Streaming &amp; TV (&pound;/mo)</label>
+                <span id="streamMoVal" class="tabular-nums">&pound;25/mo</span>
+              </div>
+              <input id="streamMo" type="range" min="0" max="120" step="5" value="25" class="w-full" />
+              <p class="text-[11px] text-slate-500">Netflix, Prime, Sky or TV licence costs.</p>
+            </div>
+          </div>
+
+          <!-- Yearly running & safety costs -->
+          <div class="space-y-4 pt-3 border-t border-slate-100">
+            <h3 class="text-sm font-bold text-slate-900">Yearly running &amp; safety costs</h3>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="fhlInsurance">How much is holiday-let insurance a year?</label>
+                <span id="fhlInsuranceVal" class="tabular-nums">&pound;950/yr</span>
+              </div>
+              <input id="fhlInsurance" type="range" min="250" max="3000" step="25" value="950" class="w-full" />
+              <p class="text-[11px] text-slate-500">
+                Not sure what to put here?{' '}
+                <a
+                  href="https://www.homeemergencycover.co.uk/"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-semibold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  Get a quote here.
+                </a>
+              </p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="gasSafety">How much is the yearly gas safety check (CP12)?</label>
+                <span id="gasSafetyVal" class="tabular-nums">&pound;85/yr</span>
+              </div>
+              <input id="gasSafety" type="range" min="0" max="250" step="5" value="85" class="w-full" />
+              <p class="text-[11px] text-slate-500">Set to £0 if the property has no gas supply.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="fhlSafetyChecks">Fire safety &amp; electrical tests (EICR &amp; PAT)</label>
+                <span id="fhlSafetyChecksVal" class="tabular-nums">&pound;160/yr</span>
+              </div>
+              <input id="fhlSafetyChecks" type="range" min="40" max="1200" step="10" value="160" class="w-full" />
+              <p class="text-[11px] text-slate-500">Wiring checks (EICR) are roughly £120–£400 every 5 years, plus appliance checks (PAT, ~£45–£65) and alarm upkeep.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="fhlWater">Water &amp; sewerage</label>
+                <span id="fhlWaterVal" class="tabular-nums">&pound;640/yr</span>
+              </div>
+              <input id="fhlWater" type="range" min="200" max="2500" step="20" value="640" class="w-full" />
+              <p class="text-[11px] text-slate-500">Average England &amp; Wales bill is roughly £640/yr; heavy laundry pushes this up.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="fhlRates">Business rates (often £0 if eligible)</label>
+                <span id="fhlRatesVal" class="tabular-nums">&pound;0/yr</span>
+              </div>
+              <input id="fhlRates" type="range" min="0" max="6000" step="50" value="0" class="w-full" />
+              <p class="text-[11px] text-slate-500">You may pay £0 under Small Business Rate Relief (SBRR) if this is your only business property—check with your council.</p>
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="fhlBreakages">Replacing broken items &amp; wear</label>
+                <span id="fhlBreakagesVal" class="tabular-nums">&pound;900/yr</span>
+              </div>
+              <input id="fhlBreakages" type="range" min="0" max="4000" step="50" value="900" class="w-full" />
+              <p class="text-[11px] text-slate-500">Glasses, mugs, kettles, stained towels, bedding, and touch-up paint.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPTION 2: LONG-TERM RESIDENTIAL LET -->
+        <div class="space-y-4 pt-6 border-t-2 border-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Option 2 — Long-term residential let</h2>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="resRentMo">How much would the property rent for to a long-term tenant? (&pound;/mo)</label>
+              <span id="resRentMoVal" class="tabular-nums">&pound;1,250/mo</span>
+            </div>
+            <input id="resRentMo" type="range" min="400" max="5500" step="25" value="1250" class="w-full" />
+            <p class="text-[11px] text-slate-500">Check similar nearby homes on Rightmove or Zoopla.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="resVoidWeeks">How many empty weeks between tenants do you expect each year?</label>
+              <span id="resVoidWeeksVal" class="tabular-nums">2 wks</span>
+            </div>
+            <input id="resVoidWeeks" type="range" min="0" max="12" step="1" value="2" class="w-full" />
+            <p class="text-[11px] text-slate-500">Most landlords allow 1–4 weeks a year to cover gaps between tenancies.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="resAgentPct">How much would a letting agent take from the rent?</label>
+              <span id="resAgentPctVal" class="tabular-nums">10%</span>
+            </div>
+            <input id="resAgentPct" type="range" min="0" max="20" step="1" value="10" class="w-full" />
+            <p class="text-[11px] text-slate-500">Full management is typically 8%–15%. Set to 0% if you manage it yourself.</p>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <label for="resRepairs">How much do you expect to spend on annual repairs &amp; maintenance?</label>
+              <span id="resRepairsVal" class="tabular-nums">&pound;1,200/yr</span>
+            </div>
+            <input id="resRepairs" type="range" min="0" max="5000" step="50" value="1200" class="w-full" />
+            <p class="text-[11px] text-slate-500">Covers boilers, plumbing, appliances, and general wear and tear over the year.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="resInsurance">Landlord insurance (BTL)</label>
+                <span id="resInsuranceVal" class="tabular-nums">&pound;300/yr</span>
+              </div>
+              <input id="resInsurance" type="range" min="100" max="1500" step="25" value="300" class="w-full" />
+            </div>
+
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <label for="resRegister">Landlord register fee (guide £65/yr)</label>
+                <span id="resRegisterVal" class="tabular-nums">&pound;65/yr</span>
+              </div>
+              <input id="resRegister" type="range" min="0" max="350" step="5" value="65" class="w-full" />
+              <p class="text-[11px] text-slate-500">Currently £65/yr guide; adjust if your local scheme charges more.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right column: Verdict & Breakdown -->
+      <section aria-live="polite" class="lg:col-span-5 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Yearly comparison (before tax)</div>
+          <div id="verdict" class="text-2xl font-extrabold text-slate-900">Calculating...</div>
+
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div class="rounded-xl bg-emerald-50 p-3.5">
+              <div class="text-xs text-emerald-800">Option 1 net (holiday let)</div>
+              <div id="fhlNet" class="text-lg font-extrabold text-emerald-950 tabular-nums mt-0.5">&pound;0</div>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3.5">
+              <div class="text-xs text-slate-500">Option 2 net (long-term)</div>
+              <div id="resNet" class="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">&pound;0</div>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs pt-3 border-t border-slate-100">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Holiday-let gross income</span>
+              <span id="fhlGross" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Cleaning (from bookings)</span>
+              <span id="fhlCleaning" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Booking site fees (OTA)</span>
+              <span id="fhlFees" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Holiday-let bills &amp; safety</span>
+              <span id="fhlBills" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-slate-100">
+              <span class="text-slate-600">Long-term gross (after voids)</span>
+              <span id="resGross" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Letting agent &amp; landlord costs</span>
+              <span id="resCosts" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-600">Annual repairs</span>
+              <span id="resRepairsSummary" class="font-semibold tabular-nums">&pound;0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glossary -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
+          <h3 class="text-sm font-bold text-slate-900">Plain-English glossary</h3>
+          <dl class="space-y-1.5 text-xs text-slate-600">
+            <div><dt class="inline font-semibold text-slate-800">FHL:</dt> <dd class="inline">Furnished Holiday Let (a short-term holiday rental).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">CP12:</dt> <dd class="inline">Annual gas safety certificate from a Gas Safe engineer.</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">EICR:</dt> <dd class="inline">Electrical wiring safety check (usually every 5 years).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">PAT:</dt> <dd class="inline">Portable Appliance Testing (checking plugs, kettles, lamps).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">OTA:</dt> <dd class="inline">Online Travel Agency (booking sites like Airbnb or Booking.com).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">BTL:</dt> <dd class="inline">Buy-to-Let (standard long-term rental mortgage or insurance).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">SBRR:</dt> <dd class="inline">Small Business Rate Relief (can reduce business rates to £0 if eligible).</dd></div>
+            <div><dt class="inline font-semibold text-slate-800">HMRC:</dt> <dd class="inline">His Majesty&apos;s Revenue and Customs (the UK tax authority).</dd></div>
+          </dl>
+        </div>
+      </section>
+    </div>
+
+    <!-- Partner callout above FAQ -->
+    <aside aria-label="Partner information" class="rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-1.5">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        Partner link &bull; Not financial or mortgage advice
+      </div>
+      <p class="text-sm text-slate-700">
+        Comparing property finance options? Check general information directly with{' '}
+        <a href="https://www.loan.co.uk/" target="_blank" rel="nofollow sponsored noopener" class="font-bold text-emerald-700 underline">
+          loan.co.uk
+        </a>{' '}
+        and confirm eligibility and terms with the provider.
+      </p>
+    </aside>
+
+    <!-- FAQ -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+      <h2 class="text-lg font-bold text-slate-900">Frequently asked questions</h2>
+      <div class="space-y-3 text-sm text-slate-600">
+        <div>
+          <h3 class="font-semibold text-slate-900">Do I have to pay business rates on a holiday let?</h3>
+          <p class="mt-0.5">Not always. If it qualifies for business rates and is your only business property, Small Business Rate Relief (SBRR) may reduce the bill to £0. Always check directly with your local council.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Why is cleaning calculated per booking?</h3>
+          <p class="mt-0.5">Twenty-eight short weekend stays cost much more to turn around than ten two-week bookings. Multiplying your changeover cost by the number of bookings gives a more realistic total.</p>
+        </div>
+        <div>
+          <h3 class="font-semibold text-slate-900">Are these figures before or after tax?</h3>
+          <p class="mt-0.5">Everything shown here is before tax. Tax rules on property income change from time to time, so speak to an accountant about your own tax band and mortgage interest position.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mandatory site-wide footer -->
+    <footer class="border-t border-slate-200 pt-6 text-xs text-slate-500 space-y-1.5">
+      <h2 class="font-semibold text-slate-700">Important information</h2>
+      <p>
+        All figures on thenumbercruncher.co.uk are estimates for general guidance only and do not constitute financial, tax, legal, or mortgage advice. Some links on this page may be affiliate or partner links. Always verify local rules, council rates, safety obligations, and tax liabilities before making property decisions.
+      </p>
+    </footer>
+  </main>
+
+  <script is:inline>
+    (() => {
+      let unit = 'weekly';
+      const el = (id) => document.getElementById(id);
+      const fmt = (n) => '£' + Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-GB');
+
+      function setUnit(next) {
+        if (next === unit) return;
+        const factor = next === 'nightly' ? 1 / 7 : 7;
+        ['flatRate', 'peakRate', 'midRate', 'winterRate'].forEach((id) => {
+          const inp = el(id);
+          inp.step = next === 'nightly' ? '5' : '25';
+          inp.min = next === 'nightly' ? '35' : '200';
+          inp.max = next === 'nightly' ? '900' : '6000';
+          inp.value = String(Math.round((parseFloat(inp.value) || 0) * factor));
+        });
+        unit = next;
+        el('unitWeekly').className = unit === 'weekly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
+        el('unitNightly').className = unit === 'nightly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
+        document.querySelectorAll('.unit-word').forEach((s) => (s.textContent = unit === 'weekly' ? 'week' : 'night'));
+        recalc();
+      }
+
+      function recalc() {
+        const seasonal = el('seasonalToggle').checked;
+        el('seasonalBox').classList.toggle('hidden', !seasonal);
+        el('flatBox').classList.toggle('hidden', seasonal);
+
+        const toWeekly = (v) => (unit === 'nightly' ? v * 7 : v);
+
+        let fhlGross = 0;
+        let bookings = 0;
+
+        if (!seasonal) {
+          const r = parseFloat(el('flatRate').value) || 0;
+          const len = parseFloat(el('avgLength').value) || 7;
+          bookings = parseFloat(el('bookingsFlat').value) || 0;
+          el('flatRateVal').textContent = fmt(r);
+          el('bookingsFlatVal').textContent = `${bookings} bookings`;
+          el('avgLengthVal').textContent = `${len} nights`;
+          fhlGross = bookings * (toWeekly(r) * (len / 7));
+        } else {
+          const pr = parseFloat(el('peakRate').value) || 0;
+          const mr = parseFloat(el('midRate').value) || 0;
+          const wr = parseFloat(el('winterRate').value) || 0;
+          const pb = parseFloat(el('peakBookings').value) || 0;
+          const mb = parseFloat(el('midBookings').value) || 0;
+          const wb = parseFloat(el('winterBookings').value) || 0;
+          el('peakRateVal').textContent = fmt(pr);
+          el('midRateVal').textContent = fmt(mr);
+          el('winterRateVal').textContent = fmt(wr);
+          el('peakBookingsVal').textContent = String(pb);
+          el('midBookingsVal').textContent = String(mb);
+          el('winterBookingsVal').textContent = String(wb);
+          bookings = pb + mb + wb;
+          fhlGross = pb * toWeekly(pr) + mb * toWeekly(mr) + wb * toWeekly(wr);
+        }
+
+        const cleanPer = parseFloat(el('cleanPerBooking').value) || 0;
+        const cleaningTotal = bookings * cleanPer;
+        el('cleanPerBookingVal').textContent = fmt(cleanPer);
+        el('cleaningAnnualNote').textContent = `Yearly cleaning total: ${fmt(cleaningTotal)} (${bookings} × ${fmt(cleanPer)})`;
+
+        const feePct = parseFloat(el('bookingFeePct').value) || 0;
+        const fees = fhlGross * (feePct / 100);
+        el('bookingFeePctVal').textContent = `${feePct}%`;
+
+        const energyMo = parseFloat(el('energyMo').value) || 0;
+        const wifiMo = parseFloat(el('wifiMo').value) || 0;
+        const streamMo = parseFloat(el('streamMo').value) || 0;
+        el('energyMoVal').textContent = `${fmt(energyMo)}/mo`;
+        el('wifiMoVal').textContent = `${fmt(wifiMo)}/mo`;
+        el('streamMoVal').textContent = `${fmt(streamMo)}/mo`;
+
+        ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages', 'resRepairs', 'resInsurance', 'resRegister'].forEach((id) => {
+          el(id + 'Val').textContent = `${fmt(parseFloat(el(id).value) || 0)}/yr`;
+        });
+
+        const fhlBills =
+          (energyMo + wifiMo + streamMo) * 12 +
+          ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages']
+            .reduce((s, id) => s + (parseFloat(el(id).value) || 0), 0);
+
+        const fhlNet = fhlGross - cleaningTotal - fees - fhlBills;
+
+        const resRentMo = parseFloat(el('resRentMo').value) || 0;
+        const resVoidWeeks = parseFloat(el('resVoidWeeks').value) || 0;
+        const resAgentPct = parseFloat(el('resAgentPct').value) || 0;
+        const resRepairs = parseFloat(el('resRepairs').value) || 0;
+        const resInsurance = parseFloat(el('resInsurance').value) || 0;
+        const resRegister = parseFloat(el('resRegister').value) || 0;
+        const gasSafety = parseFloat(el('gasSafety').value) || 0;
+
+        el('resRentMoVal').textContent = `${fmt(resRentMo)}/mo`;
+        el('resVoidWeeksVal').textContent = `${resVoidWeeks} wks`;
+        el('resAgentPctVal').textContent = `${resAgentPct}%`;
+
+        const resGross = (resRentMo * 12) * Math.max(0, (52 - resVoidWeeks) / 52);
+        const resAgentFees = resGross * (resAgentPct / 100);
+        const resOtherCosts = resAgentFees + gasSafety + resInsurance + resRegister;
+        const resNet = resGross - resOtherCosts - resRepairs;
+
+        el('fhlGross').textContent = fmt(fhlGross);
+        el('fhlCleaning').textContent = fmt(cleaningTotal);
+        el('fhlFees').textContent = fmt(fees);
+        el('fhlBills').textContent = fmt(fhlBills);
+        el('fhlNet').textContent = fmt(fhlNet);
+
+        el('resGross').textContent = fmt(resGross);
+        el('resCosts').textContent = fmt(resOtherCosts);
+        el('resRepairsSummary').textContent = fmt(resRepairs);
+        el('resNet').textContent = fmt(resNet);
+
+        const diff = fhlNet - resNet;
+        el('verdict').textContent =
+          diff >= 0
+            ? `Option 1 (holiday let) looks ${fmt(diff)}/yr ahead`
+            : `Option 2 (long-term let) looks ${fmt(Math.abs(diff))}/yr ahead`;
+      }
+
+      el('unitWeekly').addEventListener('click', () => setUnit('weekly'));
+      el('unitNightly').addEventListener('click', () => setUnit('nightly'));
+      document.querySelectorAll('input').forEach((i) => i.addEventListener('input', recalc));
+      recalc();
+    })();
+  </script>
+</Layout>
