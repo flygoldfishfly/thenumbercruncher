@@ -42,7 +42,6 @@ import Layout from '../../../layouts/Layout.astro';
     </nav>
 
     <div class="mb-8">
-      </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
         Should You Rent or Buy a Home?
       </h1>
@@ -85,28 +84,12 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
           <input id="priceSlider" type="range" min="50000" max="1500000" step="5000" value="250000" class="w-full" />
-         <p class="text-[11px] text-slate-500">
-            Remember to include the cost of upgrades and renovations you want to do, such as new carpets or redecorating.
-          </p>
-          </div>
-
-        <!-- 3. Deposit -->
-        <div class="space-y-2 pt-3 border-t border-slate-100">
-          <div class="flex items-center justify-between gap-2">
-            <label for="depositInput" class="text-sm font-semibold text-slate-800">How much deposit could you put down?</label>
-            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
-              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
-              <input id="depositInput" type="number" min="0" max="1500000" step="2500" value="25000"
-                class="w-24 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
-            </div>
-          </div>
-          <input id="depositSlider" type="range" min="0" max="500000" step="2500" value="25000" class="w-full" />
           <p class="text-[11px] text-slate-500">
-            This is your cash lump sum upfront. Many first-time buyers put down 5% to 15%.
+            Remember to include the cost of upgrades and renovations you want to do, such as new carpets or redecorating.
           </p>
         </div>
 
-        <!-- 4. Mortgage vs Cash (placed AFTER deposit) -->
+        <!-- 3. Mortgage vs Cash (placed BEFORE deposit) -->
         <div class="space-y-2.5 pt-3 border-t border-slate-100">
           <div class="text-sm font-semibold text-slate-800">
             Would you get a mortgage (i.e. borrow money from the bank) or buy with your own money?
@@ -150,6 +133,22 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
         </div>
 
+        <!-- 4. Deposit (placed AFTER mortgage) -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2">
+            <label for="depositInput" class="text-sm font-semibold text-slate-800">How much deposit could you put down?</label>
+            <div class="flex items-center rounded-lg border border-slate-300 bg-slate-50 overflow-hidden shrink-0">
+              <span class="px-2 py-1.5 text-xs font-medium text-slate-500 border-r border-slate-200 bg-white">&pound;</span>
+              <input id="depositInput" type="number" min="0" max="1500000" step="2500" value="25000"
+                class="w-24 px-2 py-1.5 text-right text-sm font-bold text-slate-900 bg-transparent focus:outline-none" />
+            </div>
+          </div>
+          <input id="depositSlider" type="range" min="0" max="500000" step="2500" value="25000" class="w-full" />
+          <p class="text-[11px] text-slate-500">
+            This is how much you have in savings to put towards your house. Many first-time buyers put down 5% to 15% of the purchase price.
+          </p>
+        </div>
+
         <!-- 5. How long you'll stay (1 to 30 years) -->
         <div class="space-y-2 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between gap-2">
@@ -162,7 +161,7 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- 6. Repairs (1% rule + home breakdown cover affiliate link) -->
+        <!-- 6. Repairs (1% rule) -->
         <div class="space-y-2 pt-3 border-t border-slate-100">
           <div class="flex items-center justify-between gap-2">
             <label for="repairPctInput" class="text-sm font-semibold text-slate-800">Yearly repairs &amp; upkeep</label>
@@ -173,7 +172,8 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
           <p class="text-[11px] text-slate-500 leading-relaxed">
-            A common rule of thumb is that you'll need to spend about <strong>1% of the home&apos;s value each year</strong> for roofs, plumbing, and fixes. Newer houses tend to be cheaper to maintain than older 'character' properties.
+            A common rule of thumb is that you&apos;ll need to spend about <strong>1% of the home&apos;s value each year</strong> for roofs, plumbing, and fixes. Newer houses tend to be cheaper to maintain than older &apos;character&apos; properties.
+          </p>
         </div>
 
         <!-- 7. Service charges for new builds / flats -->
@@ -225,7 +225,7 @@ import Layout from '../../../layouts/Layout.astro';
           </div>
         </div>
 
-        <!-- Single main verdict card (replaces the 3 coloured scenario cards) -->
+        <!-- Single main verdict card -->
         <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-slate-100 pb-3">
             <div>
@@ -245,7 +245,7 @@ import Layout from '../../../layouts/Layout.astro';
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span>Renting (how much rent you'll pay over the time period, combined with how much your deposit would earn in a 5% tax-free bank account)</span>
+              <span>Renting (how much rent you&apos;ll pay over the time period, combined with how much your deposit would earn in a 5% tax-free bank account)</span>
               <span id="rentNetLabel" class="tabular-nums">&pound;0</span>
             </div>
             <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
@@ -255,7 +255,7 @@ import Layout from '../../../layouts/Layout.astro';
 
           <div class="space-y-1.5">
             <div class="flex justify-between text-xs font-semibold">
-              <span>Buying (how much of your home you now own, also known as equity. Minus the costs you've had to pay, such as interest to the bank)</span>
+              <span>Buying (how much of your home you now own, also known as equity. Minus the costs you&apos;ve had to pay, such as interest to the bank)</span>
               <span id="buyNetLabel" class="tabular-nums">&pound;0</span>
             </div>
             <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden">
@@ -294,6 +294,28 @@ import Layout from '../../../layouts/Layout.astro';
         </p>
       </details>
     </section>
+
+    <!-- FCA-safe, non-advisory partner callout (household maintenance, not regulated mortgage/investment advice) -->
+    <aside aria-label="Partner information" class="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 space-y-2">
+      <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+        Partner link &bull; Not financial or mortgage advice
+      </div>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Planning for surprise boiler or plumbing bills once you move? Compare{' '}
+        <a
+          href="https://www.homeemergencycover.co.uk/"
+          target="_blank"
+          rel="nofollow sponsored noopener"
+          class="font-bold text-emerald-700 underline hover:text-emerald-800"
+        >
+          home emergency cover
+        </a>{' '}
+        policies directly with the provider — always check exclusions, excesses, and terms before buying.
+      </p>
+      <p class="text-[11px] text-slate-500 leading-relaxed">
+        The Number Cruncher is not FCA-regulated for mortgage or investment advice and does not recommend specific mortgages, savings accounts, or insurance policies. This partner link may earn us a commission at no extra cost to you.
+      </p>
+    </aside>
   </main>
 
   <script is:inline>
