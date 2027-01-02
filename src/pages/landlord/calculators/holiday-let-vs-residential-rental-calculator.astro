@@ -18,7 +18,7 @@ import Layout from '../../../layouts/Layout.astro';
         Holiday Let vs. Long-Term Rental
       </h1>
       <p class="text-slate-600 text-sm sm:text-base max-w-3xl">
-        Answer a few simple questions to compare what you might keep before tax under each option.
+        Would you make more money from renting out your property to holidaymakers or to a long term residential tenant? Our free calculator will help you crunch the numbers. Intended as general information only, not financial advice.
       </p>
     </div>
 
@@ -38,7 +38,7 @@ import Layout from '../../../layouts/Layout.astro';
           <label class="flex items-start gap-2.5 rounded-xl bg-slate-50 border border-slate-200 p-3 cursor-pointer">
             <input id="seasonalToggle" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-slate-300" />
             <span class="text-xs text-slate-700 leading-relaxed">
-              <strong class="text-slate-900">Optional:</strong> Do your prices change across the year (for example, peak summer school holidays vs. quieter winter months)?
+              <strong class="text-slate-900">Optional:</strong> Tick this box if your prices change throughout the year (e.g. cottage in Cornwall) or leave it unticked if your prices are the same all year (e.g. apartment in London).
             </span>
           </label>
 
@@ -46,11 +46,22 @@ import Layout from '../../../layouts/Layout.astro';
           <div id="flatBox" class="space-y-4">
             <div class="space-y-1">
               <div class="flex justify-between text-xs font-semibold">
-                <label for="flatRate">How much could you charge per <span class="unit-word">week</span>?</label>
+                <label for="flatRate">How much could you charge holidaymakers per <span class="unit-word">week</span>?</label>
                 <span id="flatRateVal" class="tabular-nums">&pound;1,050</span>
               </div>
               <input id="flatRate" type="range" min="250" max="5000" step="25" value="1050" class="w-full" />
-              <p class="text-[11px] text-slate-500">Check similar local listings on Airbnb or Booking.com rather than peak-week adverts.</p>
+              <p class="text-[11px] text-slate-500">
+                Check similar listings on{' '}
+                <a
+                  href="https://www.booking.com/"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  Booking.com
+                </a>{' '}
+                if you aren&apos;t sure.
+              </p>
             </div>
 
             <div class="space-y-1">
@@ -71,7 +82,7 @@ import Layout from '../../../layouts/Layout.astro';
             </div>
           </div>
 
-          <!-- Optional: Seasonal pricing -->
+          <!-- Fixed price or seasonal pricing?-->
           <div id="seasonalBox" class="hidden space-y-3">
             <div class="rounded-xl border border-slate-200 p-3.5 space-y-2">
               <div class="flex justify-between text-xs font-semibold">
@@ -116,7 +127,7 @@ import Layout from '../../../layouts/Layout.astro';
           <!-- Per-booking cleaning -->
           <div class="space-y-1 pt-3 border-t border-slate-100">
             <div class="flex justify-between text-xs font-semibold">
-              <label for="cleanPerBooking">How much do cleaning and laundry cost per booking?</label>
+              <label for="cleanPerBooking">How much do cleaning, laundry and a welcome pack cost per booking? (£80 - £300 is typical)</label>
               <span id="cleanPerBookingVal" class="tabular-nums">&pound;90</span>
             </div>
             <input id="cleanPerBooking" type="range" min="25" max="350" step="5" value="90" class="w-full" />
@@ -126,11 +137,22 @@ import Layout from '../../../layouts/Layout.astro';
           <!-- Booking site fees -->
           <div class="space-y-1 pt-3 border-t border-slate-100">
             <div class="flex justify-between text-xs font-semibold">
-              <label for="bookingFeePct">What cut do booking sites (OTA) take from each stay?</label>
+              <label for="bookingFeePct">What cut do booking sites take from each stay?</label>
               <span id="bookingFeePctVal" class="tabular-nums">12%</span>
             </div>
             <input id="bookingFeePct" type="range" min="0" max="25" step="1" value="12" class="w-full" />
-            <p class="text-[11px] text-slate-500">Online Travel Agencies (like Airbnb, Vrbo, or Booking.com) usually charge 3%–15%+. Set lower if you get repeat direct bookings.</p>
+            <p class="text-[11px] text-slate-500">
+              Online Travel Agencies (like Airbnb, Vrbo, or{' '}
+              <a
+                href="https://www.booking.com/"
+                target="_blank"
+                rel="nofollow sponsored noopener"
+                class="font-bold text-emerald-700 underline hover:text-emerald-800"
+              >
+                Booking.com
+              </a>
+              ) usually charge 3%–20%+. Set lower if you get repeat direct bookings.
+            </p>
           </div>
 
           <!-- Monthly bills -->
@@ -141,7 +163,17 @@ import Layout from '../../../layouts/Layout.astro';
                 <span id="energyMoVal" class="tabular-nums">&pound;180/mo</span>
               </div>
               <input id="energyMo" type="range" min="0" max="600" step="10" value="180" class="w-full" />
-              <p class="text-[11px] text-slate-500">~£140–£210/mo for smaller homes; set to £0 if not applicable.</p>
+              <p class="text-[11px] text-slate-500">
+                ~£140–£210/mo for smaller homes; set to £0 if not applicable.{' '}
+                <a
+                  href="https://www.example.com/energy-quotes"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  Get a quote here.
+                </a>
+              </p>
             </div>
 
             <div class="space-y-1">
@@ -150,7 +182,17 @@ import Layout from '../../../layouts/Layout.astro';
                 <span id="wifiMoVal" class="tabular-nums">&pound;40/mo</span>
               </div>
               <input id="wifiMo" type="range" min="0" max="120" step="5" value="40" class="w-full" />
-              <p class="text-[11px] text-slate-500">Most homes pay around £25–£50/mo.</p>
+              <p class="text-[11px] text-slate-500">
+                Most homes pay around £25–£50/mo.{' '}
+                <a
+                  href="https://www.example.com/broadband-quotes"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  Get a quote here.
+                </a>
+              </p>
             </div>
 
             <div class="space-y-1">
@@ -179,7 +221,7 @@ import Layout from '../../../layouts/Layout.astro';
                   href="https://www.homeemergencycover.co.uk/"
                   target="_blank"
                   rel="nofollow sponsored noopener"
-                  class="font-semibold text-emerald-700 underline hover:text-emerald-800"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
                 >
                   Get a quote here.
                 </a>
@@ -280,6 +322,27 @@ import Layout from '../../../layouts/Layout.astro';
                 <span id="resInsuranceVal" class="tabular-nums">&pound;300/yr</span>
               </div>
               <input id="resInsurance" type="range" min="0" max="1500" step="25" value="300" class="w-full" />
+              <p class="text-[11px] text-slate-500">
+                Compare{' '}
+                <a
+                  href="https://www.example.com/landlord-insurance"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  landlord insurance
+                </a>{' '}
+                and{' '}
+                <a
+                  href="https://www.homeemergencycover.co.uk/"
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="font-bold text-emerald-700 underline hover:text-emerald-800"
+                >
+                  home emergency cover
+                </a>
+                .
+              </p>
             </div>
 
             <div class="space-y-1">
@@ -396,130 +459,131 @@ import Layout from '../../../layouts/Layout.astro';
       </div>
     </section>
 
-  <script is:inline>
-    (() => {
-      let unit = 'weekly';
-      const el = (id) => document.getElementById(id);
-      const fmt = (n) => '£' + Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-GB');
+    <script is:inline>
+      (() => {
+        let unit = 'weekly';
+        const el = (id) => document.getElementById(id);
+        const fmt = (n) => '£' + Math.round(Number.isFinite(n) ? n : 0).toLocaleString('en-GB');
 
-      function setUnit(next) {
-        if (next === unit) return;
-        const factor = next === 'nightly' ? 1 / 7 : 7;
-        ['flatRate', 'peakRate', 'midRate', 'winterRate'].forEach((id) => {
-          const inp = el(id);
-          inp.step = next === 'nightly' ? '5' : '25';
-          inp.min = next === 'nightly' ? '35' : '200';
-          inp.max = next === 'nightly' ? '900' : '6000';
-          inp.value = String(Math.round((parseFloat(inp.value) || 0) * factor));
-        });
-        unit = next;
-        el('unitWeekly').className = unit === 'weekly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
-        el('unitNightly').className = unit === 'nightly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
-        document.querySelectorAll('.unit-word').forEach((s) => (s.textContent = unit === 'weekly' ? 'week' : 'night'));
-        recalc();
-      }
-
-      function recalc() {
-        const seasonal = el('seasonalToggle').checked;
-        el('seasonalBox').classList.toggle('hidden', !seasonal);
-        el('flatBox').classList.toggle('hidden', seasonal);
-
-        const toWeekly = (v) => (unit === 'nightly' ? v * 7 : v);
-
-        let fhlGross = 0;
-        let bookings = 0;
-
-        if (!seasonal) {
-          const r = parseFloat(el('flatRate').value) || 0;
-          const len = parseFloat(el('avgLength').value) || 7;
-          bookings = parseFloat(el('bookingsFlat').value) || 0;
-          el('flatRateVal').textContent = fmt(r);
-          el('bookingsFlatVal').textContent = `${bookings} bookings`;
-          el('avgLengthVal').textContent = `${len} nights`;
-          fhlGross = bookings * (toWeekly(r) * (len / 7));
-        } else {
-          const pr = parseFloat(el('peakRate').value) || 0;
-          const mr = parseFloat(el('midRate').value) || 0;
-          const wr = parseFloat(el('winterRate').value) || 0;
-          const pb = parseFloat(el('peakBookings').value) || 0;
-          const mb = parseFloat(el('midBookings').value) || 0;
-          const wb = parseFloat(el('winterBookings').value) || 0;
-          el('peakRateVal').textContent = fmt(pr);
-          el('midRateVal').textContent = fmt(mr);
-          el('winterRateVal').textContent = fmt(wr);
-          el('peakBookingsVal').textContent = String(pb);
-          el('midBookingsVal').textContent = String(mb);
-          el('winterBookingsVal').textContent = String(wb);
-          bookings = pb + mb + wb;
-          fhlGross = pb * toWeekly(pr) + mb * toWeekly(mr) + wb * toWeekly(wr);
+        function setUnit(next) {
+          if (next === unit) return;
+          const factor = next === 'nightly' ? 1 / 7 : 7;
+          ['flatRate', 'peakRate', 'midRate', 'winterRate'].forEach((id) => {
+            const inp = el(id);
+            inp.step = next === 'nightly' ? '5' : '25';
+            inp.min = next === 'nightly' ? '35' : '200';
+            inp.max = next === 'nightly' ? '900' : '6000';
+            inp.value = String(Math.round((parseFloat(inp.value) || 0) * factor));
+          });
+          unit = next;
+          el('unitWeekly').className = unit === 'weekly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
+          el('unitNightly').className = unit === 'nightly' ? 'px-2.5 py-1 rounded-md bg-slate-900 text-white' : 'px-2.5 py-1 rounded-md text-slate-700';
+          document.querySelectorAll('.unit-word').forEach((s) => (s.textContent = unit === 'weekly' ? 'week' : 'night'));
+          recalc();
         }
 
-        const cleanPer = parseFloat(el('cleanPerBooking').value) || 0;
-        const cleaningTotal = bookings * cleanPer;
-        el('cleanPerBookingVal').textContent = fmt(cleanPer);
-        el('cleaningAnnualNote').textContent = `Yearly cleaning total: ${fmt(cleaningTotal)} (${bookings} × ${fmt(cleanPer)})`;
+        function recalc() {
+          const seasonal = el('seasonalToggle').checked;
+          el('seasonalBox').classList.toggle('hidden', !seasonal);
+          el('flatBox').classList.toggle('hidden', seasonal);
 
-        const feePct = parseFloat(el('bookingFeePct').value) || 0;
-        const fees = fhlGross * (feePct / 100);
-        el('bookingFeePctVal').textContent = `${feePct}%`;
+          const toWeekly = (v) => (unit === 'nightly' ? v * 7 : v);
 
-        const energyMo = parseFloat(el('energyMo').value) || 0;
-        const wifiMo = parseFloat(el('wifiMo').value) || 0;
-        const streamMo = parseFloat(el('streamMo').value) || 0;
-        el('energyMoVal').textContent = `${fmt(energyMo)}/mo`;
-        el('wifiMoVal').textContent = `${fmt(wifiMo)}/mo`;
-        el('streamMoVal').textContent = `${fmt(streamMo)}/mo`;
+          let fhlGross = 0;
+          let bookings = 0;
 
-        ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages', 'resRepairs', 'resInsurance', 'resRegister'].forEach((id) => {
-          el(id + 'Val').textContent = `${fmt(parseFloat(el(id).value) || 0)}/yr`;
-        });
+          if (!seasonal) {
+            const r = parseFloat(el('flatRate').value) || 0;
+            const len = parseFloat(el('avgLength').value) || 7;
+            bookings = parseFloat(el('bookingsFlat').value) || 0;
+            el('flatRateVal').textContent = fmt(r);
+            el('bookingsFlatVal').textContent = `${bookings} bookings`;
+            el('avgLengthVal').textContent = `${len} nights`;
+            fhlGross = bookings * (toWeekly(r) * (len / 7));
+          } else {
+            const pr = parseFloat(el('peakRate').value) || 0;
+            const mr = parseFloat(el('midRate').value) || 0;
+            const wr = parseFloat(el('winterRate').value) || 0;
+            const pb = parseFloat(el('peakBookings').value) || 0;
+            const mb = parseFloat(el('midBookings').value) || 0;
+            const wb = parseFloat(el('winterBookings').value) || 0;
+            el('peakRateVal').textContent = fmt(pr);
+            el('midRateVal').textContent = fmt(mr);
+            el('winterRateVal').textContent = fmt(wr);
+            el('peakBookingsVal').textContent = String(pb);
+            el('midBookingsVal').textContent = String(mb);
+            el('winterBookingsVal').textContent = String(wb);
+            bookings = pb + mb + wb;
+            fhlGross = pb * toWeekly(pr) + mb * toWeekly(mr) + wb * toWeekly(wr);
+          }
 
-        const fhlBills =
-          (energyMo + wifiMo + streamMo) * 12 +
-          ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages']
-            .reduce((s, id) => s + (parseFloat(el(id).value) || 0), 0);
+          const cleanPer = parseFloat(el('cleanPerBooking').value) || 0;
+          const cleaningTotal = bookings * cleanPer;
+          el('cleanPerBookingVal').textContent = fmt(cleanPer);
+          el('cleaningAnnualNote').textContent = `Yearly cleaning total: ${fmt(cleaningTotal)} (${bookings} × ${fmt(cleanPer)})`;
 
-        const fhlNet = fhlGross - cleaningTotal - fees - fhlBills;
+          const feePct = parseFloat(el('bookingFeePct').value) || 0;
+          const fees = fhlGross * (feePct / 100);
+          el('bookingFeePctVal').textContent = `${feePct}%`;
 
-        const resRentMo = parseFloat(el('resRentMo').value) || 0;
-        const resVoidWeeks = parseFloat(el('resVoidWeeks').value) || 0;
-        const resAgentPct = parseFloat(el('resAgentPct').value) || 0;
-        const resRepairs = parseFloat(el('resRepairs').value) || 0;
-        const resInsurance = parseFloat(el('resInsurance').value) || 0;
-        const resRegister = parseFloat(el('resRegister').value) || 0;
-        const gasSafety = parseFloat(el('gasSafety').value) || 0;
+          const energyMo = parseFloat(el('energyMo').value) || 0;
+          const wifiMo = parseFloat(el('wifiMo').value) || 0;
+          const streamMo = parseFloat(el('streamMo').value) || 0;
+          el('energyMoVal').textContent = `${fmt(energyMo)}/mo`;
+          el('wifiMoVal').textContent = `${fmt(wifiMo)}/mo`;
+          el('streamMoVal').textContent = `${fmt(streamMo)}/mo`;
 
-        el('resRentMoVal').textContent = `${fmt(resRentMo)}/mo`;
-        el('resVoidWeeksVal').textContent = `${resVoidWeeks} wks`;
-        el('resAgentPctVal').textContent = `${resAgentPct}%`;
+          ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages', 'resRepairs', 'resInsurance', 'resRegister'].forEach((id) => {
+            el(id + 'Val').textContent = `${fmt(parseFloat(el(id).value) || 0)}/yr`;
+          });
 
-        const resGross = (resRentMo * 12) * Math.max(0, (52 - resVoidWeeks) / 52);
-        const resAgentFees = resGross * (resAgentPct / 100);
-        const resOtherCosts = resAgentFees + gasSafety + resInsurance + resRegister;
-        const resNet = resGross - resOtherCosts - resRepairs;
+          const fhlBills =
+            (energyMo + wifiMo + streamMo) * 12 +
+            ['fhlInsurance', 'gasSafety', 'fhlSafetyChecks', 'fhlWater', 'fhlRates', 'fhlBreakages']
+              .reduce((s, id) => s + (parseFloat(el(id).value) || 0), 0);
 
-        el('fhlGross').textContent = fmt(fhlGross);
-        el('fhlCleaning').textContent = fmt(cleaningTotal);
-        el('fhlFees').textContent = fmt(fees);
-        el('fhlBills').textContent = fmt(fhlBills);
-        el('fhlNet').textContent = fmt(fhlNet);
+          const fhlNet = fhlGross - cleaningTotal - fees - fhlBills;
 
-        el('resGross').textContent = fmt(resGross);
-        el('resCosts').textContent = fmt(resOtherCosts);
-        el('resRepairsSummary').textContent = fmt(resRepairs);
-        el('resNet').textContent = fmt(resNet);
+          const resRentMo = parseFloat(el('resRentMo').value) || 0;
+          const resVoidWeeks = parseFloat(el('resVoidWeeks').value) || 0;
+          const resAgentPct = parseFloat(el('resAgentPct').value) || 0;
+          const resRepairs = parseFloat(el('resRepairs').value) || 0;
+          const resInsurance = parseFloat(el('resInsurance').value) || 0;
+          const resRegister = parseFloat(el('resRegister').value) || 0;
+          const gasSafety = parseFloat(el('gasSafety').value) || 0;
 
-        const diff = fhlNet - resNet;
-        el('verdict').textContent =
-          diff >= 0
-            ? `Option 1 (holiday let) looks ${fmt(diff)}/yr ahead`
-            : `Option 2 (long-term let) looks ${fmt(Math.abs(diff))}/yr ahead`;
-      }
+          el('resRentMoVal').textContent = `${fmt(resRentMo)}/mo`;
+          el('resVoidWeeksVal').textContent = `${resVoidWeeks} wks`;
+          el('resAgentPctVal').textContent = `${resAgentPct}%`;
 
-      el('unitWeekly').addEventListener('click', () => setUnit('weekly'));
-      el('unitNightly').addEventListener('click', () => setUnit('nightly'));
-      document.querySelectorAll('input').forEach((i) => i.addEventListener('input', recalc));
-      recalc();
-    })();
-  </script>
+          const resGross = (resRentMo * 12) * Math.max(0, (52 - resVoidWeeks) / 52);
+          const resAgentFees = resGross * (resAgentPct / 100);
+          const resOtherCosts = resAgentFees + gasSafety + resInsurance + resRegister;
+          const resNet = resGross - resOtherCosts - resRepairs;
+
+          el('fhlGross').textContent = fmt(fhlGross);
+          el('fhlCleaning').textContent = fmt(cleaningTotal);
+          el('fhlFees').textContent = fmt(fees);
+          el('fhlBills').textContent = fmt(fhlBills);
+          el('fhlNet').textContent = fmt(fhlNet);
+
+          el('resGross').textContent = fmt(resGross);
+          el('resCosts').textContent = fmt(resOtherCosts);
+          el('resRepairsSummary').textContent = fmt(resRepairs);
+          el('resNet').textContent = fmt(resNet);
+
+          const diff = fhlNet - resNet;
+          el('verdict').textContent =
+            diff >= 0
+              ? `Option 1 (holiday let) looks ${fmt(diff)}/yr ahead`
+              : `Option 2 (long-term let) looks ${fmt(Math.abs(diff))}/yr ahead`;
+        }
+
+        el('unitWeekly').addEventListener('click', () => setUnit('weekly'));
+        el('unitNightly').addEventListener('click', () => setUnit('nightly'));
+        document.querySelectorAll('input').forEach((i) => i.addEventListener('input', recalc));
+        recalc();
+      })();
+    </script>
+  </main>
 </Layout>
