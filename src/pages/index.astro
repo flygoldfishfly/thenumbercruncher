@@ -19,13 +19,25 @@ import Layout from '../layouts/Layout.astro';
     <section id="home" class="space-y-4">
       <h2 class="text-xl font-bold text-slate-900">Home</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-        <a href="/home/calculators/heating-oil-vs-immersion-heater-calculator/"
-          class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 transition-colors">
-          <h3 class="font-bold text-slate-900">Heating Oil vs Electric Immersion</h3>
-          <p class="mt-1 text-sm text-slate-600">
-            A free calculator to help you decide if it's cheaper to use heating oil or electric immersion to heat your hot water?
-          </p>
-        </a>
+<a
+  href="/home/calculators/heating-oil-vs-immersion-heater-calculator/"
+  class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-emerald-500 hover:shadow-md"
+>
+  <div class="aspect-video w-full overflow-hidden bg-slate-100">
+    <img
+      src="/images/heating-oil-vs-immersion.jpg"
+      alt="Oil boiler compared side by side with an electric immersion heater switch"
+      loading="lazy"
+      class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+    />
+  </div>
+  <div class="flex flex-1 flex-col p-5">
+    <h3 class="font-bold text-slate-900">Heating Oil vs Electric Immersion</h3>
+    <p class="mt-1 text-sm text-slate-600">
+      A free calculator to help you decide if it's cheaper to use heating oil or electric immersion to heat your hot water?
+    </p>
+  </div>
+</a>
 
         <a href="/home/calculators/home-battery-cost-vs-savings-calculator/"
           class="block rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 transition-colors">
