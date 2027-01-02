@@ -322,10 +322,17 @@ import Layout from '../../../layouts/Layout.astro';
     (() => {
       const SAVINGS_RATE = 0.05;
       const el = (id) => document.getElementById(id);
-      const fmtGBP = (v) => `£${Math.round(v).toLocaleString('en-GB')}`;
+      const fmtGBP = (v) => '£' + Math.round(Number.isFinite(v) ? v : 0).toLocaleString('en-GB');
       const fmtSigned = (v) => (v >= 0 ? '+' : '-') + fmtGBP(Math.abs(v));
 
       let mode = 'mortgage';
+
+      function setVisible(id, visible) {
+        const node = el(id);
+        if (!node) return;
+        node.classList.toggle('hidden', !visible);
+        node.style.display = visible ? '' : 'none';
+      }
 
       function calcMonthlyMortgage(principal, annualRatePct, termYears) {
         if (principal <= 0) return 0;
@@ -345,3 +352,173 @@ import Layout from '../../../layouts/Layout.astro';
         let remainingLoan = principal;
         const r = (ratePct / 100) / 12;
         const months = years * 12;
+        let totalInterest = 0;
+
+        for (let m = 1; m <= months && remainingLoan > 0; m++) {
+          const interest = isMortgage ? remainingLoan * r : 0;
+          const principalPaid = isMortgage ? Math.min(remainingLoan, monthlyM - interest) : 0;
+          totalInterest += interest;
+          remainingLoan = Math.max(0, remainingLoan - principalPaid);
+        }
+
+        const futurePrice = price * Math.pow(1 + g, years);
+        const buyingCosts =
+          (isMortgage ? totalInterest : 0) +
+          price * (repairPct / 100) * years +
+          serviceMo * 12 * years +
+          price * 0.015;
+
+        const buyNet = futurePrice - remainingLoan - buyingCosts;
+
+        const cashCompared = isMortgage ? deposit : price;
+        const savingsFuture = cashCompared * Math.pow(1 + SAVINGS_RATE, years);
+        const rentNet = savingsFuture - rent * 12 * years;
+
+        return {
+          diff: buyNet - rentNet,
+          buyNet,
+          rentNet,
+          monthlyM,
+          savingsFuture,
+          cashCompared,
+        };
+      }
+
+      function update() {
+        try {
+          const isMortgage = mode === 'mortgage';
+          const rent = Math.max(0, parseFloat(el('rentInput')?.value) || 1100);
+          const price = Math.max(0, parseFloat(el('priceInput')?.value) || 250000);
+          const deposit = isMortgage ? Math.max(0, parseFloat(el('depositInput')?.value) || 25000) : price;
+          const ratePct = Math.max(0, parseFloat(el('rateInput')?.value) || 4.5);
+          const termYears = Math.max(1, parseInt(el('termInput')?.value, 10) || 25);
+          const years = Math.max(1, Math.min(30, parseInt(el('yearsSlider')?.value, 10) || 10));
+          const repairPct = Math.max(0, parseFloat(el('repairPctInput')?.value) || 1);
+          const serviceMo = Math.max(0, parseFloat(el('serviceChargeInput')?.value) || 0);
+          const growthPct = parseFloat(el('growthSlider')?.value) || 0;
+
+          const res = computeResult(
+            { rent, price, deposit, isMortgage, ratePct, termYears, years, repairPct, serviceMo },
+            growthPct
+          );
+
+          if (el('yearsLabel')) el('yearsLabel').textContent = `${years} ${years === 1 ? 'year' : 'years'}`;
+          if (el('yearsHeading')) el('yearsHeading').textContent = `${years} ${years === 1 ? 'Year' : 'Years'}`;
+          if (el('growthLabel')) el('growthLabel').textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}% / yr`;
+          if (el('sliderRateText')) el('sliderRateText').textContent = `${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}%`;
+
+          if (isMortgage) {
+            if (el('monthlyMortgage')) el('monthlyMortgage').textContent = `${fmtGBP(res.monthlyM)}/mo`;
+            const gap = res.monthlyM - rent;
+            if (el('monthlyGap')) el('monthlyGap').textContent = `${fmtSigned(gap)}/mo`;
+            if (el('monthlyGapNote')) {
+              el('monthlyGapNote').textContent =
+                gap > 0
+                  ? `Mortgage starts about ${fmtGBP(gap)}/mo higher than your current rent.`
+                  : `Mortgage starts about ${fmtGBP(Math.abs(gap))}/mo lower than your current rent.`;
+            }
+            if (el('rentBarLabel')) {
+              el('rentBarLabel').textContent =
+                "Renting (how much rent you'll pay over the time period, combined with how much your deposit would earn in a 5% tax-free bank account)";
+            }
+          } else if (el('rentBarLabel')) {
+            el('rentBarLabel').textContent =
+              "Renting (how much rent you'll pay over the time period, combined with how much your full house cash would earn in a 5% tax-free bank account)";
+          }
+
+          if (el('verdictBadge')) {
+            el('verdictBadge').textContent =
+              res.diff >= 0
+                ? `Buying ahead by ${fmtGBP(res.diff)}`
+                : `Renting + 5% savings ahead by ${fmtGBP(Math.abs(res.diff))}`;
+          }
+
+          const cashLabel = fmtGBP(res.cashCompared);
+          if (el('verdictSummary')) {
+            el('verdictSummary').textContent =
+              res.diff >= 0
+                ? `With house prices moving at ${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}% a year, buying comes out ${fmtGBP(res.diff)} ahead after ${years} ${years === 1 ? 'year' : 'years'} — even after counting what ${cashLabel} could have earned at 5% in a savings account.`
+                : `With house prices moving at ${growthPct >= 0 ? '+' : ''}${growthPct.toFixed(1)}% a year, renting plus keeping ${cashLabel} in a 5% savings account (growing to roughly ${fmtGBP(res.savingsFuture)}) comes out ${fmtGBP(Math.abs(res.diff))} ahead after ${years} ${years === 1 ? 'year' : 'years'}.`;
+          }
+
+          if (el('rentNetLabel')) el('rentNetLabel').textContent = fmtGBP(res.rentNet);
+          if (el('buyNetLabel')) el('buyNetLabel').textContent = fmtGBP(res.buyNet);
+          const maxBar = Math.max(Math.abs(res.rentNet), Math.abs(res.buyNet), 1);
+          if (el('rentBar')) el('rentBar').style.width = `${Math.max(4, (Math.max(0, res.rentNet) / maxBar) * 100)}%`;
+          if (el('buyBar')) el('buyBar').style.width = `${Math.max(4, (Math.max(0, res.buyNet) / maxBar) * 100)}%`;
+        } catch (err) {
+          console.error('Rent vs Buy update error:', err);
+        }
+      }
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isMortgage = mode === 'mortgage';
+        setVisible('mortgageFields', isMortgage);
+        setVisible('depositField', isMortgage);
+        setVisible('mortgageCards', isMortgage);
+
+        const mBtn = el('modeMortgageBtn');
+        const cBtn = el('modeCashBtn');
+        if (mBtn) {
+          mBtn.className = isMortgage
+            ? 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white'
+            : 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        }
+        if (cBtn) {
+          cBtn.className = !isMortgage
+            ? 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2 text-xs font-bold text-white'
+            : 'rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50';
+        }
+        update();
+      }
+
+      function init() {
+        const sync = (a, b) => {
+          const inputA = el(a);
+          const inputB = el(b);
+          if (!inputA || !inputB) return;
+          inputA.addEventListener('input', (e) => { inputB.value = e.target.value; update(); });
+          inputB.addEventListener('input', (e) => { inputA.value = e.target.value; update(); });
+        };
+
+        sync('rentInput', 'rentSlider');
+        sync('priceInput', 'priceSlider');
+        sync('depositInput', 'depositSlider');
+
+        ['rateInput', 'termInput', 'yearsSlider', 'repairPctInput', 'serviceChargeInput', 'growthSlider'].forEach((id) => {
+          const node = el(id);
+          if (!node) return;
+          node.addEventListener('input', update);
+          node.addEventListener('change', update);
+        });
+
+        el('modeMortgageBtn')?.addEventListener('click', () => setMode('mortgage'));
+        el('modeCashBtn')?.addEventListener('click', () => setMode('cash'));
+
+        el('resetBtn')?.addEventListener('click', () => {
+          const defaults = {
+            rentInput: '1100', rentSlider: '1100',
+            priceInput: '250000', priceSlider: '250000',
+            depositInput: '25000', depositSlider: '25000',
+            rateInput: '4.5', termInput: '25', yearsSlider: '10',
+            repairPctInput: '1.0', serviceChargeInput: '25', growthSlider: '2',
+          };
+          Object.entries(defaults).forEach(([id, val]) => {
+            const node = el(id);
+            if (node) node.value = val;
+          });
+          setMode('mortgage');
+        });
+
+        setMode('mortgage');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+      } else {
+        init();
+      }
+    })();
+  </script>
+</Layout>
